@@ -1,0 +1,9 @@
+{
+  "id": "sub-drop",
+  "name": "Sub drop",
+  "use_when": "Tension release, before a reveal, trailer moments. Lasts 2.5s.",
+  "source": "aevalsrc='0.95*sin(2*PI*(30*t+70*(1-exp(-t*2.2))/2.2))*exp(-t*1.1)':d=2.5:s=48000",
+  "filter": "",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 2.5
+}

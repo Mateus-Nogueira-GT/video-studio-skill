@@ -1,0 +1,23 @@
+{
+  "id": "text-typewriter",
+  "name": "Typewriter text",
+  "kind": "overlay",
+  "description": "Text that types itself character by character with a human rhythm (pauses after punctuation), a glowing caret that stays solid while typing and blinks when idle. Layout is fixed from the first frame so lines never jump. Optional panel, monospace style and prompt prefix.",
+  "use_when": "Searches, prompts, chat-style statements, terminal/code vibes, suspenseful reveals, 'what I typed' moments.",
+  "default_duration": 5,
+  "params": {
+    "text": {"type": "text", "default": "Como transformar um vídeo comum em conteúdo que prende?", "description": "Text to type. Use \\n for line breaks."},
+    "prompt": {"type": "text", "default": "", "description": "Optional fixed prefix shown in the accent color (e.g. '>' or '$')."},
+    "style": {"type": "enum", "options": ["sans", "mono"], "default": "sans", "description": "Typeface style."},
+    "align": {"type": "enum", "options": ["left", "center"], "default": "left", "description": "Text alignment."},
+    "panel_on": {"type": "boolean", "default": true, "description": "Dark rounded panel behind the text (otherwise text shadow only)."},
+    "cps": {"type": "number", "default": 0, "description": "Characters per second (0 = auto: typing ends at ~60% of the duration)."},
+    "size": {"type": "number", "default": 0, "description": "Font size in % of the short side of the frame (0 = auto by length)."},
+    "accent": {"type": "color", "default": "#39ff88", "description": "Caret and prompt color."},
+    "text_color": {"type": "color", "default": "#ffffff", "description": "Text color."},
+    "panel": {"type": "color", "default": "rgba(10,11,14,.78)", "description": "Panel color."},
+    "position": {"type": "enum", "options": ["top", "center", "bottom"], "default": "center", "description": "Vertical placement."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

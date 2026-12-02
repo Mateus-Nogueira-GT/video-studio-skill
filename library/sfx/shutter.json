@@ -1,0 +1,9 @@
+{
+  "id": "shutter",
+  "name": "Camera shutter",
+  "use_when": "Photo moments, freeze frames, screenshots. Lasts 0.2s.",
+  "source": "aevalsrc='0.8*(random(0)*2-1)*(exp(-t*120)+lt(0.07,t)*exp(-(t-0.07)*140))':d=0.2:s=48000",
+  "filter": "highpass=f=800",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 0.2
+}

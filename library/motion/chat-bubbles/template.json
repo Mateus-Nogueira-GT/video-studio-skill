@@ -1,0 +1,20 @@
+{
+  "id": "chat-bubbles",
+  "name": "Chat conversation",
+  "kind": "overlay",
+  "description": "Messaging conversation: bubbles pop in one by one (mine on the right in the accent color, theirs on the left), with a bouncing typing indicator before each incoming message. Older bubbles scroll up and fade at the top. Timing spreads across the duration.",
+  "use_when": "Dramatize a DM, a customer message, a testimonial screenshot, a dialogue sketch, or a 'what my client said' story.",
+  "default_duration": 7,
+  "params": {
+    "messages": {"type": "array", "default": [{"from": "them", "text": "Oi! Vi seu vídeo e amei!"}, {"from": "me", "text": "Que bom! Quer o passo a passo?"}, {"from": "them", "text": "Quero muito! Como faço?"}, {"from": "me", "text": "Comenta EDITAR que eu te mando agora"}], "description": "Array of {from: 'me'|'them', text}."},
+    "contact": {"type": "text", "default": "Ana", "description": "Name in the header chip (initial becomes the avatar). Empty hides the header."},
+    "status": {"type": "text", "default": "online", "description": "Small status line under the name. Empty hides it."},
+    "side": {"type": "enum", "options": ["center", "left", "right"], "default": "center", "description": "On 16:9, where the conversation column sits."},
+    "accent": {"type": "color", "default": "#2f80ff", "description": "My bubbles."},
+    "me_text": {"type": "color", "default": "#ffffff", "description": "Text on my bubbles."},
+    "them": {"type": "color", "default": "#ffffff", "description": "Their bubbles."},
+    "them_text": {"type": "color", "default": "#14161c", "description": "Text on their bubbles."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "circle-close",
+  "name": "Iris close",
+  "description": "Circle closes onto the next shot.",
+  "use_when": "Endings with a classic cartoon feel.",
+  "xfade": "circleclose",
+  "duration": 0.6,
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

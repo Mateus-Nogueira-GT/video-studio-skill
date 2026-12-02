@@ -1,0 +1,22 @@
+{
+  "id": "contrast-pop",
+  "name": "Contrast pop",
+  "category": "color",
+  "description": "Punchier contrast and saturation in one step.",
+  "use_when": "Make flat phone footage pop. Social media, ads.",
+  "params": {
+    "contrast": {
+      "default": 1.12
+    },
+    "saturation": {
+      "default": 1.18
+    },
+    "gamma": {
+      "default": 1.0
+    }
+  },
+  "filter": "eq=contrast={contrast}:saturation={saturation}:gamma={gamma}",
+  "cost": "fast",
+  "requires_filters": [],
+  "license": "MIT (original recipe)"
+}

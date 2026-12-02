@@ -1,0 +1,10 @@
+{
+  "id": "captions",
+  "name": "Animated captions engine",
+  "kind": "overlay",
+  "internal": true,
+  "description": "Word-synced captions. Do not use directly: pick a style from library/captions and use the `captions` command or the project `captions` block.",
+  "default_duration": 5,
+  "params": {},
+  "license": "MIT"
+}

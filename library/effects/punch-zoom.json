@@ -1,0 +1,37 @@
+{
+  "id": "punch-zoom",
+  "name": "Punch zoom",
+  "category": "motion",
+  "description": "Fast zoom-in on an emphasis moment, holds, then releases. The classic creator 'punch in'.",
+  "use_when": "Emphasize a key word or reaction in talking-head videos, ads, shorts. Use short windows (0.5–2 s).",
+  "params": {
+    "amount": {
+      "default": 0.18,
+      "description": "Extra zoom (0.1 subtle, 0.3 strong)."
+    },
+    "attack": {
+      "default": 0.08,
+      "description": "Seconds to zoom in."
+    },
+    "release": {
+      "default": 0.15,
+      "description": "Seconds to zoom back out."
+    },
+    "fx": {
+      "default": 0.5,
+      "description": "Horizontal zoom target (0 = left edge, 1 = right edge)."
+    },
+    "fy": {
+      "default": 0.5,
+      "description": "Vertical zoom target (0 = top, 1 = bottom)."
+    }
+  },
+  "filter": "scale=w='2*trunc({W}*(1+{amount}*clip((t-{start})/{attack},0,1)*(1-clip((t-{end}+{release})/{release},0,1)))/2)':h='2*trunc({H}*(1+{amount}*clip((t-{start})/{attack},0,1)*(1-clip((t-{end}+{release})/{release},0,1)))/2)':eval=frame:flags=bicubic,crop={W}:{H}:x='(iw-ow)*{fx}':y='(ih-oh)*{fy}'",
+  "self_timed": true,
+  "cost": "fast",
+  "requires_filters": [
+    "scale",
+    "crop"
+  ],
+  "license": "MIT (original recipe)"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "bubble",
+  "name": "Message bubble",
+  "use_when": "Chat messages appearing. Lasts 0.14s.",
+  "source": "aevalsrc='0.55*sin(2*PI*(600*t+900*(1-exp(-t*40))/40))*exp(-t*30)':d=0.14:s=48000",
+  "filter": "",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 0.14
+}

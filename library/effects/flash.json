@@ -1,0 +1,22 @@
+{
+  "id": "flash",
+  "name": "Flash (white)",
+  "category": "light",
+  "description": "A bright flash that fades out quickly. Works as a hit or a cut accent.",
+  "use_when": "Beat drops, camera-shutter moments, scene changes, reveals.",
+  "params": {
+    "amount": {
+      "default": 0.9,
+      "description": "Peak brightness 0–1."
+    },
+    "fade": {
+      "default": 0.35,
+      "description": "Fade-out seconds."
+    }
+  },
+  "filter": "eq=brightness='{amount}*if(between(t,{start},{start}+{fade}),1-(t-{start})/{fade},0)':eval=frame",
+  "self_timed": true,
+  "cost": "fast",
+  "requires_filters": [],
+  "license": "MIT (original recipe)"
+}

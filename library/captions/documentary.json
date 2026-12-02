@@ -1,0 +1,20 @@
+{
+  "id": "documentary",
+  "name": "Documentary",
+  "description": "Elegant serif subtitles with gentle fades, low on screen.",
+  "use_when": "Documentaries, interviews, cinematic storytelling, brand films.",
+  "mode": "documentary",
+  "max_words": 10,
+  "max_chars": 48,
+  "style": {
+    "font": "var(--font-serif)",
+    "weight": 500,
+    "size": 0.04,
+    "color": "#f4f1ea",
+    "shadow": "0 .04em .12em rgba(0,0,0,.85)",
+    "y": 0.74,
+    "y_landscape": 0.9,
+    "letter_spacing": "0.01em"
+  },
+  "license": "MIT"
+}

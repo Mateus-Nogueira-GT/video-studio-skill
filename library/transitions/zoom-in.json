@@ -1,0 +1,10 @@
+{
+  "id": "zoom-in",
+  "name": "Zoom through",
+  "description": "Zooms into the current shot into the next.",
+  "use_when": "Energetic intros, 'diving in' to a topic.",
+  "xfade": "zoomin",
+  "duration": 0.45,
+  "suggested_sfx": "whoosh",
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

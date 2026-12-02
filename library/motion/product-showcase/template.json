@@ -1,0 +1,56 @@
+{
+  "id": "product-showcase",
+  "name": "Product showcase with callouts",
+  "kind": "scene",
+  "description": "The product image floats and slowly tilts in 3D in front of a dashed ring and soft spotlight. Three feature callouts appear one by one: a pulsing dot on the product, a connector line drawing out and a card with the feature text. Optional product name and price pill. Without an image a stylized bottle placeholder is drawn.",
+  "use_when": "Product ads, e-commerce videos, launches, unboxing intros, feature highlights of a physical product.",
+  "default_duration": 6,
+  "params": {
+    "image": {
+      "type": "image",
+      "default": "",
+      "description": "Product image (file URL; cut-out PNG with transparency looks best). Empty = placeholder bottle."
+    },
+    "features": {
+      "type": "list",
+      "default": [
+        "Mantém gelado por 24 h",
+        "Aço inox sem BPA",
+        "Tampa à prova de vazamento"
+      ],
+      "description": "Up to 3 short feature texts."
+    },
+    "name": {
+      "type": "text",
+      "default": "Garrafa Térmica Pro",
+      "description": "Product name. Empty hides it."
+    },
+    "price": {
+      "type": "text",
+      "default": "R$ 149,90",
+      "description": "Price pill. Empty hides it."
+    },
+    "background": {
+      "type": "color",
+      "default": "#101114",
+      "description": "Background color."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#ff7a45",
+      "description": "Accent (ring, dots, price, placeholder product)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#ffffff",
+      "description": "Text and line color."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "headline",
+  "name": "Kinetic headline (hook)",
+  "kind": "overlay",
+  "description": "Big condensed headline whose words slam in one by one (scale + blur to sharp), with optional highlighted word(s) in a marker block, a slow push-in and a blur-out exit. Auto-fits long text.",
+  "use_when": "First 3 seconds of ads, reels and shorts (the hook), bold statements, section titles.",
+  "default_duration": 3,
+  "params": {
+    "text": {"type": "text", "default": "Você está editando seus vídeos errado", "description": "Headline text (best under ~8 words)."},
+    "highlight": {"type": "text", "default": "errado", "description": "Word(s) to highlight, separated by spaces or commas (accents/case ignored). Empty = none."},
+    "highlight_style": {"type": "enum", "options": ["marker", "color"], "default": "marker", "description": "marker = colored block behind the word; color = colored text only."},
+    "accent": {"type": "color", "default": "#ffe14d", "description": "Highlight color."},
+    "highlight_text": {"type": "color", "default": "#111111", "description": "Text color of highlighted words in marker style."},
+    "text_color": {"type": "color", "default": "#ffffff", "description": "Headline color."},
+    "uppercase": {"type": "boolean", "default": true, "description": "Uppercase the text."},
+    "size": {"type": "number", "default": 0, "description": "Font size in % of the short side of the frame (0 = auto: 14 portrait / 13 landscape). Shrinks automatically to fit."},
+    "position": {"type": "enum", "options": ["top", "center", "bottom"], "default": "center", "description": "Vertical placement."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

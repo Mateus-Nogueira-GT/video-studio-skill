@@ -1,0 +1,21 @@
+{
+  "id": "typewriter",
+  "name": "Typewriter reveal",
+  "description": "Words appear one by one as they are spoken.",
+  "use_when": "Storytelling, suspense, quotes, ASMR-style edits.",
+  "mode": "typewriter",
+  "max_words": 6,
+  "max_chars": 30,
+  "style": {
+    "font": "'Courier New', ui-monospace, monospace",
+    "weight": 700,
+    "size": 0.058,
+    "color": "#ffffff",
+    "active_color": "#ffffff",
+    "stroke": 0.1,
+    "stroke_color": "#000",
+    "y": 0.64,
+    "y_landscape": 0.84
+  },
+  "license": "MIT"
+}

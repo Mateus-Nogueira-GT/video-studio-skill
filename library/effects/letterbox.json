@@ -1,0 +1,19 @@
+{
+  "id": "letterbox",
+  "name": "Cinematic bars",
+  "category": "utility",
+  "description": "Adds black bars for a widescreen cinema aspect.",
+  "use_when": "Trailers, cinematic edits, documentaries. Only for horizontal (16:9) videos: on vertical video the bars would cover most of the frame.",
+  "params": {
+    "ratio": {
+      "default": 2.39,
+      "description": "Target aspect (2.39 scope, 1.85 flat)."
+    }
+  },
+  "filter": "drawbox=x=0:y=0:w=iw:h='max(0,(ih-iw/{ratio})/2)':color=black:t=fill,drawbox=x=0:y='ih-max(0,(ih-iw/{ratio})/2)':w=iw:h='max(0,(ih-iw/{ratio})/2)':color=black:t=fill",
+  "cost": "fast",
+  "requires_filters": [
+    "drawbox"
+  ],
+  "license": "MIT (original recipe)"
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* countdown-intro (MIT): film-leader style 3-2-1 with circle sweep, crosshair, dust and a title punch at the end. */
+  :root { --background:#1c1a17; --accent:#e9dfc6; --text_color:#f6f1e4; --title_color:#ffb02e;
+          --u: min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56)); }
+  .vs-portrait { --u: calc(var(--vs-width) / 80); }
+  .leader { position:absolute; inset:0; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--background) 75%, #fff) 0%, var(--background) 65%, #000 120%); overflow:hidden; }
+  .dial { position:absolute; left:50%; top:50%; width: min(calc(var(--u) * 64), calc(var(--vs-height) * .78)); aspect-ratio:1; translate: -50% -50%; border-radius:50%; }
+  .sweep { position:absolute; inset:0; border-radius:50%;
+           background: conic-gradient(from 0deg, color-mix(in srgb, var(--accent) 22%, transparent) 0 var(--a, 0deg), transparent var(--a, 0deg)); }
+  .ring { position:absolute; border-radius:50%; border: calc(var(--u) * .45) solid var(--accent); opacity:.85; }
+  .ring.o { inset:0; } .ring.i { inset: 9%; border-width: calc(var(--u) * .3); opacity:.6; }
+  .hand { position:absolute; left:50%; top:0; bottom:50%; width: calc(var(--u) * .35); margin-left: calc(var(--u) * -.175); background: var(--accent);
+          transform-origin: 50% 100%; transform: rotate(var(--a, 0deg)); opacity:.75; }
+  .cross { position:absolute; background: var(--accent); opacity:.45; }
+  .cross.h { left:0; right:0; top:50%; height: calc(var(--u) * .25); margin-top: calc(var(--u) * -.125); }
+  .cross.v { top:0; bottom:0; left:50%; width: calc(var(--u) * .25); margin-left: calc(var(--u) * -.125); }
+  .num { position:absolute; inset:0; display:grid; place-items:center; font: 400 min(calc(var(--u) * 40), calc(var(--vs-height) * .44))/1 var(--font-impact); color: var(--text_color);
+         font-variant-numeric: tabular-nums; text-shadow: 0 0 calc(var(--u) * 3) rgba(0,0,0,.35); }
+  .corner { position:absolute; font: 700 calc(var(--u) * 2.2)/1 var(--font-body); letter-spacing:.3em; color: var(--accent); opacity:.6; }
+  .corner.tl { left:5%; top:4%; } .corner.br { right:5%; bottom:4%; }
+  .dust { position:absolute; inset:0; }
+  .dust i { position:absolute; display:block; background:#000; border-radius:50%; opacity:.55; }
+  .dust b { position:absolute; top:0; bottom:0; width:1px; background: rgba(255,255,255,.25); }
+  .flash { position:absolute; inset:0; background: #fff; opacity:0; pointer-events:none; }
+  .vignette { position:absolute; inset:0; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.65)); }
+  .titlecard { position:absolute; inset:0; display:grid; place-items:center; background:#0b0a09; opacity:0; }
+  .title { font: 400 calc(var(--u) * 15)/1 var(--font-impact); color: var(--title_color); text-transform: uppercase; letter-spacing:.02em; text-align:center; padding: 0 6%; }
+</style></head>
+<body>
+  <div class="leader">
+    <div class="cross h"></div><div class="cross v"></div>
+    <div class="dial"><div class="sweep"></div><div class="ring o"></div><div class="ring i"></div><div class="hand"></div></div>
+    <div class="num">3</div>
+    <div class="corner tl" data-text="label">START</div><div class="corner br">FPS 24</div>
+    <div class="dust"></div>
+    <div class="vignette"></div>
+  </div>
+  <div class="titlecard"><div class="title" data-text="title">Vamos lá!</div></div>
+  <div class="flash"></div>
+<script>
+window.vsSetup = async (vs) => {
+  const P = vs.params, D = vs.meta.duration;
+  const from = Math.max(1, Math.min(10, parseInt(P.from, 10) || 3));
+  const hasTitle = !!String(P.title || '').trim();
+  const tail = hasTitle ? Math.min(1.6, D * 0.3) : 0;
+  const per = (D - tail) / from;
+  const root = document.documentElement, num = document.querySelector('.num'), dial = document.querySelector('.dial');
+  const flash = document.querySelector('.flash'), leader = document.querySelector('.leader');
+  const tc = document.querySelector('.titlecard'), title = document.querySelector('.title');
+  const dust = document.querySelector('.dust');
+  const W = vs.meta.width, H = vs.meta.height;
+  // Fit the title on one or two lines.
+  try { await document.fonts.ready; } catch (e) {}
+  let fs = parseFloat(getComputedStyle(title).fontSize);
+  for (let k = 0; k < 40 && (title.scrollWidth > title.clientWidth + 1 || title.offsetHeight > H * 0.5); k++) { fs *= 0.94; title.style.fontSize = fs + 'px'; }
+  // Deterministic "random" from an integer seed.
+  const rnd = s => { const x = Math.sin(s * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+  const dots = Array.from({ length: 5 }, () => { const i = document.createElement('i'); dust.appendChild(i); return i; });
+  const line = document.createElement('b'); dust.appendChild(line);
+  vs.onSeek(t => {
+    const end = D - tail;
+    const inCount = t < end;
+    const idx = Math.min(from - 1, Math.floor(t / per));
+    const p = inCount ? (t - idx * per) / per : 1;
+    num.textContent = String(from - idx);
+    root.style.setProperty('--a', (p * 360).toFixed(2) + 'deg');
+    // Number punches slightly at each new second.
+    const k = vs.ease.outBack(vs.clamp(p / 0.18));
+    num.style.transform = `scale(${(0.85 + 0.15 * k).toFixed(4)})`;
+    // Film frame (24 fps feel): jitter, dust and an occasional scratch.
+    const f = Math.floor(t * 24);
+    leader.style.transform = `translate(${((rnd(f) - .5) * W * 0.003).toFixed(1)}px, ${((rnd(f + 7) - .5) * H * 0.003).toFixed(1)}px)`;
+    leader.style.filter = `brightness(${(0.94 + rnd(f + 3) * 0.1).toFixed(3)})`;
+    dots.forEach((d, j) => {
+      const on = rnd(f * 5 + j) > 0.55;
+      d.style.opacity = on ? .55 : 0;
+      const sz = 2 + rnd(f * 9 + j) * W * 0.006;
+      d.style.width = d.style.height = sz.toFixed(1) + 'px';
+      d.style.left = (rnd(f * 3 + j * 11) * 100).toFixed(2) + '%';
+      d.style.top = (rnd(f * 7 + j * 13) * 100).toFixed(2) + '%';
+    });
+    line.style.opacity = rnd(f * 2 + 1) > 0.7 ? 1 : 0;
+    line.style.left = (10 + rnd(Math.floor(f / 6)) * 80).toFixed(2) + '%';
+    // Quick flash at each tick, and a bigger one into the title.
+    const sinceTick = t - idx * per;
+    let fl = inCount && idx > 0 ? Math.max(0, 0.35 - sinceTick * 3) : 0;
+    if (!inCount) fl = Math.max(0, 0.9 - (t - end) * 4);
+    flash.style.opacity = fl.toFixed(3);
+    // Title punch-in after the countdown.
+    if (hasTitle && !inCount) {
+      const q = vs.clamp((t - end) / 0.5);
+      tc.style.opacity = 1;
+      title.style.transform = `scale(${(1.35 - 0.35 * vs.ease.outBack(q)).toFixed(4)})`;
+      title.style.opacity = vs.clamp(q * 3);
+    } else { tc.style.opacity = 0; }
+  });
+};
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "id": "success",
+  "name": "Success chime",
+  "use_when": "Achievements, results, 'done' moments, offers. Lasts 1.2s.",
+  "source": "aevalsrc='0.45*(sin(2*PI*523.25*t)*exp(-t*6)+lt(0.09,t)*sin(2*PI*659.25*(t-0.09))*exp(-(t-0.09)*6)+lt(0.18,t)*sin(2*PI*783.99*(t-0.18))*exp(-(t-0.18)*4))':d=1.2:s=48000",
+  "filter": "",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 1.2
+}

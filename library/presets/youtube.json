@@ -1,0 +1,22 @@
+{
+  "id": "youtube",
+  "name": "YouTube / horizontal 16:9 Full HD",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "crf": 19,
+  "maxrate": "16M",
+  "audio_bitrate": "192k",
+  "loudness": -14,
+  "platforms": [
+    "youtube",
+    "vimeo",
+    "website"
+  ],
+  "safe_zone": {
+    "top": 0.05,
+    "bottom": 0.1,
+    "left": 0.05,
+    "right": 0.05
+  }
+}

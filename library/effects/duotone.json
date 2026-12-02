@@ -1,0 +1,21 @@
+{
+  "id": "duotone",
+  "name": "Duotone",
+  "category": "color",
+  "description": "Maps shadows to one color and highlights to another (poster look).",
+  "use_when": "Bold brand visuals, music, editorial, thumbnails.",
+  "params": {
+    "dark": {
+      "default": "#1b1464",
+      "description": "Shadow color."
+    },
+    "light": {
+      "default": "#ff5e7e",
+      "description": "Highlight color."
+    }
+  },
+  "filter": "format=gray,format=rgb24,lutrgb=r='{dark_r}+val*({light_r}-{dark_r})/255':g='{dark_g}+val*({light_g}-{dark_g})/255':b='{dark_b}+val*({light_b}-{dark_b})/255',format=yuv420p",
+  "cost": "fast",
+  "requires_filters": [],
+  "license": "MIT (original recipe)"
+}

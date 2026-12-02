@@ -1,0 +1,9 @@
+{
+  "id": "circle-open",
+  "name": "Iris open",
+  "description": "Circular iris opening from the center.",
+  "use_when": "Playful, retro, focus on a subject.",
+  "xfade": "circleopen",
+  "duration": 0.6,
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

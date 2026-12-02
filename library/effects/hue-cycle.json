@@ -1,0 +1,17 @@
+{
+  "id": "hue-cycle",
+  "name": "Hue cycle",
+  "category": "stylize",
+  "description": "Continuously rotates the hue (psychedelic).",
+  "use_when": "Music videos, party, trippy moments.",
+  "params": {
+    "speed": {
+      "default": 90,
+      "description": "Degrees per second."
+    }
+  },
+  "filter": "hue=h='t*{speed}'",
+  "cost": "fast",
+  "requires_filters": [],
+  "license": "MIT (original recipe)"
+}

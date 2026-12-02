@@ -1,0 +1,57 @@
+{
+  "id": "quote-slide",
+  "name": "Quote slide (editorial)",
+  "kind": "scene",
+  "description": "Documentary/editorial full-screen quote in a serif face: words surface one by one with a soft blur, the highlighted word turns italic in the accent color and gets an underline drawn under it, then the author line slides in after a thin rule. Large faded quotation mark, warm vignette, optional grain and a slow push-in over the whole clip.",
+  "use_when": "Quotes, testimonials, interview pull-quotes, book or film excerpts, manifesto lines, documentary inter-titles.",
+  "default_duration": 7,
+  "params": {
+    "quote": {
+      "type": "text",
+      "default": "A simplicidade é o último grau de sofisticação.",
+      "description": "The quote. You can also mark the highlighted word inline as *word*."
+    },
+    "highlight": {
+      "type": "text",
+      "default": "simplicidade",
+      "description": "Word(s) to emphasize (accent italic + underline). Empty = none."
+    },
+    "author": {
+      "type": "text",
+      "default": "Autor Desconhecido",
+      "description": "Author name. Empty hides it."
+    },
+    "role": {
+      "type": "text",
+      "default": "Ensaísta",
+      "description": "Line under the author (role, book, year). Empty hides it."
+    },
+    "background": {
+      "type": "color",
+      "default": "#14110d",
+      "description": "Background color."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#e2a64a",
+      "description": "Highlight, quotation mark and rule color."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#f3ebdd",
+      "description": "Text color."
+    },
+    "grain": {
+      "type": "boolean",
+      "default": false,
+      "description": "Animated film grain texture. Off by default: grain makes every frame slower to capture/encode (~+30% render time)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "countdown",
+  "name": "Countdown (3, 2, 1)",
+  "kind": "overlay",
+  "description": "Big centered countdown inside a translucent disc with a tick dial and a ring that drains for each number. Numbers slam in with blur and shrink out; an optional final word ('JÁ!') fills the ring. Seconds per number = duration / count.",
+  "use_when": "Before a reveal, a before/after, a challenge, a launch or a live start. Set duration = seconds you want the countdown to take.",
+  "default_duration": 4,
+  "params": {
+    "from": {"type": "number", "default": 3, "description": "Starting number (counts down to 1)."},
+    "final": {"type": "text", "default": "JÁ!", "description": "Word shown after 1. Empty = end on 1."},
+    "label": {"type": "text", "default": "Começa em", "description": "Small caption under the dial. Empty hides it."},
+    "accent": {"type": "color", "default": "#ff3d6e", "description": "Ring and flash color."},
+    "text_color": {"type": "color", "default": "#ffffff", "description": "Number color."},
+    "disc": {"type": "color", "default": "rgba(10,10,14,.62)", "description": "Disc background."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

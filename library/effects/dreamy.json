@@ -1,0 +1,15 @@
+{
+  "id": "dreamy",
+  "name": "Dreamy soft focus",
+  "category": "light",
+  "description": "Glow plus lifted shadows and softer contrast.",
+  "use_when": "Weddings, memories, lifestyle, beauty.",
+  "params": {},
+  "graph": "{in}format=gbrp,split[a{u}][b{u}];[b{u}]gblur=sigma=24[g{u}];[a{u}][g{u}]blend=all_mode=softlight:all_opacity=0.6,eq=contrast=0.92:brightness=0.03:saturation=1.08,format=yuv420p{out}",
+  "cost": "medium",
+  "requires_filters": [
+    "gblur",
+    "blend"
+  ],
+  "license": "MIT (original recipe)"
+}

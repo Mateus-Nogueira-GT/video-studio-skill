@@ -1,0 +1,12 @@
+{
+  "title": "Brand animation: manifesto + logo reveal + end screen (no footage)",
+  "output": { "preset": "youtube", "path": "../out/brand-sting.mp4" },
+  "clips": [
+    { "template": "kinetic-typography", "duration": 4.5, "transition": { "id": "zoom-in", "duration": 0.4 } },
+    { "template": "logo-reveal", "duration": 4, "params": { "logo": "../media/logo.png", "brand": "AURORA", "tagline": "Café que acorda ideias", "accent": "#f97316", "background": "#0f172a" },
+      "transition": { "id": "crossfade", "duration": 0.5 } },
+    { "template": "end-screen", "duration": 4 }
+  ],
+  "audio": { "sfx": [ { "id": "riser", "at": 2.3 }, { "id": "impact", "at": 4.6 }, { "id": "sparkle", "at": 5.2, "volume": 0.5 } ],
+             "music": { "src": "../media/music.wav", "volume": 0.35, "duck": false } }
+}

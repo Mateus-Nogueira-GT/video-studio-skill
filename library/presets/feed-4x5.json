@@ -1,0 +1,16 @@
+{
+  "id": "feed-4x5",
+  "name": "Portrait 4:5 (Instagram/Facebook/LinkedIn feed ads)",
+  "width": 1080,
+  "height": 1350,
+  "fps": 30,
+  "crf": 20,
+  "maxrate": "10M",
+  "audio_bitrate": "192k",
+  "loudness": -14,
+  "platforms": [
+    "instagram-feed",
+    "facebook-ads",
+    "linkedin"
+  ]
+}

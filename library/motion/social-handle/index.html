@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  :root { --accent:#7c5cff; --accent2:#ff5c8a; --text_color:#ffffff; --panel:rgba(12,12,16,.82);
+          --u: calc(min(var(--vs-width), var(--vs-height)) / 100); }
+  .stage { position:absolute; display:flex; font-size: calc(var(--u) * 4.8); }
+  .vs-landscape .stage { font-size: calc(var(--u) * 4.2); }
+  .c-bottom-left .stage  { left:6%; bottom:21%; }
+  .c-bottom-right .stage { right:6%; bottom:21%; }
+  .c-top-left .stage     { left:6%; top:13%; }
+  .c-top-right .stage    { right:6%; top:13%; }
+  .vs-landscape.c-bottom-left .stage, .vs-landscape.c-bottom-right .stage { bottom:8%; }
+  .vs-landscape.c-top-left .stage, .vs-landscape.c-top-right .stage { top:7%; }
+  .vs-landscape.c-bottom-left .stage, .vs-landscape.c-top-left .stage { left:4%; }
+  .vs-landscape.c-bottom-right .stage, .vs-landscape.c-top-right .stage { right:4%; }
+
+  .exit { animation: out .45s cubic-bezier(.6,0,.9,.3) calc(var(--vs-duration) - .5s) forwards; }
+  .slide { animation: slideL .7s cubic-bezier(.2,.9,.25,1.1) both; }
+  .right .slide { animation-name: slideR; }
+  .pill { position:relative; display:flex; align-items:center; gap:.55em; padding:.32em 1.05em .32em .32em; border-radius:999px;
+          background: var(--panel); color: var(--text_color); white-space:nowrap;
+          box-shadow: 0 .25em .9em rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.1);
+          clip-path: inset(0 calc(100% - 1.9em) 0 0 round 999px); animation: open .6s cubic-bezier(.2,.9,.2,1) .35s both; }
+  .right .pill { flex-direction: row-reverse; padding:.32em .32em .32em 1.05em; clip-path: inset(0 0 0 calc(100% - 1.9em) round 999px); animation-name: openR; }
+  .icon { flex:none; width:1.6em; height:1.6em; border-radius:50%; display:grid; place-items:center;
+          background: linear-gradient(135deg, var(--accent), var(--accent2)); animation: pop .55s cubic-bezier(.3,1.6,.5,1) .1s both; }
+  .icon svg { width:62%; height:62%; fill:none; stroke:#fff; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .icon svg .solid { fill:#fff; stroke:none; }
+  .txt { display:flex; flex-direction:column; line-height:1.05; animation: txt .5s cubic-bezier(.2,.9,.25,1) .55s both; }
+  .right .txt { align-items:flex-end; }
+  .label { font: 600 .5em/1.2 var(--font-body); text-transform:uppercase; letter-spacing:.14em; opacity:.72; }
+  .handle { font: 800 1em/1.1 var(--font-display); letter-spacing:-.005em; }
+  @keyframes slideL { from { opacity:0; transform: translateX(-30%); } to { opacity:1; transform:none; } }
+  @keyframes slideR { from { opacity:0; transform: translateX(30%); } to { opacity:1; transform:none; } }
+  @keyframes open { to { clip-path: inset(0 0 0 0 round 999px); } }
+  @keyframes openR { to { clip-path: inset(0 0 0 0 round 999px); } }
+  @keyframes pop { from { transform: scale(0) rotate(-90deg); } to { transform: none; } }
+  @keyframes txt { from { opacity:0; transform: translateY(35%); } to { opacity:1; transform:none; } }
+  @keyframes out { to { opacity:0; transform: translateY(20%) scale(.92); filter: blur(4px); } }
+</style>
+<script>
+  const ICONS = {
+    at: '<circle cx="12" cy="12" r="3.6"/><path d="M15.6 8.4v4.8a2.4 2.4 0 0 0 4.8 0V12a8.4 8.4 0 1 0-3.3 6.7"/>',
+    play: '<circle cx="12" cy="12" r="8.6"/><path class="solid" d="M10 8.2v7.6l6-3.8z"/>',
+    camera: '<path d="M3.5 8.5a1.5 1.5 0 0 1 1.5-1.5h2.6l1.5-2.2h5.8l1.5 2.2H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><circle cx="12" cy="12.8" r="3.3"/>',
+    user: '<circle cx="12" cy="8.6" r="3.8"/><path d="M4.8 20c.9-3.6 3.7-5.6 7.2-5.6s6.3 2 7.2 5.6"/>',
+    heart: '<path d="M12 19.5s-7.5-4.6-7.5-10a4.2 4.2 0 0 1 7.5-2.6 4.2 4.2 0 0 1 7.5 2.6c0 5.4-7.5 10-7.5 10z"/>',
+  };
+  window.vsSetup = vs => {
+    const P = vs.params, root = document.documentElement;
+    const c = String(P.corner || "bottom-left").toLowerCase();
+    const corner = ["top-left", "top-right", "bottom-left", "bottom-right"].includes(c) ? c : "bottom-left";
+    root.classList.add("c-" + corner);
+    if (corner.endsWith("right")) root.classList.add("right");
+    document.querySelector(".icon svg").innerHTML = ICONS[P.icon] || ICONS.at;
+  };
+</script></head>
+<body>
+  <div class="stage"><div class="exit"><div class="slide"><div class="pill">
+    <div class="icon"><svg viewBox="0 0 24 24"></svg></div>
+    <div class="txt"><span class="label" data-text="label" data-show="label">Siga</span><span class="handle" data-text="handle">@seuperfil</span></div>
+  </div></div></div></div>
+</body></html>

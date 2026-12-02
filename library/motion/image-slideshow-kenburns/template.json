@@ -1,0 +1,18 @@
+{
+  "id": "image-slideshow-kenburns",
+  "name": "Image slideshow (Ken Burns)",
+  "kind": "scene",
+  "description": "Up to 6 photos spread evenly over the duration, each with a slow Ken Burns pan/zoom in a different direction and soft crossfades between them. Optional caption per image (accent bar + text over a bottom scrim) and an optional 01/04 counter. Without images it shows generated placeholder landscapes so the layout can be previewed.",
+  "use_when": "Photo montages, memories, travel recaps, real-estate tours, product galleries, documentary stills, B-roll from still images.",
+  "default_duration": 10,
+  "params": {
+    "images": {"type": "list", "default": [], "description": "Up to 6 image file URLs, in order. Empty = placeholder landscapes."},
+    "captions": {"type": "list", "default": ["O início da jornada", "Dias de sol", "Noites estreladas", "Até a próxima"], "description": "Optional caption per image (same order). Empty strings skip a caption."},
+    "show_counter": {"type": "boolean", "default": false, "description": "Show a small 01 / 04 counter in the top-right corner."},
+    "background": {"type": "color", "default": "#000000", "description": "Color shown behind/before the first image."},
+    "accent": {"type": "color", "default": "#ffcc4d", "description": "Caption bar color."},
+    "text_color": {"type": "color", "default": "#ffffff", "description": "Caption text color."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

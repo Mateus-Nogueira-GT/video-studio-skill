@@ -1,0 +1,16 @@
+{
+  "title": "Cinematic montage: motivated transitions with matching sound design",
+  "output": { "preset": "youtube", "path": "../out/cinematic-montage.mp4" },
+  "clips": [
+    { "src": "../media/broll1.mp4", "in": 0, "out": 2.5, "transition": "whip-left" },
+    { "src": "../media/broll2.mp4", "in": 0, "out": 2.5, "transition": "flash-white",
+      "effects": [ { "id": "camera-shake", "start": 2.1, "end": 2.5 } ] },
+    { "src": "../media/broll3.mp4", "in": 0, "out": 2.5, "transition": "glitch" },
+    { "image": "../media/photo3.jpg", "duration": 2.5, "transition": "zoom-in" },
+    { "src": "../media/broll1.mp4", "in": 3, "out": 5.5, "transition": { "id": "dip-to-black", "duration": 1 } },
+    { "image": "../media/photo4.jpg", "duration": 3, "effects": [ { "id": "fade-out", "params": { "fade": 1 } } ] }
+  ],
+  "look": { "id": "teal-orange", "strength": 0.85 },
+  "effects": [ "film-grain", { "id": "letterbox", "params": { "ratio": 2.39 } }, { "id": "light-leak", "start": 6.5, "end": 8.5 } ],
+  "audio": { "auto_transition_sfx": true, "music": { "src": "../media/music.wav", "volume": 0.6, "duck": false, "fade_out": 2 } }
+}

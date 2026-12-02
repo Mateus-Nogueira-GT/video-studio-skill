@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.part
+/out/
+/renders/
+examples/media/
+examples/**/*.mp4
+examples/**/*.mov
+examples/**/*.srt
+examples/**/*.words.json
+!examples/media/.gitkeep
+dist/
+examples/out/

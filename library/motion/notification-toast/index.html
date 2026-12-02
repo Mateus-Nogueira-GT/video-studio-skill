@@ -1,0 +1,80 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  :root { --accent:#3d7bff; --accent2:#7c5cff; --card:rgba(246,246,248,.94); --text_color:#121318;
+          --u: calc(min(var(--vs-width), var(--vs-height)) / 100); }
+  .stack { position:absolute; left:50%; top:13%; width: min(90vw, calc(var(--u) * 90)); margin-left: calc(min(90vw, calc(var(--u) * 90)) / -2);
+           font-size: calc(var(--u) * 3.5); }
+  .vs-landscape .stack { width: calc(var(--u) * 70); margin-left: calc(var(--u) * -35); top:6%; font-size: calc(var(--u) * 3.1); }
+  .vs-landscape.side-right .stack { left:auto; right:3%; margin-left:0; }
+  .pos-center .stack { top:34%; }
+  .vs-landscape.pos-center .stack { top:30%; }
+  .card { position:absolute; left:0; right:0; top:0; display:flex; gap:.75em; padding: .85em 1em .95em .85em;
+          border-radius: 1.15em; background: var(--card); color: var(--text_color);
+          box-shadow: 0 .5em 1.6em rgba(0,0,0,.32), 0 .1em .3em rgba(0,0,0,.18); will-change: transform, opacity; transform-origin: 50% 0; }
+  .icon { flex:none; width:2.5em; height:2.5em; border-radius:.62em; display:grid; place-items:center;
+          background: linear-gradient(145deg, var(--accent), var(--accent2)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
+  .icon svg { width:58%; height:58%; fill:#fff; }
+  .body { flex:1; min-width:0; }
+  .meta { display:flex; justify-content:space-between; align-items:baseline; gap:.6em;
+          font: 600 .78em/1.2 var(--font-body); text-transform:uppercase; letter-spacing:.05em; opacity:.55; }
+  .title { font: 700 1em/1.25 var(--font-body); margin-top:.18em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .msg { font: 400 .94em/1.3 var(--font-body); opacity:.85; margin-top:.08em;
+         display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+</style>
+<script>
+  const GLYPH = '<path d="M12 2.5a6.2 6.2 0 0 0-6.2 6.2v3.6L4 15.6c-.4.7.1 1.5.9 1.5h14.2c.8 0 1.3-.8.9-1.5l-1.8-3.3V8.7A6.2 6.2 0 0 0 12 2.5zM9.4 18.6a2.7 2.7 0 0 0 5.2 0z"/>';
+  window.vsSetup = async vs => {
+    const P = vs.params, D = vs.meta.duration, root = document.documentElement;
+    root.classList.add(String(P.position || "top") === "center" ? "pos-center" : "pos-top");
+    if (String(P.side || "center") === "right") root.classList.add("side-right");
+    let items = Array.isArray(P.items) && P.items.length ? P.items : [{ app: P.app, title: P.title, message: P.message, time: P.time }];
+    items = items.slice(0, 3);
+    const stack = document.querySelector(".stack");
+    const cards = items.map(it => {
+      const c = document.createElement("div");
+      c.className = "card";
+      c.innerHTML = `<div class="icon"><svg viewBox="0 0 24 24">${GLYPH}</svg></div><div class="body"><div class="meta"><span class="app"></span><span class="time"></span></div><div class="title"></div><div class="msg"></div></div>`;
+      c.querySelector(".app").textContent = it.app || "Mensagens";
+      c.querySelector(".time").textContent = it.time || "agora";
+      c.querySelector(".title").textContent = it.title || "";
+      c.querySelector(".msg").textContent = it.message || "";
+      if (!it.title) c.querySelector(".title").remove();
+      if (!it.message) c.querySelector(".msg").remove();
+      stack.appendChild(c);
+      return c;
+    });
+    await document.fonts.ready;
+    const gap = parseFloat(getComputedStyle(stack).fontSize) * 0.6;
+    const hs = cards.map(c => c.offsetHeight);
+    // Arrivals spread over the first ~45% of the clip; exit begins 0.55 s before the end.
+    const n = cards.length, first = 0.25, last = n > 1 ? Math.min(D * 0.45, first + (n - 1) * 1.4) : first;
+    const at = cards.map((_, i) => n > 1 ? first + (last - first) * i / (n - 1) : first);
+    const exitAt = D - 0.6;
+    const drop = vs.meta.height * 0.25;
+    vs.onSeek(t => {
+      // Newest card sits on top; older cards are pushed down by the eased height of newer ones.
+      const e = at.map(a => vs.ease.outCubic(vs.progress(t, a, 0.5)));
+      cards.forEach((c, i) => {
+        const k = vs.progress(t, at[i], 0.65);
+        const spring = vs.ease.outBack(k, 1.3);
+        let y = 0;
+        for (let j = i + 1; j < n; j++) y += e[j] * (hs[j] + gap);
+        y -= (1 - spring) * (drop + hs[i]);
+        const ex = vs.ease.inOutCubic(vs.progress(t, exitAt + (n - 1 - i) * 0.06, 0.45));
+        y -= ex * (drop + hs[i] + y);
+        const depth = cards.slice(i + 1).reduce((s, _, j) => s + e[i + 1 + j], 0);
+        const sc = 1 - 0.035 * depth;
+        const op = Math.min(vs.clamp(k * 3), 1 - ex) * (1 - 0.05 * depth);
+        c.style.transform = `translateY(${y.toFixed(2)}px) scale(${sc.toFixed(4)})`;
+        c.style.opacity = op.toFixed(3);
+        c.style.zIndex = 10 + i;
+      });
+    });
+  };
+</script></head>
+<body>
+  <div class="stack"></div>
+</body></html>

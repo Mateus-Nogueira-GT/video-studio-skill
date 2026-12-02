@@ -1,0 +1,19 @@
+{
+  "id": "cool",
+  "name": "Cool down",
+  "category": "color",
+  "description": "Shifts white balance cooler.",
+  "use_when": "Tech, thriller, winter, fix orange indoor light.",
+  "params": {
+    "kelvin": {
+      "default": 8500,
+      "description": "Higher = cooler (6500 neutral)."
+    }
+  },
+  "filter": "colortemperature=temperature={kelvin}",
+  "cost": "fast",
+  "requires_filters": [
+    "colortemperature"
+  ],
+  "license": "MIT (original recipe)"
+}

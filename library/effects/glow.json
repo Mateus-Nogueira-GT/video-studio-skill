@@ -1,0 +1,24 @@
+{
+  "id": "glow",
+  "name": "Glow / bloom",
+  "category": "light",
+  "description": "Soft highlight bloom (screen-blended blurred copy).",
+  "use_when": "Dreamy, beauty, fashion, night lights, premium product shots.",
+  "params": {
+    "radius": {
+      "default": 18,
+      "description": "Blur radius of the glow."
+    },
+    "amount": {
+      "default": 0.35,
+      "description": "Glow opacity 0–1."
+    }
+  },
+  "graph": "{in}format=gbrp,split[a{u}][b{u}];[b{u}]gblur=sigma={radius}[g{u}];[a{u}][g{u}]blend=all_mode=screen:all_opacity={amount},format=yuv420p{out}",
+  "cost": "medium",
+  "requires_filters": [
+    "gblur",
+    "blend"
+  ],
+  "license": "MIT (original recipe)"
+}

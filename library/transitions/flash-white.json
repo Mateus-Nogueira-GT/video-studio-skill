@@ -1,0 +1,10 @@
+{
+  "id": "flash-white",
+  "name": "Flash to white",
+  "description": "Bright white flash between shots.",
+  "use_when": "Energetic cuts, memories, reveals, beat drops.",
+  "xfade": "fadewhite",
+  "duration": 0.4,
+  "suggested_sfx": "impact",
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "blinds",
+  "name": "Slices",
+  "description": "Horizontal slices reveal the next shot.",
+  "use_when": "Stylish modern edits, tech.",
+  "xfade": "hrslice",
+  "duration": 0.5,
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

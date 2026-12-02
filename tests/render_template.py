@@ -1,0 +1,54 @@
+"""Developer helper: render one motion template and save a contact sheet for visual QA.
+
+    python tests/render_template.py lower-third --size 1080x1920 --duration 5 --params '{"title":"Ana"}'
+
+Writes <out>/<id>-<w>x<h>.mov|mp4 and <out>/<id>-<w>x<h>-sheet.png (6 frames over a test pattern).
+"""
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from vstudio.browser import render_html  # noqa: E402
+from vstudio.ffmpeg import ffmpeg_bin  # noqa: E402
+from vstudio.util import LIBRARY, load_json  # noqa: E402
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("id")
+    ap.add_argument("--size", default="1080x1920")
+    ap.add_argument("--duration", type=float)
+    ap.add_argument("--fps", type=float, default=30)
+    ap.add_argument("--params", default="{}")
+    ap.add_argument("--out", default=str(Path.home() / ".video-studio-skill" / "dev"))
+    a = ap.parse_args()
+    tdir = LIBRARY / "motion" / a.id
+    meta = load_json(tdir / "template.json")
+    params = {k: v.get("default") for k, v in meta.get("params", {}).items()}
+    params.update(json.loads(a.params))
+    w, h = map(int, a.size.lower().split("x"))
+    dur = a.duration or meta.get("default_duration", 5)
+    alpha = meta.get("kind") == "overlay"
+    out = Path(a.out) / f"{a.id}-{w}x{h}"
+    video = render_html(tdir / "index.html", out, width=w, height=h, fps=a.fps, duration=dur, params=params, alpha=alpha)
+    n = round(dur * a.fps)
+    picks = [int(n * k / 6) for k in range(6)]
+    sel = "+".join(f"eq(n\\,{p})" for p in picks)
+    sheet = Path(str(out) + "-sheet.png")
+    tile_w = 360 if h >= w else 480
+    if alpha:
+        fc = f"[0][1]overlay=shortest=1,select='{sel}',scale={tile_w}:-1,tile=6x1"
+        cmd = [ffmpeg_bin(), "-v", "error", "-y", "-f", "lavfi", "-i", f"testsrc2=s={w}x{h}:r={a.fps}:d={dur}",
+               "-i", str(video), "-filter_complex", fc, "-frames:v", "1", str(sheet)]
+    else:
+        cmd = [ffmpeg_bin(), "-v", "error", "-y", "-i", str(video), "-vf", f"select='{sel}',scale={tile_w}:-1,tile=6x1",
+               "-frames:v", "1", str(sheet)]
+    subprocess.run(cmd, check=True)
+    print(json.dumps({"video": str(video), "sheet": str(sheet), "frames_at": [round(p / a.fps, 2) for p in picks]}))
+
+
+if __name__ == "__main__":
+    main()

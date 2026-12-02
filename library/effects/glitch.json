@@ -1,0 +1,28 @@
+{
+  "id": "glitch",
+  "name": "Digital glitch",
+  "category": "retro",
+  "description": "Flickering RGB split, noise and jitter that fires in bursts.",
+  "use_when": "Tech/AI content, transitions, error/hacker moments, beat hits (0.2–1 s windows).",
+  "params": {
+    "shift": {
+      "default": 18,
+      "description": "Red/blue offset in pixels."
+    },
+    "shift2": {
+      "default": 6,
+      "description": "Green vertical offset."
+    },
+    "rate": {
+      "default": 9,
+      "description": "Flickers per second."
+    }
+  },
+  "filter": "rgbashift=rh={shift}:bh=-{shift}:gv={shift2}:edge=wrap,noise=alls=25:allf=t,crop=iw-8:ih:'4+4*sin(t*90)':0,scale={W}:{H}",
+  "gate_extra": "lt(mod(t*{rate},1),0.45)",
+  "cost": "fast",
+  "requires_filters": [
+    "rgbashift"
+  ],
+  "license": "MIT (original recipe)"
+}

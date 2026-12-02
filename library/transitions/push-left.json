@@ -1,0 +1,10 @@
+{
+  "id": "push-left",
+  "name": "Push left",
+  "description": "Next shot pushes the current one out.",
+  "use_when": "Slideshows, product features, lists.",
+  "xfade": "smoothleft",
+  "duration": 0.5,
+  "suggested_sfx": "swoosh",
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

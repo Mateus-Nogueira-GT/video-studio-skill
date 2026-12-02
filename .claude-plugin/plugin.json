@@ -1,0 +1,9 @@
+{
+  "name": "video-studio",
+  "description": "Edit videos, motion graphics, captions, color, sound and exports from plain-language requests (ffmpeg + browser, local and free).",
+  "version": "0.1.0",
+  "author": { "name": "Mateus-Nogueira-GT" },
+  "repository": "https://github.com/Mateus-Nogueira-GT/video-studio-skill",
+  "license": "MIT",
+  "skills": ["./"]
+}

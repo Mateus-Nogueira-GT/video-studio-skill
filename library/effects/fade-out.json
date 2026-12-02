@@ -1,0 +1,21 @@
+{
+  "id": "fade-out",
+  "name": "Fade out to black",
+  "category": "utility",
+  "description": "Fades to black at the end of the window.",
+  "use_when": "Video end, chapter ends.",
+  "params": {
+    "fade": {
+      "default": 0.8,
+      "description": "Seconds."
+    }
+  },
+  "filter": "fade=t=out:st={fade_start}:d={fade}",
+  "self_timed": true,
+  "computed": {
+    "fade_start": "end-fade"
+  },
+  "cost": "fast",
+  "requires_filters": [],
+  "license": "MIT (original recipe)"
+}

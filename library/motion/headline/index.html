@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  :root { --accent:#ffe14d; --text_color:#ffffff; --highlight_text:#111111;
+          --u: calc(min(var(--vs-width), var(--vs-height)) / 100); }
+  .stage { position:absolute; left:7%; right:7%; top:50%; transform:translateY(-50%); display:flex; justify-content:center; }
+  .pos-top .stage { top:14%; transform:none; }
+  .pos-bottom .stage { top:auto; bottom:21%; transform:none; }
+  .vs-landscape .stage { left:10%; right:10%; }
+  .vs-landscape.pos-top .stage { top:9%; }
+  .vs-landscape.pos-bottom .stage { bottom:11%; }
+  .exit { animation: out .4s cubic-bezier(.6,0,.9,.3) calc(var(--vs-duration) - .42s) forwards; }
+  .push { animation: push var(--vs-duration) cubic-bezier(.25,.6,.4,1) both; }
+  .h { text-align:center; color: var(--text_color); font: 400 calc(var(--u) * var(--fs, 13))/1.02 var(--font-impact);
+       letter-spacing:.005em; text-wrap: balance;
+       text-shadow: 0 calc(var(--u) * .5) 0 rgba(0,0,0,.35), 0 calc(var(--u) * 1) calc(var(--u) * 4) rgba(0,0,0,.55); }
+  .upper .h { text-transform: uppercase; }
+  .w { display:inline-block; margin: 0 .12em; will-change: transform, filter;
+       animation: slam .5s cubic-bezier(.16,1,.3,1) both; }
+  .w.hl { color: var(--accent); }
+  .marker .w.hl { color: var(--highlight_text); text-shadow:none; position:relative; z-index:0; padding: 0 .1em; }
+  .marker .w.hl::before { content:""; position:absolute; z-index:-1; left:-.02em; right:-.02em; top:.06em; bottom:.02em;
+       background: var(--accent); border-radius:.08em; transform-origin:left; transform: skewX(-6deg) scaleX(0);
+       box-shadow: 0 calc(var(--u) * .8) calc(var(--u) * 3) rgba(0,0,0,.35);
+       animation: mark .35s cubic-bezier(.2,.9,.25,1) both; animation-delay: inherit; }
+  @keyframes slam {
+    0% { opacity:0; transform: scale(2.6) translateY(-6%); filter: blur(14px); }
+    40% { opacity:1; }
+    70% { transform: scale(.94); filter: blur(0); }
+    100% { opacity:1; transform: scale(1); filter: blur(0); }
+  }
+  @keyframes mark { to { transform: skewX(-6deg) scaleX(1); } }
+  @keyframes push { from { transform: scale(1); } to { transform: scale(1.05); } }
+  @keyframes out { to { opacity:0; transform: scale(1.15); filter: blur(10px); } }
+</style>
+<script>
+  window.vsSetup = async vs => {
+    const P = vs.params, D = vs.meta.duration, root = document.documentElement;
+    const pos = String(P.position || "center").toLowerCase();
+    root.classList.add("pos-" + (["top", "center", "bottom"].includes(pos) ? pos : "center"));
+    if (P.uppercase !== false && P.uppercase !== "false") root.classList.add("upper");
+    if (String(P.highlight_style || "marker") === "marker") root.classList.add("marker");
+    const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\p{L}\p{N}]/gu, "");
+    const hl = new Set(String(P.highlight || "").split(/[\s,]+/).map(norm).filter(Boolean));
+    const words = String(P.text || "").split(/\s+/).filter(Boolean);
+    const h = document.querySelector(".h");
+    // Words land within the first ~45% of the clip (max 1.6 s), like a hook.
+    const step = words.length > 1 ? Math.min(0.2, Math.min(1.6, D * 0.45) / (words.length - 1)) : 0;
+    words.forEach((w, i) => {
+      const s = document.createElement("span");
+      s.className = "w" + (hl.has(norm(w)) ? " hl" : "");
+      s.textContent = w;
+      s.style.animationDelay = (0.08 + i * step) + "s";
+      h.appendChild(s);
+      h.appendChild(document.createTextNode(" "));
+    });
+    // Fit: shrink until the block is no taller than the allowed share of the frame.
+    // (offset* sizes ignore transforms, so the words' entrance scale does not skew the measure.)
+    await document.fonts.ready;
+    const maxH = vs.meta.height * (vs.meta.width < vs.meta.height ? 0.36 : 0.5);
+    const maxW = h.parentElement.parentElement.parentElement.clientWidth;
+    let fs = Number(P.size) || (vs.meta.width < vs.meta.height ? 14 : 13);
+    root.style.setProperty("--fs", fs);
+    const spans = [...h.querySelectorAll(".w")];
+    const tooBig = () => h.offsetHeight > maxH || spans.some(s => s.offsetWidth > maxW);
+    while (fs > 4 && tooBig()) {
+      fs -= 0.5; root.style.setProperty("--fs", fs);
+    }
+  };
+</script></head>
+<body>
+  <div class="stage"><div class="exit"><div class="push"><div class="h"></div></div></div></div>
+</body></html>

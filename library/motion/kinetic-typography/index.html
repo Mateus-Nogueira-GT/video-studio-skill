@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* kinetic-typography (MIT): short phrases slam, slide, spin and drop in over full-frame color panels. */
+  :root { --background:#111114; --accent:#ffd60a; --accent2:#ff3b30; --text_color:#ffffff;
+          --u: min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56)); }
+  .panel { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .panel::before { content:""; position:absolute; inset:-10%; opacity:.07;
+                   background: repeating-linear-gradient(-45deg, currentColor 0 2px, transparent 2px calc(var(--u) * 3)); }
+  .phrase { position:relative; width: 88%; text-align:center; text-transform:uppercase; text-wrap: balance;
+            font: 400 calc(var(--u) * 16)/.94 var(--font-impact); letter-spacing:.005em; }
+  .vs-portrait .phrase { font-size: calc(var(--u) * 30); }
+  .inner { position:relative; width:100%; display:flex; justify-content:center; }
+  .word { display:inline-block; white-space:nowrap; }
+  .ch { display:inline-block; }
+  .hl { color: var(--hl); }
+  .hl { position:relative; }
+  .hl::after { content:""; position:absolute; left:0; right:0; bottom:-.02em; height:.08em; background: var(--hl); transform-origin:left; }
+  .count { position:absolute; left: 6%; bottom: 5%; font: 700 calc(var(--u) * 2.2)/1 var(--font-body); letter-spacing:.2em; opacity:.6; }
+  .ticks { position:absolute; right: 6%; bottom: 5.4%; display:flex; gap: calc(var(--u) * .8); }
+  .ticks b { display:block; width: calc(var(--u) * 3.2); height: calc(var(--u) * .5); background: currentColor; opacity:.3; }
+  .ticks b.on { opacity: 1; }
+</style></head>
+<body>
+<script>
+// [panel color, text color, highlight color] (CSS var names)
+const SCHEMES = [['--background', '--text_color', '--accent'], ['--accent', '--background', '--accent2'], ['--accent2', '--text_color', '--background']];
+
+function parse(line) {   // "*word*" = highlighted
+  return line.split(/\s+/).filter(Boolean).map(w => { const m = w.match(/^\*(.+)\*([.,!?:;]*)$/); return m ? { t: m[1] + m[2], hl: true } : { t: w.replace(/\*/g, ''), hl: false }; });
+}
+
+window.vsSetup = async (vs) => {
+  try { await document.fonts.ready; } catch (e) {}
+  let lines = vs.params.lines;
+  if (typeof lines === 'string') lines = lines.split(/\n|\|/);
+  lines = (lines || []).map(s => String(s).trim()).filter(Boolean);
+  if (!lines.length) lines = ['Você ainda não viu nada'];
+  const D = vs.meta.duration, n = lines.length, slot = D / n;
+  const W = vs.meta.width, H = vs.meta.height;
+  const OVER = 'cubic-bezier(.34,1.56,.64,1)', EXPO = 'cubic-bezier(.16,1,.3,1)', IN = 'cubic-bezier(.7,0,.84,0)';
+  const ms = s => Math.max(0, s * 1000);
+
+  lines.forEach((line, i) => {
+    const [bg, fg, hl] = SCHEMES[i % 3];
+    const panel = document.createElement('div');
+    panel.className = 'panel';
+    panel.style.background = `var(${bg})`; panel.style.color = `var(${fg})`; panel.style.setProperty('--hl', `var(${hl})`);
+    panel.style.zIndex = i + 1;
+    const ph = document.createElement('div'); ph.className = 'phrase';
+    parse(line).forEach((w, wi, arr) => {
+      const we = document.createElement('span'); we.className = 'word' + (w.hl ? ' hl' : '');
+      Array.from(w.t).forEach(c => { const ce = document.createElement('span'); ce.className = 'ch'; ce.textContent = c; we.appendChild(ce); });
+      ph.appendChild(we);
+      if (wi < arr.length - 1) ph.appendChild(document.createTextNode(' '));
+    });
+    const inner = document.createElement('div'); inner.className = 'inner';
+    inner.appendChild(ph); panel.appendChild(inner);
+    const count = document.createElement('div'); count.className = 'count';
+    count.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+    const ticks = document.createElement('div'); ticks.className = 'ticks';
+    for (let k = 0; k < n; k++) { const b = document.createElement('b'); if (k <= i) b.className = 'on'; ticks.appendChild(b); }
+    if (vs.params.show_counter) panel.append(count, ticks);
+    document.body.appendChild(panel);
+
+    // Fit: shrink until every word fits the width and the phrase fits ~62% of the height.
+    let fs = parseFloat(getComputedStyle(ph).fontSize);
+    for (let k = 0; k < 60; k++) {
+      const tooWide = Array.from(ph.querySelectorAll('.word')).some(w => w.offsetWidth > ph.clientWidth);
+      if (!tooWide && ph.offsetHeight <= H * (W < H ? 0.5 : 0.62)) break;
+      fs *= 0.95; ph.style.fontSize = fs + 'px';
+    }
+
+    const s = i * slot, end = (i + 1) * slot;
+    // Panel entrance (the first one is already there).
+    if (i > 0) {
+      const wipes = [
+        [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }],
+        [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }],
+        [{ clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(75% at 50% 50%)' }],
+        [{ clipPath: 'polygon(0 0, 0 0, 0 0, 0 0)' }, { clipPath: 'polygon(0 0, 230% 0, 0 230%, 0 0)' }],
+      ];
+      panel.animate(wipes[(i - 1) % wipes.length], { duration: 420, delay: ms(s - 0.12), easing: 'cubic-bezier(.76,0,.24,1)', fill: 'both' });
+    }
+    // Phrase entrance: five coherent variants, cycled.
+    const v = i % 5, words = Array.from(ph.querySelectorAll('.word')), chars = Array.from(ph.querySelectorAll('.ch'));
+    const t0 = s + (i > 0 ? 0.12 : 0.15);
+    if (v === 0) {
+      ph.animate([{ transform: 'scale(2.6)', opacity: 0 }, { opacity: 1, offset: .35 }, { transform: 'scale(1)', opacity: 1 }], { duration: 520, delay: ms(t0), easing: OVER, fill: 'both' });
+    } else if (v === 1) {
+      words.forEach((w, k) => w.animate([{ transform: 'translateX(-60%) skewX(-18deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 560, delay: ms(t0 + k * 0.07), easing: EXPO, fill: 'both' }));
+    } else if (v === 2) {
+      words.forEach((w, k) => w.animate([{ transform: 'translateY(70%) rotate(-16deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, delay: ms(t0 + k * 0.08), easing: OVER, fill: 'both' }));
+    } else if (v === 3) {
+      chars.forEach((c, k) => c.animate([{ transform: 'translateY(-120%)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], { duration: 560, delay: ms(t0 + k * 0.025), easing: OVER, fill: 'both' }));
+    } else {
+      ph.animate([{ transform: 'scale(.35)', letterSpacing: '.12em', opacity: 0 }, { transform: 'scale(1)', letterSpacing: '.005em', opacity: 1 }], { duration: 700, delay: ms(t0), easing: EXPO, fill: 'both' });
+    }
+    // Highlight underline draws in after the phrase lands.
+    ph.querySelectorAll('.hl').forEach(h => h.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      { duration: 380, delay: ms(t0 + 0.45), easing: EXPO, fill: 'both', pseudoElement: '::after' }));
+    // Slow push while holding (on a wrapper, so it never fights the entrance transforms).
+    inner.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.07)' }], { duration: ms(end - s + 0.3), delay: ms(s), easing: 'linear', fill: 'both' });
+    // The next panel covers this one; the last one fades out at the very end.
+    if (i === n - 1) inner.animate([{ opacity: 1, transform: 'scale(1.07)' }, { opacity: 0, transform: 'scale(1.18)' }], { duration: 380, delay: ms(D - 0.42), easing: IN, fill: 'forwards', composite: 'replace' });
+  });
+};
+</script>
+</body></html>

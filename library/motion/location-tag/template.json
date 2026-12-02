@@ -1,0 +1,18 @@
+{
+  "id": "location-tag",
+  "name": "Location / date caption",
+  "kind": "overlay",
+  "description": "Cinematic documentary caption: a light, widely tracked place name that tightens from blur, a thin accent line that draws, a date/country line and optional coordinates. Slow fade-out at the end.",
+  "use_when": "Establishing shots, travel videos, documentaries, flashbacks ('LISBOA — 1994'), event recaps.",
+  "default_duration": 5,
+  "params": {
+    "title": {"type": "text", "default": "Lisboa", "description": "Place name (uppercased)."},
+    "subtitle": {"type": "text", "default": "Portugal — 1994", "description": "Date / country line. Empty hides it."},
+    "coords": {"type": "text", "default": "", "description": "Optional small coordinates line, e.g. '38.7223° N, 9.1393° W'."},
+    "position": {"type": "enum", "options": ["bottom-left", "top-left", "bottom-center", "center"], "default": "bottom-left", "description": "Placement."},
+    "accent": {"type": "color", "default": "#e9c46a", "description": "Line and subtitle color."},
+    "text_color": {"type": "color", "default": "#ffffff", "description": "Title color."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

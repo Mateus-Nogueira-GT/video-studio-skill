@@ -1,0 +1,26 @@
+{
+  "id": "offer-badge",
+  "name": "Offer / price badge",
+  "kind": "overlay",
+  "description": "White price card that pops in with a springy overshoot: old price gets struck through, the new price slams in, and a rotating starburst with the discount jiggles on the corner. Gently wobbles while held.",
+  "use_when": "Ads and product videos with a promotion: discount, launch price, limited-time offer.",
+  "default_duration": 5,
+  "params": {
+    "tag": {"type": "text", "default": "Só hoje", "description": "Small tag above the prices. Empty hides it."},
+    "old_label": {"type": "text", "default": "de", "description": "Word before the old price ('de', 'antes')."},
+    "old_price": {"type": "text", "default": "R$ 197", "description": "Old price (struck through). Empty hides it."},
+    "new_price": {"type": "text", "default": "R$ 117,90", "description": "New price. Currency and cents are styled automatically (e.g. 'R$ 117,90')."},
+    "discount": {"type": "text", "default": "-40%", "description": "Starburst text. Empty hides the starburst."},
+    "discount_label": {"type": "text", "default": "OFF", "description": "Small text under the discount. Empty hides it."},
+    "points": {"type": "number", "default": 18, "description": "Number of starburst points (8-30)."},
+    "accent": {"type": "color", "default": "#ff2e4d", "description": "Starburst and strike color."},
+    "card": {"type": "color", "default": "#ffffff", "description": "Card background."},
+    "price_color": {"type": "color", "default": "#111111", "description": "Price text color."},
+    "tag_color": {"type": "color", "default": "#111111", "description": "Tag background."},
+    "burst_text": {"type": "color", "default": "#ffffff", "description": "Discount text color."},
+    "position": {"type": "enum", "options": ["top", "center", "bottom"], "default": "center", "description": "Vertical placement."},
+    "align": {"type": "enum", "options": ["left", "center", "right"], "default": "center", "description": "Horizontal placement."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

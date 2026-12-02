@@ -1,0 +1,14 @@
+{
+  "id": "x",
+  "name": "X / Twitter 16:9",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "crf": 21,
+  "maxrate": "6M",
+  "audio_bitrate": "128k",
+  "loudness": -14,
+  "platforms": [
+    "x"
+  ]
+}

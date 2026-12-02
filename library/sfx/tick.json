@@ -1,0 +1,9 @@
+{
+  "id": "tick",
+  "name": "Clock tick",
+  "use_when": "Countdowns, timers, urgency. Lasts 0.04s.",
+  "source": "aevalsrc='0.7*(random(0)*2-1)*exp(-t*600)+0.3*sin(2*PI*3200*t)*exp(-t*300)':d=0.04:s=48000",
+  "filter": "",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 0.04
+}

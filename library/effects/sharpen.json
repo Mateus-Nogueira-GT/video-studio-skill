@@ -1,0 +1,17 @@
+{
+  "id": "sharpen",
+  "name": "Sharpen",
+  "category": "utility",
+  "description": "Unsharp-mask sharpening.",
+  "use_when": "Soft footage, upscaled clips, screen recordings.",
+  "params": {
+    "amount": {
+      "default": 0.8,
+      "description": "0.3 subtle – 1.5 strong."
+    }
+  },
+  "filter": "unsharp=5:5:{amount}:5:5:0",
+  "cost": "fast",
+  "requires_filters": [],
+  "license": "MIT (original recipe)"
+}

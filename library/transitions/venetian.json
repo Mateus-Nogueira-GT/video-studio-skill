@@ -1,0 +1,10 @@
+{
+  "id": "venetian",
+  "name": "Venetian blinds",
+  "description": "Vertical blinds open (custom expression).",
+  "use_when": "Presentations, stylish slides.",
+  "xfade": "custom",
+  "duration": 0.6,
+  "expr": "if(lt(mod(X,90)/90,1-P),B,A)",
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

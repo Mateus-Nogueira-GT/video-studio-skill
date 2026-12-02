@@ -1,0 +1,20 @@
+{
+  "id": "text-mask-reveal",
+  "name": "Text mask reveal (image-filled word)",
+  "kind": "scene",
+  "description": "One huge word filled with an image (or a moving three-color gradient when no image is given) flies in from far away, tracking tight and coming into focus, while an outlined ghost copy drifts behind it for depth. The fill keeps panning inside the letters, a spaced subtitle appears below, and at the end the camera zooms through the word into the full-frame image/gradient.",
+  "use_when": "Title openers, brand or campaign word, travel/city name over footage still, chapter word, ad hook.",
+  "default_duration": 5,
+  "params": {
+    "word": {"type": "text", "default": "IMPACTO", "description": "The word (one short word or two; it is fitted to one line)."},
+    "subtitle": {"type": "text", "default": "Uma nova era começa", "description": "Small spaced line under the word. Empty hides it."},
+    "image": {"type": "image", "default": "", "description": "Image used as the letter fill and the final full frame (file URL). Empty = animated gradient."},
+    "background": {"type": "color", "default": "#060608", "description": "Background color."},
+    "accent": {"type": "color", "default": "#ff6b3d", "description": "Gradient color 1."},
+    "accent2": {"type": "color", "default": "#7b5cff", "description": "Gradient color 2 (also background glow)."},
+    "accent3": {"type": "color", "default": "#22d3ee", "description": "Gradient color 3."},
+    "text_color": {"type": "color", "default": "#ffffff", "description": "Subtitle and outline color."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

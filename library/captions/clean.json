@@ -1,0 +1,19 @@
+{
+  "id": "clean",
+  "name": "Clean subtitles",
+  "description": "Sentence-style, white with soft shadow and a translucent box. No gimmicks.",
+  "use_when": "Corporate, interviews, tutorials, accessibility, LinkedIn, YouTube long-form.",
+  "mode": "clean",
+  "max_words": 9,
+  "max_chars": 42,
+  "style": {
+    "weight": 600,
+    "size": 0.045,
+    "color": "#ffffff",
+    "box_bg": "rgba(0,0,0,.55)",
+    "shadow": "0 .04em .1em rgba(0,0,0,.6)",
+    "y": 0.72,
+    "y_landscape": 0.88
+  },
+  "license": "MIT"
+}

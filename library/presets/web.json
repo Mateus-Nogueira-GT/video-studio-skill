@@ -1,0 +1,16 @@
+{
+  "id": "web",
+  "name": "Website / small file 1080p",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "crf": 24,
+  "maxrate": "6M",
+  "audio_bitrate": "128k",
+  "loudness": -16,
+  "platforms": [
+    "website",
+    "email-link",
+    "whatsapp"
+  ]
+}

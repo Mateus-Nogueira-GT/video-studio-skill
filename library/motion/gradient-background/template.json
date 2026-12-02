@@ -1,0 +1,57 @@
+{
+  "id": "gradient-background",
+  "name": "Animated gradient background (aurora)",
+  "kind": "scene",
+  "description": "Calm abstract background: soft color blobs drift on closed orbits and breathe over a dark base, with an optional light film grain, like an aurora or a mesh gradient. The motion completes a whole number of cycles over the clip, so the last frame flows into the first (loops seamlessly). No text by default; optional centered title and subtitle.",
+  "use_when": "Background for text, talking-head cutouts, quotes or slides; ambient loop; neutral bed between scenes; podcast/music visual.",
+  "default_duration": 10,
+  "params": {
+    "colors": {
+      "type": "list",
+      "default": [
+        "#5b2be0",
+        "#ff5f8f",
+        "#ffb36b",
+        "#1f8fff"
+      ],
+      "description": "2-6 blob colors."
+    },
+    "speed": {
+      "type": "number",
+      "default": 1,
+      "description": "Motion speed (1 = one slow orbit about every 8 s). Rounded to whole cycles over the clip so it loops."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0b0a1a",
+      "description": "Base color behind the blobs."
+    },
+    "title": {
+      "type": "text",
+      "default": "",
+      "description": "Optional centered title. Empty = pure background."
+    },
+    "subtitle": {
+      "type": "text",
+      "default": "",
+      "description": "Optional line under the title."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#ffffff",
+      "description": "Text color."
+    },
+    "grain": {
+      "type": "boolean",
+      "default": false,
+      "description": "Animated film grain texture. Off by default: grain makes every frame slower to capture/encode (~+30% render time)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "whip-left",
+  "name": "Whip pan left",
+  "description": "Fast slide with motion blur, like a whip pan.",
+  "use_when": "Vlogs, travel, energetic ads, connecting locations.",
+  "xfade": "slideleft",
+  "duration": 0.3,
+  "a_tail": [
+    {
+      "id": "directional-blur",
+      "params": {
+        "size": 60
+      }
+    }
+  ],
+  "b_head": [
+    {
+      "id": "directional-blur",
+      "params": {
+        "size": 60
+      }
+    }
+  ],
+  "suggested_sfx": "whoosh",
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

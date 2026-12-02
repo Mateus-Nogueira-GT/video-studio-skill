@@ -1,0 +1,16 @@
+{
+  "id": "strobe",
+  "name": "Strobe",
+  "category": "light",
+  "description": "Rapid brightness flashes.",
+  "use_when": "Music drops, party, dramatic hits (short windows!). Avoid long use (photosensitivity).",
+  "params": {
+    "rate": {
+      "default": 8
+    }
+  },
+  "filter": "eq=brightness='0.5*lt(mod(t*{rate},1),0.5)':eval=frame",
+  "cost": "fast",
+  "requires_filters": [],
+  "license": "MIT (original recipe)"
+}

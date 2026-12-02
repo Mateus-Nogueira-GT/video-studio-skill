@@ -1,0 +1,15 @@
+{
+  "id": "preview",
+  "name": "Fast low-res preview (draft)",
+  "width": 540,
+  "height": 960,
+  "fps": 30,
+  "crf": 30,
+  "audio_bitrate": "96k",
+  "loudness": -14,
+  "encoder_preset": "veryfast",
+  "platforms": [
+    "review"
+  ],
+  "notes": "For quick checks. Orientation follows the project when used with --preview."
+}

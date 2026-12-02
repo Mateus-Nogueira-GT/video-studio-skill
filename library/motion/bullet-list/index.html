@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  :root { --accent:#22d38a; --text_color:#ffffff; --panel:rgba(14,15,20,.84);
+          --u: calc(min(var(--vs-width), var(--vs-height)) / 100); }
+  .stage { position:absolute; left:7%; right:7%; display:flex; justify-content:center; top:50%; transform:translateY(-50%); }
+  .pos-top .stage { top:14%; transform:none; }
+  .pos-bottom .stage { top:auto; bottom:21%; transform:none; }
+  .vs-landscape .stage { left:6%; right:auto; justify-content:flex-start; width:46%; }
+  .vs-landscape.pos-top .stage { top:9%; }
+  .vs-landscape.pos-bottom .stage { bottom:9%; }
+
+  .exit { width:100%; animation: out .45s cubic-bezier(.6,0,.9,.3) calc(var(--vs-duration) - .5s) forwards; }
+  .card { position:relative; padding: calc(var(--u) * 5) calc(var(--u) * 5.5) calc(var(--u) * 4.4);
+          border-radius: calc(var(--u) * 3.6); background: var(--panel); color: var(--text_color);
+          box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 6) rgba(0,0,0,.35);
+          animation: cardIn .7s cubic-bezier(.2,.9,.25,1.12) both; }
+  .vs-landscape .card { padding: calc(var(--u) * 4.2) calc(var(--u) * 4.6) calc(var(--u) * 3.6); }
+  .title { font: 800 calc(var(--u) * 6.8)/1.08 var(--font-display); letter-spacing:-.015em; margin-bottom: calc(var(--u) * 3.4);
+           animation: rise .6s cubic-bezier(.2,.9,.25,1) .15s both; }
+  .vs-landscape .title { font-size: calc(var(--u) * 5.6); }
+  .title::after { content:""; display:block; width: calc(var(--u) * 12); height: calc(var(--u) * .9); border-radius:9px;
+                  margin-top: calc(var(--u) * 2.2); background: var(--accent); transform-origin:left;
+                  animation: grow .6s cubic-bezier(.2,.9,.25,1) .35s both; }
+  ul { list-style:none; display:flex; flex-direction:column; gap: calc(var(--u) * 2.6); }
+  li { display:flex; align-items:center; gap: calc(var(--u) * 3); font: 600 calc(var(--u) * 5)/1.2 var(--font-body);
+       animation: itemIn .55s cubic-bezier(.2,.9,.25,1.15) both; }
+  .vs-landscape li { font-size: calc(var(--u) * 4.1); }
+  .check { flex:none; width:1.45em; height:1.45em; }
+  .check circle { fill: var(--accent); transform-origin:center; transform-box: fill-box; animation: pop .45s cubic-bezier(.3,1.6,.5,1) both; animation-delay: inherit; }
+  .check path { fill:none; stroke:#0b0d12; stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round;
+                stroke-dasharray:1; stroke-dashoffset:1; animation: draw .35s cubic-bezier(.3,0,.2,1) both; }
+  @keyframes cardIn { from { opacity:0; transform: translateY(8%) scale(.94); } to { opacity:1; transform:none; } }
+  @keyframes rise { from { opacity:0; transform: translateY(40%); } to { opacity:1; transform:none; } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes itemIn { from { opacity:0; transform: translateX(-12%); } to { opacity:1; transform:none; } }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes draw { to { stroke-dashoffset:0; } }
+  @keyframes out { to { opacity:0; transform: translateY(-4%) scale(.97); filter: blur(6px); } }
+</style>
+<script>
+  window.vsSetup = vs => {
+    const P = vs.params, D = vs.meta.duration;
+    const pos = String(P.position || "center").toLowerCase();
+    document.documentElement.classList.add("pos-" + (["top", "center", "bottom"].includes(pos) ? pos : "center"));
+    let items = P.items;
+    if (typeof items === "string") items = items.split(/\n|;/);
+    items = (Array.isArray(items) ? items : []).map(s => String(s).trim()).filter(Boolean).slice(0, 5);
+    // Items appear between 0.6s and ~55% of the duration (leaves a hold before the exit).
+    const start = 0.6, span = Math.max(0.3, Math.min(D * 0.55, D - 1.6) - start);
+    const step = items.length > 1 ? Math.min(0.55, span / (items.length - 1)) : 0;
+    const ul = document.querySelector("ul");
+    items.forEach((txt, i) => {
+      const d = start + i * step;
+      const li = document.createElement("li");
+      li.style.animationDelay = d + "s";
+      li.innerHTML = '<svg class="check" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15"/><path pathLength="1" d="M9.5 16.5l4.5 4.5 8.5-9"/></svg><span></span>';
+      li.querySelector("circle").style.animationDelay = (d + 0.08) + "s";
+      li.querySelector("path").style.animationDelay = (d + 0.25) + "s";
+      li.querySelector("span").textContent = txt;
+      ul.appendChild(li);
+    });
+  };
+</script></head>
+<body>
+  <div class="stage"><div class="exit"><div class="card">
+    <div class="title" data-text="title" data-show="title">O que você vai aprender</div>
+    <ul></ul>
+  </div></div></div>
+</body></html>

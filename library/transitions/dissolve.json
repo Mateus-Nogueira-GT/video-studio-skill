@@ -1,0 +1,9 @@
+{
+  "id": "dissolve",
+  "name": "Film dissolve",
+  "description": "Grainy pixel dissolve.",
+  "use_when": "Dreamy or nostalgic transitions.",
+  "xfade": "dissolve",
+  "duration": 0.7,
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

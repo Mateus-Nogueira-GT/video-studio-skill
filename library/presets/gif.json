@@ -1,0 +1,12 @@
+{
+  "id": "gif",
+  "name": "Animated GIF (no audio)",
+  "width": 480,
+  "fps": 15,
+  "codec": "gif",
+  "container": "gif",
+  "platforms": [
+    "chat",
+    "docs"
+  ]
+}

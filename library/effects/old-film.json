@@ -1,0 +1,12 @@
+{
+  "id": "old-film",
+  "name": "Old film",
+  "category": "retro",
+  "description": "Sepia + heavy grain + vignette + projector flicker.",
+  "use_when": "Archive feel, history, nostalgic intros.",
+  "params": {},
+  "filter": "colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131,noise=alls=22:allf=t+u,vignette=angle=0.7,eq=brightness='0.03*sin(t*37)+0.02*sin(t*13)':eval=frame",
+  "cost": "fast",
+  "requires_filters": [],
+  "license": "MIT (original recipe)"
+}

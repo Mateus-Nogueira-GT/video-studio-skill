@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* end-screen (MIT): outro with thank-you, CTA button, handle/URL and two "next video" panels. */
+  :root { --background:#0d0b16; --accent:#ff3d71; --accent2:#7a5cff; --text_color:#ffffff;
+          --u: min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56)); }
+  .bg { position:absolute; inset:0; background: var(--background); overflow:hidden; }
+  .bands { position:absolute; left:-50%; top:-50%; width:200%; height:200%; opacity:.5;
+           background: repeating-linear-gradient(115deg, transparent 0 calc(var(--u) * 6), color-mix(in srgb, var(--accent2) 14%, transparent) calc(var(--u) * 6) calc(var(--u) * 12));
+           animation: bands 8s linear infinite; }
+  @keyframes bands { to { transform: translateX(calc(var(--u) * 13.25)); } }
+  .orb { position:absolute; width: calc(var(--u) * 110); aspect-ratio:1; border-radius:50%; left: calc(var(--u) * -30); top: calc(var(--u) * -30);
+         background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 38%, transparent), transparent); animation: orb 7s ease-in-out infinite alternate; }
+  .orb.b { left:auto; top:auto; right: calc(var(--u) * -35); bottom: calc(var(--u) * -35);
+           background: radial-gradient(closest-side, color-mix(in srgb, var(--accent2) 45%, transparent), transparent); animation-duration: 9s; }
+  @keyframes orb { to { transform: translate(14%, 10%) scale(1.15); } }
+  .shade { position:absolute; inset:0; background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,.5)); }
+
+  .layout { position:absolute; inset:0; display:grid; padding: 9% 8%; gap: calc(var(--u) * 5); color: var(--text_color);
+            grid-template-rows: auto 1fr auto; justify-items:center; text-align:center;
+            animation: out .7s cubic-bezier(.7,0,.84,0) forwards calc(var(--vs-duration) - .75s); }
+  .vs-landscape .layout { grid-template-columns: 1fr 1.05fr; grid-template-rows: 1fr; padding: 6% 6%; gap: 5%; text-align:left; justify-items:start; align-items:center; }
+  .vs-portrait .layout { display:flex; flex-direction:column; justify-content:center; align-items:center; gap: calc(var(--u) * 8); }
+  .vs-portrait .title { font-size: calc(var(--u) * 13); }
+  .vs-portrait .cta { font-size: calc(var(--u) * 5); }
+  .vs-portrait .meta { font-size: calc(var(--u) * 4); }
+  .vs-portrait .panels { gap: calc(var(--u) * 5); }
+  .vs-portrait .panel { width: 86%; }
+  .vs-portrait .panel .chip { font-size: calc(var(--u) * 2.8); }
+  .vs-portrait .left { gap: calc(var(--u) * 5); }
+  .vs-square .layout { padding: 6% 7%; gap: calc(var(--u) * 3.5); }
+  @keyframes out { to { opacity:0; transform: scale(.98); } }
+  .left { display:flex; flex-direction:column; align-items:center; gap: calc(var(--u) * 3.2); }
+  .vs-landscape .left { align-items:flex-start; }
+  .title { font: 900 calc(var(--u) * 9.5)/1 var(--font-display); letter-spacing:-.035em; text-wrap: balance; }
+  .vs-landscape .title { font-size: calc(var(--u) * 7.4); }
+  .vs-square .title { font-size: calc(var(--u) * 7); }
+  .title .w { display:inline-block; opacity:0; animation: wordIn .8s cubic-bezier(.34,1.5,.64,1) forwards; animation-delay: calc(.15s + var(--i) * .09s); }
+  @keyframes wordIn { from { opacity:0; transform: translateY(45%) scale(.9); } to { opacity:1; transform:none; } }
+  .cta { position:relative; display:inline-flex; align-items:center; gap:.55em; padding: .7em 1.4em; border-radius: 99px;
+         background: var(--accent); color:#fff; font: 800 calc(var(--u) * 3.6)/1 var(--font-body); letter-spacing:.01em;
+         opacity:0; animation: pop .7s cubic-bezier(.34,1.56,.64,1) forwards .75s, beat 1.6s ease-in-out infinite 1.6s; }
+  .vs-landscape .cta { font-size: calc(var(--u) * 2.8); }
+  .cta::before { content:""; position:absolute; inset:0; border-radius:inherit; border: max(2px, calc(var(--u) * .35)) solid var(--accent);
+                 opacity:0; animation: ring 1.6s cubic-bezier(.2,.6,.3,1) infinite 1.6s; }
+  .cta svg { width:1em; height:1em; }
+  @keyframes pop { from { opacity:0; transform: scale(.4); } to { opacity:1; transform:none; } }
+  @keyframes beat { 0%,100% { scale:1; } 12% { scale:1.07; } 24% { scale:1; } }
+  @keyframes ring { from { opacity:.9; transform: scale(1); } to { opacity:0; transform: scale(1.35, 1.7); } }
+  .meta { display:flex; flex-direction:column; gap: .45em; font: 600 calc(var(--u) * 3)/1.2 var(--font-body); opacity:0; animation: up .8s cubic-bezier(.16,1,.3,1) forwards 1s; }
+  .vs-landscape .meta { font-size: calc(var(--u) * 2.4); }
+  .meta .url { font-weight:400; opacity:.65; }
+  @keyframes up { from { opacity:0; transform: translateY(30%); } to { opacity:1; transform:none; } }
+
+  .panels { width: 100%; display:flex; flex-direction:column; justify-content:center; align-items:center; gap: calc(var(--u) * 3.6); min-height:0; }
+  .vs-square .panels { flex-direction:row; }
+  .panel { position:relative; width: 78%; aspect-ratio: 16/9; border-radius: calc(var(--u) * 2); overflow:hidden;
+           background: linear-gradient(135deg, color-mix(in srgb, var(--accent2) 40%, var(--background)), color-mix(in srgb, var(--accent) 30%, var(--background)));
+           box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 5) rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.14);
+           opacity:0; animation: panelIn .9s cubic-bezier(.16,1,.3,1) forwards; animation-delay: calc(.5s + var(--i) * .18s); }
+  .vs-landscape .panel { width: min(100%, calc(var(--vs-height) * .37 * 16 / 9)); }
+  .vs-square .panel { width: 50%; }
+  @keyframes panelIn { from { opacity:0; transform: translateY(14%) rotateX(18deg) scale(.92); } to { opacity:1; transform:none; } }
+  .panel img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .panel .play { position:absolute; left:50%; top:50%; width: 18%; aspect-ratio:1; margin: -9% 0 0 -9%; border-radius:50%;
+                 background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); display:grid; place-items:center; }
+  .panel .play::after { content:""; margin-left: 12%; border-style: solid; border-color: transparent transparent transparent #fff;
+                        border-width: calc(var(--u) * 1.6) 0 calc(var(--u) * 1.6) calc(var(--u) * 2.6); }
+  .panel .shim { position:absolute; inset:0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.14) 50%, transparent 65%);
+                 background-size: 250% 100%; animation: shim 2.6s ease-in-out infinite; animation-delay: calc(1.4s + var(--i) * .4s); }
+  @keyframes shim { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+  .panel .chip { position:absolute; left: 4.5%; top: 7%; padding: .45em .8em; border-radius: 99px; background: rgba(0,0,0,.55);
+                 color:#fff; font: 700 calc(var(--u) * 2.2)/1 var(--font-body); letter-spacing:.06em; text-transform: uppercase; }
+  .vs-landscape .panel .chip { font-size: calc(var(--u) * 1.7); }
+  .vs-square .panel .chip { font-size: calc(var(--u) * 1.7); }
+</style></head>
+<body>
+  <div class="bg"><div class="bands"></div><div class="orb"></div><div class="orb b"></div><div class="shade"></div></div>
+  <div class="layout">
+    <div class="left">
+      <div class="title" data-text="title">Obrigado por assistir!</div>
+      <div class="cta" data-show="cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span data-text="cta">Inscreva-se</span></div>
+      <div class="meta"><span class="handle" data-text="handle" data-show="handle">@seucanal</span><span class="url" data-text="url" data-show="url">seusite.com.br</span></div>
+    </div>
+    <div class="panels">
+      <div class="panel" style="--i:0"><img data-src="next1_image" data-show="next1_image" alt=""><div class="play"></div><div class="shim"></div><div class="chip" data-text="next1_label">Próximo vídeo</div></div>
+      <div class="panel" style="--i:1"><img data-src="next2_image" data-show="next2_image" alt=""><div class="play"></div><div class="shim"></div><div class="chip" data-text="next2_label">Recomendado</div></div>
+    </div>
+  </div>
+<script>
+window.vsSetup = async (vs) => {
+  // Title words pop in one after another.
+  const t = document.querySelector('.title');
+  const words = t.textContent.trim().split(/\s+/);
+  t.textContent = '';
+  words.forEach((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i); s.textContent = w; t.appendChild(s); if (i < words.length - 1) t.appendChild(document.createTextNode(' ')); });
+  // Hide the second panel when its label is empty; hide the play icon over real thumbnails.
+  const P = vs.params;
+  document.querySelectorAll('.panel').forEach((p, i) => {
+    if (P[`next${i + 1}_image`]) p.querySelector('.play').style.display = 'none';
+    if (P[`next${i + 1}_label`] === '' && !P[`next${i + 1}_image`]) p.style.display = 'none';
+  });
+};
+</script>
+</body></html>

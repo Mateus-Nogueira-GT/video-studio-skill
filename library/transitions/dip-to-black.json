@@ -1,0 +1,9 @@
+{
+  "id": "dip-to-black",
+  "name": "Dip to black",
+  "description": "Fade to black then into the next shot.",
+  "use_when": "Chapter changes, time skips, endings, serious tone.",
+  "xfade": "fadeblack",
+  "duration": 0.8,
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

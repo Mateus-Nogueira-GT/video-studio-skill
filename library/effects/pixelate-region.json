@@ -1,0 +1,35 @@
+{
+  "id": "pixelate-region",
+  "name": "Pixelate region (censor)",
+  "category": "utility",
+  "description": "Pixelates a rectangular area (faces, plates, private data).",
+  "use_when": "Hide sensitive info. Coordinates are fractions of the frame (0–1).",
+  "params": {
+    "x": {
+      "default": 0.35
+    },
+    "y": {
+      "default": 0.3
+    },
+    "w": {
+      "default": 0.3
+    },
+    "h": {
+      "default": 0.2
+    },
+    "block": {
+      "default": 24,
+      "description": "Pixel block size."
+    }
+  },
+  "graph": "{in}split[a{u}][b{u}];[b{u}]crop={rw}:{rh}:{rx}:{ry},scale=w='max(1,iw/{block})':h='max(1,ih/{block})',scale={rw}:{rh}:flags=neighbor[p{u}];[a{u}][p{u}]overlay={rx}:{ry}{out}",
+  "computed": {
+    "rx": "int(W*x)//2*2",
+    "ry": "int(H*y)//2*2",
+    "rw": "max(2,int(W*w)//2*2)",
+    "rh": "max(2,int(H*h)//2*2)"
+  },
+  "cost": "fast",
+  "requires_filters": [],
+  "license": "MIT (original recipe)"
+}

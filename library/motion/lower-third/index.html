@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  :root { --accent:#ff4d2e; --text:#ffffff; --panel:rgba(12,12,14,.86); }
+  .wrap { position:absolute; left:6%; bottom:16%; display:flex; flex-direction:column; align-items:flex-start; gap:.25em;
+          font-size: calc(var(--vs-height) * .028); }
+  .vs-landscape .wrap { font-size: calc(var(--vs-height) * .042); bottom:12%; left:5%; }
+  .bar { width:.35em; position:absolute; left:0; top:0; bottom:0; background:var(--accent); transform-origin:bottom;
+         animation: grow .45s cubic-bezier(.2,.9,.2,1) both; }
+  .box { position:relative; padding:.35em .8em .35em 1.05em; background:var(--panel); clip-path: inset(0 100% 0 0);
+         animation: wipe .55s cubic-bezier(.2,.9,.2,1) .12s both; }
+  .name { font: 800 1.35em/1.1 var(--font-display); color:var(--text); letter-spacing:.01em; }
+  .role { font: 500 .8em/1.2 var(--font-body); color:var(--text); opacity:.8; margin-top:.15em; }
+  .wrap { animation: out .4s cubic-bezier(.7,0,.8,.2) forwards calc(var(--vs-duration) - .45s); }
+  @keyframes out { to { opacity:0; transform: translateX(-6%); filter: blur(4px); } }
+  @keyframes grow { from { transform:scaleY(0) } to { transform:scaleY(1) } }
+  @keyframes wipe { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
+</style></head>
+<body>
+  <div class="wrap"><div class="box"><div class="bar"></div>
+    <div class="name" data-text="title">Maria Silva</div>
+    <div class="role" data-text="subtitle" data-show="subtitle">Diretora de Produto</div>
+  </div></div>
+</body></html>

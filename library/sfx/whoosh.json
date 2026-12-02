@@ -1,0 +1,9 @@
+{
+  "id": "whoosh",
+  "name": "Whoosh",
+  "use_when": "Transitions, whip pans, fast text entrances. Lasts 0.7s.",
+  "source": "anoisesrc=d=0.7:c=pink:a=0.9:r=48000",
+  "filter": "highpass=f=250,lowpass=f=2400,flanger=delay=3:depth=6:speed=1.2,volume='pow(if(lt(t,0.38),t/0.38,max(0,1-(t-0.38)/0.32)),2)':eval=frame",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 0.7
+}

@@ -1,0 +1,10 @@
+{
+  "id": "push-up",
+  "name": "Push up",
+  "description": "Vertical push, natural for 9:16.",
+  "use_when": "Stories, reels, step-by-step.",
+  "xfade": "smoothup",
+  "duration": 0.5,
+  "suggested_sfx": "swoosh",
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "ding",
+  "name": "Ding / notification",
+  "use_when": "Notifications, checkmarks, correct answers. Lasts 0.9s.",
+  "source": "aevalsrc='0.5*sin(2*PI*1318.5*t)*exp(-t*5)+0.35*sin(2*PI*1975.5*t)*exp(-t*7)':d=0.9:s=48000",
+  "filter": "",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 0.9
+}

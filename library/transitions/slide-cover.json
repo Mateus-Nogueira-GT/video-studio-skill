@@ -1,0 +1,10 @@
+{
+  "id": "slide-cover",
+  "name": "Cover from right",
+  "description": "Next shot slides over the current one.",
+  "use_when": "Presentations, before/after.",
+  "xfade": "coverleft",
+  "duration": 0.5,
+  "suggested_sfx": "swoosh",
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

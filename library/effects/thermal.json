@@ -1,0 +1,14 @@
+{
+  "id": "thermal",
+  "name": "Thermal / heatmap",
+  "category": "stylize",
+  "description": "False-color heat-camera look.",
+  "use_when": "Science, sports analysis, surveillance, 'X-ray' gags.",
+  "params": {},
+  "filter": "hue=s=0,format=yuv444p,pseudocolor=preset=turbo,format=yuv420p",
+  "cost": "fast",
+  "requires_filters": [
+    "pseudocolor"
+  ],
+  "license": "MIT (original recipe)"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "video-studio-marketplace",
+  "description": "Video editing, motion design and audiovisual production skill for AI agents",
+  "owner": { "name": "Mateus-Nogueira-GT" },
+  "plugins": [
+    {
+      "name": "video-studio",
+      "source": "./",
+      "description": "Edit videos, motion graphics, captions, color, sound and exports from plain-language requests (ffmpeg + browser, local and free)."
+    }
+  ]
+}

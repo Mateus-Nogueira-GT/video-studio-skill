@@ -1,0 +1,16 @@
+{
+  "id": "square",
+  "name": "Square 1:1 (feed)",
+  "width": 1080,
+  "height": 1080,
+  "fps": 30,
+  "crf": 20,
+  "maxrate": "10M",
+  "audio_bitrate": "192k",
+  "loudness": -14,
+  "platforms": [
+    "instagram-feed",
+    "facebook",
+    "linkedin"
+  ]
+}

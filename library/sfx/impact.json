@@ -1,0 +1,9 @@
+{
+  "id": "impact",
+  "name": "Impact / boom",
+  "use_when": "Big reveals, titles slamming in, beat drops, camera shake. Lasts 1.6s.",
+  "source": "aevalsrc='0.95*sin(2*PI*(38*t+110*(1-exp(-t*9))/9))*exp(-t*3.2)+0.45*(random(0)*2-1)*exp(-t*35)':d=1.6:s=48000",
+  "filter": "lowpass=f=6000",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 1.6
+}

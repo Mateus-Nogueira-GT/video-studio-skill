@@ -1,0 +1,22 @@
+{
+  "id": "minimal-lower",
+  "name": "Minimal lowercase",
+  "description": "Small, lowercase, no outline, soft shadow. Aesthetic and quiet.",
+  "use_when": "Vlogs, lifestyle, fashion, aesthetic feeds.",
+  "mode": "pop",
+  "max_words": 4,
+  "max_chars": 26,
+  "style": {
+    "weight": 500,
+    "size": 0.05,
+    "color": "#ffffff",
+    "active_color": "#ffffff",
+    "pop": 0.0,
+    "active_scale": 0.0,
+    "shadow": "0 .03em .08em rgba(0,0,0,.7)",
+    "y": 0.7,
+    "y_landscape": 0.86,
+    "dim_future": true
+  },
+  "license": "MIT"
+}

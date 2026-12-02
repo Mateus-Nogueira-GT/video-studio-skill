@@ -1,0 +1,9 @@
+{
+  "id": "crossfade",
+  "name": "Crossfade",
+  "description": "Smooth dissolve between shots.",
+  "use_when": "Calm, emotional, documentary, passage of time.",
+  "xfade": "fade",
+  "duration": 0.6,
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

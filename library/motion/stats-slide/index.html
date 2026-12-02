@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* stats-slide (MIT): one to three big numbers counting up, with labels and growing accent bars. */
+  :root { --background:#0c0f1d; --accent:#3ee6a8; --text_color:#ffffff;
+          --u: min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56)); }
+  .vs-portrait { --u: calc(var(--vs-width) / 78); }
+  .bg { position:absolute; inset:0; background:
+          radial-gradient(ellipse 60% 50% at 85% 10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+          radial-gradient(ellipse 50% 40% at 10% 95%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+          var(--background); }
+  .grid { position:absolute; inset:0; opacity:.07;
+          background-image: linear-gradient(var(--text_color) 1px, transparent 1px), linear-gradient(90deg, var(--text_color) 1px, transparent 1px);
+          background-size: calc(var(--u) * 8) calc(var(--u) * 8); background-position: center;
+          -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+          animation: gridMove 12s linear infinite; }
+  @keyframes gridMove { to { background-position: calc(50% + var(--u) * 8) calc(50% + var(--u) * 8); } }
+
+  .content { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding: 0 8%; gap: calc(var(--u) * 7);
+             animation: out .6s cubic-bezier(.7,0,.84,0) forwards calc(var(--vs-duration) - .65s); color: var(--text_color); }
+  @keyframes out { to { opacity:0; transform: translateY(-2%); } }
+  .head { display:flex; flex-direction:column; gap: calc(var(--u) * 1.6); }
+  .kicker { font: 700 calc(var(--u) * 2.4)/1 var(--font-body); letter-spacing:.3em; text-transform:uppercase; color: var(--accent);
+            opacity:0; animation: up .8s cubic-bezier(.16,1,.3,1) forwards .1s; }
+  .title { font: 800 calc(var(--u) * 7)/1.08 var(--font-display); letter-spacing:-.02em; max-width: 18em;
+           opacity:0; animation: up .9s cubic-bezier(.16,1,.3,1) forwards .2s; }
+  @keyframes up { from { opacity:0; transform: translateY(35%); } to { opacity:1; transform:none; } }
+
+  .stats { display:flex; flex-direction:column; gap: calc(var(--u) * 6); }
+  .vs-landscape .stats, .vs-square .stats { flex-direction:row; gap: calc(var(--u) * 5); }
+  .stat { flex: 1 1 0; min-width:0; display:flex; flex-direction:column; gap: calc(var(--u) * 1.4);
+          opacity:0; animation: up .8s cubic-bezier(.16,1,.3,1) forwards; animation-delay: calc(.45s + var(--i) * .3s); }
+  .num { font: 800 calc(var(--u) * 19)/1 var(--font-display); letter-spacing:-.035em; font-variant-numeric: tabular-nums; white-space:nowrap; }
+  .vs-landscape .num { font-size: calc(var(--u) * 11); }
+  .num small { font-size:.5em; font-weight:700; letter-spacing:0; color: var(--accent); margin: 0 .04em; }
+  .bar { height: max(3px, calc(var(--u) * .45)); background: color-mix(in srgb, var(--text_color) 14%, transparent); position:relative; overflow:hidden; border-radius: 99px; }
+  .bar i { position:absolute; inset:0; background: var(--accent); transform-origin:left; transform: scaleX(0); border-radius: 99px; }
+  .label { font: 500 calc(var(--u) * 3)/1.3 var(--font-body); opacity:.75; }
+  .vs-landscape .label { font-size: calc(var(--u) * 2.4); }
+</style></head>
+<body>
+  <div class="bg"></div><div class="grid"></div>
+  <div class="content">
+    <div class="head">
+      <div class="kicker" data-text="kicker" data-show="kicker">Em números</div>
+      <div class="title" data-text="title" data-show="title">Um ano de crescimento</div>
+    </div>
+    <div class="stats"></div>
+  </div>
+<script>
+function fmt(v, dec) {   // 1234567.8 -> "1.234.567,8" (pt-BR style, locale-independent)
+  const s = Math.abs(v).toFixed(dec);
+  let [int, frac] = s.split('.');
+  int = int.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return (v < 0 ? '-' : '') + int + (frac ? ',' + frac : '');
+}
+window.vsSetup = async (vs) => {
+  let stats = vs.params.stats;
+  if (typeof stats === 'string') { try { stats = JSON.parse(stats); } catch (e) { stats = []; } }
+  stats = (stats || []).slice(0, 3);
+  const box = document.querySelector('.stats');
+  const items = stats.map((st, i) => {
+    const raw = String(st.value ?? 0).replace(',', '.');
+    const target = parseFloat(raw) || 0;
+    const dec = st.decimals ?? ((raw.split('.')[1] || '').length);
+    const el = document.createElement('div'); el.className = 'stat'; el.style.setProperty('--i', i);
+    const num = document.createElement('div'); num.className = 'num';
+    const pre = document.createElement('small'); pre.textContent = st.prefix || '';
+    const val = document.createElement('span');
+    const suf = document.createElement('small'); suf.textContent = st.suffix || '';
+    num.append(pre, val, suf);
+    const bar = document.createElement('div'); bar.className = 'bar'; const fill = document.createElement('i'); bar.appendChild(fill);
+    const label = document.createElement('div'); label.className = 'label'; label.textContent = st.label || '';
+    el.append(num, bar, label); box.appendChild(el);
+    return { val, fill, target, dec, start: 0.5 + i * 0.3, num };
+  });
+  // Fit the numbers (at their final width) to their column.
+  try { await document.fonts.ready; } catch (e) {}
+  items.forEach(it => it.val.textContent = fmt(it.target, it.dec));
+  let fs = parseFloat(getComputedStyle(items[0]?.num || document.body).fontSize);
+  for (let k = 0; k < 50 && items.some(it => it.num.scrollWidth > it.num.parentElement.clientWidth); k++) {
+    fs *= 0.95; items.forEach(it => it.num.style.fontSize = fs + 'px');
+  }
+  const D = vs.meta.duration, count = Math.min(2.2, Math.max(0.8, D * 0.4));
+  vs.onSeek(t => {
+    for (const it of items) {
+      const k = vs.ease.outExpo(vs.progress(t, it.start, count));
+      it.val.textContent = fmt(it.target * k, it.dec);
+      it.fill.style.transform = `scaleX(${vs.ease.outCubic(vs.progress(t, it.start, count * 1.1))})`;
+    }
+  });
+};
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "id": "error",
+  "name": "Error buzz",
+  "use_when": "Mistakes, 'wrong' moments, myths. Lasts 0.45s.",
+  "source": "aevalsrc='0.35*(sin(2*PI*140*t)+0.5*sin(2*PI*280*t)+0.3*sin(2*PI*420*t))*lt(mod(t,0.22),0.17)':d=0.45:s=48000",
+  "filter": "lowpass=f=3000",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 0.45
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  :root { --accent:#ff2e4d; --price_color:#111111; --card:#ffffff; --burst_text:#ffffff; --tag_color:#111111;
+          --u: calc(min(var(--vs-width), var(--vs-height)) / 100); }
+  .stage { position:absolute; left:0; right:0; display:flex; justify-content:center; top:50%; transform:translateY(-50%); font-size: calc(var(--u) * 1); }
+  .vs-portrait .stage { font-size: calc(var(--u) * 1.15); }
+  .pos-top .stage { top:calc(15% + 8em); transform:none; }
+  .pos-bottom .stage { top:auto; bottom:22%; transform:none; }
+  .al-left .stage { justify-content:flex-start; padding-left:7%; }
+  .al-right .stage { justify-content:flex-end; padding-right:calc(5% + 9em); }
+  .vs-landscape.pos-top .stage { top:calc(6% + 8em); }
+  .vs-landscape.pos-bottom .stage { bottom:10%; }
+  .exit { animation: out .4s cubic-bezier(.6,0,.9,.3) calc(var(--vs-duration) - .45s) forwards; }
+  .wob { animation: wob 2.4s cubic-bezier(.45,0,.55,1) 1.2s infinite; transform-origin: 50% 90%; }
+  .card { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap: 1.2em;
+          padding: 4.4em 6em 4.6em 5.2em; border-radius: 3.6em; background: var(--card);
+          box-shadow: 0 2em 6em rgba(0,0,0,.45); transform-origin: 50% 80%;
+          animation: pop .8s linear both; }
+  .tag { font: 800 3.4em/1 var(--font-body); letter-spacing:.16em; text-transform:uppercase; color: var(--card);
+         background: var(--tag_color); padding: .45em .8em; border-radius: .4em; animation: rise .5s cubic-bezier(.2,.9,.25,1) .4s both; }
+  .old { position:relative; font: 700 5.2em/1 var(--font-body); color: color-mix(in srgb, var(--price_color) 55%, transparent);
+         animation: rise .5s cubic-bezier(.2,.9,.25,1) .5s both; }
+  .old .from { font-size:.62em; font-weight:600; margin-right:.3em; }
+  .strike { position:absolute; left:-4%; right:-4%; top:52%; height:.12em; background: var(--accent); border-radius:9px;
+            transform: rotate(-8deg) scaleX(0); transform-origin:left; animation: strike .4s cubic-bezier(.7,0,.3,1) .95s both; }
+  .new { font: 900 13em/0.9 var(--font-display); letter-spacing:-.04em; color: var(--price_color); white-space:nowrap;
+         animation: newIn .6s cubic-bezier(.2,1.4,.4,1) 1.15s both; }
+  .new .cur { font-size:.38em; letter-spacing:0; vertical-align: .95em; margin-right:.08em; }
+  .new .cents { font-size:.42em; vertical-align: .9em; letter-spacing:0; }
+  .burst { position:absolute; right:-9em; top:-10em; width:24em; height:24em; display:grid; place-items:center;
+           animation: burstIn .7s cubic-bezier(.3,1.6,.5,1) .7s both; }
+  .burst svg { position:absolute; inset:0; width:100%; height:100%; animation: spin 14s linear infinite;
+               filter: drop-shadow(0 .6em 1.2em rgba(0,0,0,.35)); }
+  .burst polygon { fill: var(--accent); }
+  .burst .inner { fill:none; stroke: rgba(255,255,255,.55); stroke-width:1; stroke-dasharray: 3 3; }
+  .disc { position:relative; font: 900 6.4em/1 var(--font-display); color: var(--burst_text); letter-spacing:-.03em; transform: rotate(-10deg);
+          animation: jiggle 1.2s cubic-bezier(.45,0,.55,1) 1.6s infinite; }
+  .disc small { display:block; font: 800 .34em/1 var(--font-body); letter-spacing:.12em; text-align:center; margin-top:.15em; }
+  @keyframes pop {
+    0% { opacity:0; transform: scale(.3) rotate(-6deg); }
+    25% { opacity:1; transform: scale(1.08) rotate(2deg); }
+    45% { transform: scale(.96) rotate(-1deg); }
+    65% { transform: scale(1.02) rotate(.5deg); }
+    82% { transform: scale(.995); }
+    100% { opacity:1; transform: none; }
+  }
+  @keyframes wob { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-1.6deg); } 75% { transform: rotate(1.6deg); } }
+  @keyframes burstIn { from { opacity:0; transform: scale(0) rotate(-120deg); } to { opacity:1; transform: none; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes jiggle { 0%,100% { transform: rotate(-10deg) scale(1); } 50% { transform: rotate(-6deg) scale(1.07); } }
+  @keyframes strike { to { transform: rotate(-8deg) scaleX(1); } }
+  @keyframes rise { from { opacity:0; transform: translateY(40%); } to { opacity:1; transform:none; } }
+  @keyframes newIn { from { opacity:0; transform: scale(1.6); filter: blur(8px); } to { opacity:1; transform:none; filter:none; } }
+  @keyframes out { to { opacity:0; transform: scale(.8) rotate(-4deg); filter: blur(6px); } }
+</style>
+<script>
+  window.vsSetup = vs => {
+    const P = vs.params, root = document.documentElement;
+    const pos = String(P.position || "center").toLowerCase();
+    root.classList.add("pos-" + (["top", "center", "bottom"].includes(pos) ? pos : "center"));
+    const al = String(P.align || "center").toLowerCase();
+    root.classList.add("al-" + (["left", "center", "right"].includes(al) ? al : "center"));
+    // Split "R$ 117,90" into currency / integer / cents for a retail look.
+    const m = String(P.new_price || "").match(/^\s*([^\d\s]*)\s*([\d.\s]+)([,.]\d{1,2})?\s*(.*)$/);
+    const n = document.querySelector(".new");
+    if (m) {
+      n.textContent = "";
+      const add = (cls, txt) => { if (!txt) return; const s = document.createElement("span"); if (cls) s.className = cls; s.textContent = txt; n.appendChild(s); };
+      add("cur", m[1]); add("", m[2].trim()); add("cents", m[3] || ""); add("cents", m[4] ? " " + m[4] : "");
+    }
+    // Starburst polygon.
+    const pts = [], k = Math.max(8, Math.min(30, parseInt(P.points, 10) || 18));
+    for (let i = 0; i < k * 2; i++) {
+      const a = Math.PI * i / k - Math.PI / 2, r = i % 2 ? 41 : 50;
+      pts.push(`${(50 + Math.cos(a) * r).toFixed(2)},${(50 + Math.sin(a) * r).toFixed(2)}`);
+    }
+    document.querySelector(".burst polygon").setAttribute("points", pts.join(" "));
+    if (!P.discount) document.querySelector(".burst").style.display = "none";
+  };
+</script></head>
+<body>
+  <div class="stage"><div class="exit"><div class="wob"><div class="card">
+    <div class="tag" data-text="tag" data-show="tag">Só hoje</div>
+    <div class="old" data-show="old_price"><span class="from" data-text="old_label">de</span><span data-text="old_price">R$ 197</span><div class="strike"></div></div>
+    <div class="new" data-text="new_price">R$ 117,90</div>
+    <div class="burst"><svg viewBox="0 0 100 100"><polygon/><circle class="inner" cx="50" cy="50" r="36"/></svg>
+      <div class="disc"><span data-text="discount">-40%</span><small data-text="discount_label" data-show="discount_label">OFF</small></div></div>
+  </div></div></div></div>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "id": "kick",
+  "name": "Kick drum",
+  "use_when": "Beat accents, rhythmic cuts. Lasts 0.5s.",
+  "source": "aevalsrc='0.95*sin(2*PI*(45*t+160*(1-exp(-t*25))/25))*exp(-t*7)':d=0.5:s=48000",
+  "filter": "",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 0.5
+}

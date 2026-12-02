@@ -1,0 +1,20 @@
+{
+  "id": "social-handle",
+  "name": "Social handle pill",
+  "kind": "overlay",
+  "description": "Compact pill with a round gradient icon (generic glyphs drawn in SVG: at, play, camera, user, heart) and an @handle. Icon pops, pill unrolls from it, text rises; exits at the end. Sits in a corner inside vertical-video safe areas.",
+  "use_when": "Credit the creator or show where to follow: intros, outros, reposts, collabs.",
+  "default_duration": 4,
+  "params": {
+    "handle": {"type": "text", "default": "@seuperfil", "description": "Handle or name."},
+    "label": {"type": "text", "default": "Siga", "description": "Small line above the handle. Empty hides it."},
+    "icon": {"type": "enum", "options": ["at", "play", "camera", "user", "heart"], "default": "at", "description": "Generic icon drawn inside the circle."},
+    "corner": {"type": "enum", "options": ["bottom-left", "bottom-right", "top-left", "top-right"], "default": "bottom-left", "description": "Which corner."},
+    "accent": {"type": "color", "default": "#7c5cff", "description": "Icon gradient start."},
+    "accent2": {"type": "color", "default": "#ff5c8a", "description": "Icon gradient end."},
+    "text_color": {"type": "color", "default": "#ffffff", "description": "Text color."},
+    "panel": {"type": "color", "default": "rgba(12,12,16,.82)", "description": "Pill background."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

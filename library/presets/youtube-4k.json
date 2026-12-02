@@ -1,0 +1,14 @@
+{
+  "id": "youtube-4k",
+  "name": "YouTube 4K 16:9",
+  "width": 3840,
+  "height": 2160,
+  "fps": 30,
+  "crf": 18,
+  "maxrate": "45M",
+  "audio_bitrate": "256k",
+  "loudness": -14,
+  "platforms": [
+    "youtube"
+  ]
+}

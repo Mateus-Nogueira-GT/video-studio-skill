@@ -1,0 +1,36 @@
+{
+  "id": "light-leak",
+  "name": "Light leak",
+  "category": "light",
+  "description": "Warm moving color wash screen-blended over the image, like film light leaks.",
+  "use_when": "Openings, transitions, travel, wedding, nostalgic montages.",
+  "params": {
+    "c0": {
+      "default": "0xff7a18",
+      "description": "Main leak color (0xRRGGBB)."
+    },
+    "c1": {
+      "default": "0xff1f6b",
+      "description": "Second color."
+    },
+    "amount": {
+      "default": 0.45,
+      "description": "Opacity 0–1."
+    },
+    "speed": {
+      "default": 0.015,
+      "description": "Movement speed."
+    }
+  },
+  "graph": "{in}format=gbrp[a{u}];gradients=s={W}x{H}:r={FPS}:d={len}:nb_colors=3:c0={c0}:c1={c1}:c2=0x000000:type=radial:speed={speed}:x0={x0}:y0=0:x1={W}:y1={H},format=gbrp[g{u}];[a{u}][g{u}]blend=all_mode=screen:all_opacity={amount}:shortest=1,format=yuv420p{out}",
+  "computed": {
+    "x0": "W*0.15",
+    "len": "dur+1"
+  },
+  "cost": "medium",
+  "requires_filters": [
+    "gradients",
+    "blend"
+  ],
+  "license": "MIT (original recipe)"
+}

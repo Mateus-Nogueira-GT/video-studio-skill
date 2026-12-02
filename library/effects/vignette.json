@@ -1,0 +1,19 @@
+{
+  "id": "vignette",
+  "name": "Vignette",
+  "category": "light",
+  "description": "Darkens the corners to focus attention on the center.",
+  "use_when": "Cinematic, documentary, portraits, moody content.",
+  "params": {
+    "angle": {
+      "default": 0.5,
+      "description": "0.3 subtle – 0.8 strong (radians)."
+    }
+  },
+  "filter": "vignette=angle={angle}",
+  "cost": "fast",
+  "requires_filters": [
+    "vignette"
+  ],
+  "license": "MIT (original recipe)"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "bold-pop",
+  "name": "Bold pop (viral creator)",
+  "description": "Heavy uppercase words, black outline, active word turns yellow and pops.",
+  "use_when": "Shorts/Reels/TikTok talking heads, business & education creators, ads. The default for social.",
+  "mode": "pop",
+  "max_words": 3,
+  "max_chars": 18,
+  "style": {
+    "font": "var(--font-impact)",
+    "weight": 900,
+    "size": 0.085,
+    "uppercase": true,
+    "color": "#ffffff",
+    "active_color": "#ffe14d",
+    "stroke": 0.16,
+    "stroke_color": "#000",
+    "shadow": "0 .06em .12em rgba(0,0,0,.55)",
+    "y": 0.64,
+    "y_landscape": 0.8
+  },
+  "license": "MIT"
+}

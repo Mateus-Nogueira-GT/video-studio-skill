@@ -1,0 +1,24 @@
+{
+  "id": "end-screen",
+  "name": "End screen (outro with next-video panels)",
+  "kind": "scene",
+  "description": "Outro: big thank-you title whose words pop in, a pulsing subscribe/CTA pill with a bell, handle and URL, and two 16:9 'next video' panels (placeholders with play icon and shimmer, or real thumbnails) that tilt in. Background of slowly sliding diagonal bands and two drifting color orbs.",
+  "use_when": "Last 5-20 s of a YouTube video (leave the panels where the platform end-screen elements go), Reels outro, course lesson ending.",
+  "default_duration": 8,
+  "params": {
+    "title": {"type": "text", "default": "Obrigado por assistir!", "description": "Main line."},
+    "cta": {"type": "text", "default": "Inscreva-se", "description": "Button text. Empty hides the button."},
+    "handle": {"type": "text", "default": "@seucanal", "description": "Channel/profile handle. Empty hides it."},
+    "url": {"type": "text", "default": "seusite.com.br", "description": "Website. Empty hides it."},
+    "next1_label": {"type": "text", "default": "Próximo vídeo", "description": "Chip on the first panel."},
+    "next2_label": {"type": "text", "default": "Recomendado", "description": "Chip on the second panel. Empty (and no image) hides the panel."},
+    "next1_image": {"type": "image", "default": "", "description": "Optional thumbnail for panel 1 (file URL). Empty = placeholder."},
+    "next2_image": {"type": "image", "default": "", "description": "Optional thumbnail for panel 2 (file URL). Empty = placeholder."},
+    "background": {"type": "color", "default": "#0d0b16", "description": "Background color."},
+    "accent": {"type": "color", "default": "#ff3d71", "description": "CTA and first orb color."},
+    "accent2": {"type": "color", "default": "#7a5cff", "description": "Second color (bands, orb, panels)."},
+    "text_color": {"type": "color", "default": "#ffffff", "description": "Text color."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "swipe",
+  "name": "Phone swipe",
+  "use_when": "UI swipes, card changes, scrolling. Lasts 0.22s.",
+  "source": "anoisesrc=d=0.22:c=white:a=0.5:r=48000",
+  "filter": "bandpass=f=3500:width_type=o:w=2,volume='pow(sin(PI*t/0.22),2)':eval=frame",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 0.22
+}

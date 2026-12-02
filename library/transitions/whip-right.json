@@ -1,0 +1,26 @@
+{
+  "id": "whip-right",
+  "name": "Whip pan right",
+  "description": "Fast slide right with motion blur.",
+  "use_when": "Same as whip-left; alternate directions.",
+  "xfade": "slideright",
+  "duration": 0.3,
+  "a_tail": [
+    {
+      "id": "directional-blur",
+      "params": {
+        "size": 60
+      }
+    }
+  ],
+  "b_head": [
+    {
+      "id": "directional-blur",
+      "params": {
+        "size": 60
+      }
+    }
+  ],
+  "suggested_sfx": "whoosh",
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

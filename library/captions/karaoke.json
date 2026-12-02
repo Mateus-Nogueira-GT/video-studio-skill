@@ -1,0 +1,20 @@
+{
+  "id": "karaoke",
+  "name": "Karaoke fill",
+  "description": "Words fill with color exactly as they are spoken.",
+  "use_when": "Music, lyrics, storytelling, language learning.",
+  "mode": "karaoke",
+  "max_words": 5,
+  "max_chars": 28,
+  "style": {
+    "weight": 800,
+    "size": 0.064,
+    "color": "#ffffff",
+    "active_color": "#36e27a",
+    "stroke": 0.12,
+    "stroke_color": "#000",
+    "y": 0.64,
+    "y_landscape": 0.84
+  },
+  "license": "MIT"
+}

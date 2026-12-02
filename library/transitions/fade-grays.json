@@ -1,0 +1,9 @@
+{
+  "id": "fade-grays",
+  "name": "Fade through gray",
+  "description": "Desaturates during the crossfade.",
+  "use_when": "Flashback into/out of the past.",
+  "xfade": "fadegrays",
+  "duration": 0.8,
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "camera-shake",
+  "name": "Camera shake",
+  "category": "motion",
+  "description": "Organic handheld shake (smooth sine noise). Short windows read as impact, long ones as handheld.",
+  "use_when": "Impacts, beat drops, action, energetic ads, 'earthquake' moments. Combine with an impact SFX.",
+  "params": {
+    "amount": {
+      "default": 0.05,
+      "description": "Shake size as a fraction of the frame."
+    },
+    "speed": {
+      "default": 3,
+      "description": "Shake speed."
+    }
+  },
+  "filter": "scale=w='2*trunc({W}*(1+{amount})/2)':h='2*trunc({H}*(1+{amount})/2)',crop={W}:{H}:x='(iw-ow)/2*(1+sin(t*{speed}*7.13)*sin(t*{speed}*3.31))':y='(ih-oh)/2*(1+sin(t*{speed}*5.71+1.3)*cos(t*{speed}*2.93))'",
+  "cost": "fast",
+  "requires_filters": [
+    "scale",
+    "crop"
+  ],
+  "license": "MIT (original recipe)"
+}

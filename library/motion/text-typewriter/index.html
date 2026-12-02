@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  :root { --accent:#39ff88; --text_color:#ffffff; --panel:rgba(10,11,14,.78);
+          --u: calc(min(var(--vs-width), var(--vs-height)) / 100); }
+  .stage { position:absolute; left:7%; right:7%; top:50%; transform: translateY(-50%); display:flex; justify-content:center; }
+  .pos-top .stage { top:14%; transform:none; }
+  .pos-bottom .stage { top:auto; bottom:21%; transform:none; }
+  .vs-landscape .stage { left:12%; right:12%; }
+  .vs-landscape.pos-top .stage { top:8%; }
+  .vs-landscape.pos-bottom .stage { bottom:10%; }
+  .al-left .stage { justify-content:flex-start; }
+  .exit { max-width:100%; animation: out .45s cubic-bezier(.6,0,.9,.3) calc(var(--vs-duration) - .5s) forwards; }
+  .box { position:relative; color: var(--text_color); animation: boxIn .5s cubic-bezier(.2,.9,.25,1) both; }
+  .panel .box { background: var(--panel); padding: .55em .8em .6em; border-radius: .35em; box-shadow: 0 .3em 1.2em rgba(0,0,0,.35); }
+  .t { position:relative; white-space: pre-wrap; font: 600 calc(var(--u) * var(--fs, 6))/1.3 var(--font-body); letter-spacing:-.005em; }
+  .mono .t { font-family: ui-monospace, "DejaVu Sans Mono", Consolas, "Liberation Mono", monospace; font-weight:500; letter-spacing:-.02em; }
+  .al-center .t { text-align:center; }
+  html:not(.panel) .t { text-shadow: 0 2px calc(var(--u) * 1.2) rgba(0,0,0,.75); }
+  .t .c { visibility:hidden; }
+  .t .c.on { visibility:visible; }
+  .prompt { color: var(--accent); margin-right:.45em; }
+  .caret { position:absolute; left:0; top:0; width:.09em; min-width:2px; background: var(--accent); border-radius:1px;
+           box-shadow: 0 0 .25em var(--accent); }
+  .mono .caret { width:.56em; opacity:.85; }
+  @keyframes boxIn { from { opacity:0; transform: translateY(12%) scale(.98); } to { opacity:1; transform:none; } }
+  @keyframes out { to { opacity:0; filter: blur(5px); } }
+</style>
+<script>
+  window.vsSetup = async vs => {
+    const P = vs.params, D = vs.meta.duration, root = document.documentElement;
+    const pos = String(P.position || "center").toLowerCase();
+    root.classList.add("pos-" + (["top", "center", "bottom"].includes(pos) ? pos : "center"));
+    root.classList.add(String(P.align || "left") === "center" ? "al-center" : "al-left");
+    if (String(P.style || "sans") === "mono") root.classList.add("mono");
+    if (P.panel_on !== false && P.panel_on !== "false") root.classList.add("panel");
+    const text = String(P.text || "");
+    const t = document.querySelector(".t");
+    if (P.prompt) { const pr = document.createElement("span"); pr.className = "prompt"; pr.textContent = P.prompt; t.appendChild(pr); }
+    // Every character is laid out from the start (hidden), so lines never reflow while typing.
+    const chars = Array.from(text).map(ch => {
+      const s = document.createElement("span"); s.className = "c"; s.textContent = ch; t.appendChild(s); return s;
+    });
+    const caret = document.createElement("div"); caret.className = "caret"; t.appendChild(caret);
+    // Font size by length so long text still fits.
+    const land = vs.meta.width > vs.meta.height;
+    const fs = Number(P.size) || vs.clamp((land ? 50 : 54) / Math.sqrt(Math.max(chars.length, 1)), 3.8, land ? 6.4 : 8);
+    root.style.setProperty("--fs", fs.toFixed(2));
+    await document.fonts.ready;
+    // Caret anchor for "after n chars": right edge of char n-1 (or the start).
+    const lh = parseFloat(getComputedStyle(t).lineHeight);
+    const anchor = [];
+    const pre = t.querySelector(".prompt");
+    const startX = pre ? pre.offsetLeft + pre.offsetWidth + parseFloat(getComputedStyle(pre).marginRight) : (chars[0] ? chars[0].offsetLeft : 0);
+    anchor.push([startX, chars[0] ? chars[0].offsetTop : 0]);
+    chars.forEach(c => {
+      if (c.textContent === "\n") anchor.push([0, c.offsetTop + lh]);
+      else anchor.push([c.offsetLeft + c.offsetWidth, c.offsetTop]);
+    });
+    caret.style.height = (lh * 0.82) + "px";
+    const caretDy = lh * 0.09;
+    // Human rhythm: deterministic jitter per char, pauses after punctuation and spaces.
+    const hash = i => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+    const weights = chars.map((c, i) => {
+      const ch = c.textContent;
+      let w = 0.75 + hash(i) * 0.5;
+      if (/[.!?…]/.test(ch)) w += 3.5; else if (/[,;:—–]/.test(ch)) w += 1.8; else if (ch === "\n") w += 2.5; else if (ch === " ") w += 0.3;
+      return w;
+    });
+    const total = weights.reduce((a, b) => a + b, 0) || 1;
+    const start = 0.5;
+    const cps = Number(P.cps) || 0;
+    const typeDur = cps > 0 ? chars.length / cps : Math.max(0.3, Math.min(D * 0.62, D - 1.6) - start);
+    const times = []; let acc = 0;
+    weights.forEach(w => { times.push(start + acc / total * typeDur); acc += w; });
+    const done = start + typeDur;
+    vs.onSeek(tt => {
+      let n = 0;
+      while (n < chars.length && times[n] <= tt) n++;
+      chars.forEach((c, i) => c.classList.toggle("on", i < n));
+      const [x, y] = anchor[n];
+      caret.style.transform = `translate(${x.toFixed(1)}px, ${(y + caretDy).toFixed(1)}px)`;
+      // Solid while typing (and for 0.4 s after a keystroke); blinks at 1.9 Hz when idle.
+      const last = n > 0 ? times[n - 1] : -1;
+      const typing = tt >= start - 0.05 && tt < done + 0.35 && tt - last < 0.45;
+      const blink = Math.floor(tt * 1.9 * 2) % 2 === 0;
+      caret.style.opacity = typing || blink ? "1" : "0";
+    });
+  };
+</script></head>
+<body>
+  <div class="stage"><div class="exit"><div class="box"><div class="t"></div></div></div></div>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "id": "stripes",
+  "name": "Stripe wipe",
+  "description": "Diagonal stripes reveal the next shot (custom expression).",
+  "use_when": "Bold graphic edits, sports, promos.",
+  "xfade": "custom",
+  "duration": 0.6,
+  "expr": "if(gt(mod(X+Y,120)/120+(1-P)*2-1,0.5),B,A)",
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

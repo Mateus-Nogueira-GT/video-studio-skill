@@ -1,0 +1,62 @@
+{
+  "id": "logo-reveal",
+  "name": "Logo reveal",
+  "kind": "scene",
+  "description": "Premium brand reveal: the logo image (or the brand name as type when no image is given) appears through a mask with a light sweep across it, a thin rule draws in and the tagline follows. Three styles: minimal (thin type tracking in), bold (heavy type slamming in behind an accent block) and glow (soft halo, light streak, pulsing glow).",
+  "use_when": "Brand intro or outro, sponsor slate, company or product opening, end of an ad.",
+  "default_duration": 4,
+  "params": {
+    "logo": {
+      "type": "image",
+      "default": "",
+      "description": "Logo image (file URL; transparent PNG/SVG works best). Empty = show the brand name as type."
+    },
+    "brand": {
+      "type": "text",
+      "default": "AURORA",
+      "description": "Brand name, used when there is no logo image."
+    },
+    "tagline": {
+      "type": "text",
+      "default": "Feito para durar",
+      "description": "Short line under the mark. Empty hides it."
+    },
+    "style": {
+      "type": "options",
+      "options": [
+        "minimal",
+        "bold",
+        "glow"
+      ],
+      "default": "glow",
+      "description": "Animation style."
+    },
+    "background": {
+      "type": "color",
+      "default": "#07080c",
+      "description": "Background color."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#5ac8ff",
+      "description": "Accent color (rule, glow, bold block)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#f5f7fb",
+      "description": "Text color."
+    },
+    "show_brand": {
+      "type": "boolean",
+      "default": false,
+      "description": "Also show the brand name under the logo image (for symbol-only logos)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

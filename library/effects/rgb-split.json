@@ -1,0 +1,19 @@
+{
+  "id": "rgb-split",
+  "name": "RGB split (steady)",
+  "category": "stylize",
+  "description": "Constant chromatic offset of red and blue channels.",
+  "use_when": "Music, fashion, tech aesthetics.",
+  "params": {
+    "shift": {
+      "default": 6,
+      "description": "Offset in pixels."
+    }
+  },
+  "filter": "rgbashift=rh={shift}:bh=-{shift}",
+  "cost": "fast",
+  "requires_filters": [
+    "rgbashift"
+  ],
+  "license": "MIT (original recipe)"
+}

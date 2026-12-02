@@ -1,0 +1,12 @@
+{
+  "id": "mirror",
+  "name": "Mirror (flip horizontally)",
+  "category": "utility",
+  "description": "Flips the image left-right.",
+  "use_when": "Fix selfie-mirrored footage or vary repeated B-roll.",
+  "params": {},
+  "filter": "hflip",
+  "cost": "fast",
+  "requires_filters": [],
+  "license": "MIT (original recipe)"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "click",
+  "name": "Click",
+  "use_when": "Buttons, cursor clicks, toggles. Lasts 0.05s.",
+  "source": "aevalsrc='0.9*(random(0)*2-1)*exp(-t*400)+0.4*sin(2*PI*2200*t)*exp(-t*250)':d=0.05:s=48000",
+  "filter": "",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 0.05
+}

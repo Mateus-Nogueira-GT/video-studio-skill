@@ -1,0 +1,90 @@
+{
+  "title": "Talking head → Reels: silences removed, zooms, captions, light music",
+  "output": {
+    "preset": "reels",
+    "path": "../out/talking-head-shorts.mp4"
+  },
+  "clips": [
+    {
+      "src": "../media/talk_vertical.mp4",
+      "in": 0.0,
+      "out": 4.6,
+      "fit": "cover",
+      "focus_y": 0.4,
+      "effects": [
+        {
+          "id": "punch-zoom",
+          "start": 1.6,
+          "end": 2.6,
+          "params": {
+            "amount": 0.18
+          }
+        }
+      ]
+    },
+    {
+      "src": "../media/talk_vertical.mp4",
+      "in": 5.4,
+      "out": 9.2,
+      "fit": "cover",
+      "focus_y": 0.4,
+      "effects": [
+        {
+          "id": "slow-zoom",
+          "params": {
+            "amount": 0.06
+          }
+        }
+      ]
+    }
+  ],
+  "look": {
+    "id": "natural-pop",
+    "strength": 0.8
+  },
+  "overlays": [
+    {
+      "template": "headline",
+      "start": 0,
+      "duration": 2.4,
+      "params": {
+        "text": "Edite vídeos conversando",
+        "highlight": "conversando",
+        "position": "top"
+      }
+    },
+    {
+      "template": "cta-end",
+      "start": 6.0,
+      "duration": 2.4,
+      "params": {
+        "text": "Link na bio",
+        "subline": "Teste grátis"
+      }
+    }
+  ],
+  "captions": {
+    "style": "bold-pop",
+    "source": "../media/talk.words.json",
+    "remove_fillers": true
+  },
+  "audio": {
+    "enhance_voice": true,
+    "music": {
+      "src": "../media/music.wav",
+      "volume": 0.15,
+      "duck": true
+    },
+    "sfx": [
+      {
+        "id": "impact",
+        "at": 0.05,
+        "volume": 0.6
+      },
+      {
+        "id": "pop",
+        "at": 6.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "clock-wipe",
+  "name": "Clock wipe",
+  "description": "Radial wipe like a clock hand.",
+  "use_when": "Time passing, countdowns, playful edits.",
+  "xfade": "radial",
+  "duration": 0.6,
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "coin",
+  "name": "Coin / cash",
+  "use_when": "Money, prices, sales, results. Lasts 0.8s.",
+  "source": "aevalsrc='0.4*sin(2*PI*1975*t)*exp(-t*9)+lt(0.08,t)*0.45*sin(2*PI*2637*(t-0.08))*exp(-(t-0.08)*6)':d=0.8:s=48000",
+  "filter": "",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 0.8
+}

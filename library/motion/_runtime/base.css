@@ -1,0 +1,12 @@
+/* Shared defaults for every motion template (MIT). */
+:root {
+  --font-display: "Montserrat", "Inter", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  --font-serif: "Playfair Display", "Georgia", "Times New Roman", serif;
+  --font-impact: "Anton", "Bebas Neue", "Impact", "Arial Black", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--vs-width, 100vw); height: var(--vs-height, 100vh); overflow: hidden; background: transparent;
+             -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+body { position: relative; }
+.fill { position: absolute; inset: 0; }

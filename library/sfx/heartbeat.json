@@ -1,0 +1,9 @@
+{
+  "id": "heartbeat",
+  "name": "Heartbeat",
+  "use_when": "Tension, emotion, suspense. Lasts 0.9s.",
+  "source": "aevalsrc='0.9*(sin(2*PI*55*t)*exp(-t*14)+lt(0.25,t)*0.8*sin(2*PI*50*(t-0.25))*exp(-(t-0.25)*14))':d=0.9:s=48000",
+  "filter": "",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 0.9
+}

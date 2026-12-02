@@ -1,0 +1,19 @@
+{
+  "id": "quote-card",
+  "name": "Quote card",
+  "kind": "overlay",
+  "description": "Elegant translucent card with a large serif quotation mark, an italic serif quote whose words fade up in sequence, and an author line with an accent rule. Font size adapts to quote length.",
+  "use_when": "Testimonials, famous quotes, key sentence from an interview, book or podcast highlights.",
+  "default_duration": 6,
+  "params": {
+    "quote": {"type": "text", "default": "Quem publica todo dia não depende de sorte: depende de método.", "description": "Quote text (without quotation marks)."},
+    "author": {"type": "text", "default": "Mariana Costa", "description": "Author. Empty hides the author line."},
+    "role": {"type": "text", "default": "Fundadora do Estúdio Norte", "description": "Optional second line (role, source, year)."},
+    "accent": {"type": "color", "default": "#e9b872", "description": "Quotation mark and rule color."},
+    "text_color": {"type": "color", "default": "#ffffff", "description": "Text color."},
+    "panel": {"type": "color", "default": "rgba(14,14,18,.72)", "description": "Card background (translucent)."},
+    "position": {"type": "enum", "options": ["top", "center", "bottom"], "default": "center", "description": "Vertical placement."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

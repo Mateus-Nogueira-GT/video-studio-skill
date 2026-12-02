@@ -1,0 +1,9 @@
+{
+  "id": "swoosh",
+  "name": "Swoosh (short)",
+  "use_when": "Slides, pushes, quick UI moves. Lasts 0.38s.",
+  "source": "anoisesrc=d=0.38:c=white:a=0.7:r=48000",
+  "filter": "highpass=f=900,lowpass=f=7000,volume='pow(if(lt(t,0.15),t/0.15,max(0,1-(t-0.15)/0.23)),2)':eval=frame",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 0.38
+}

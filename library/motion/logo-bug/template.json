@@ -1,0 +1,19 @@
+{
+  "id": "logo-bug",
+  "name": "Logo bug (corner watermark)",
+  "kind": "overlay",
+  "description": "Corner watermark: your logo image (or a text brand mark when no image is given) softly fades in from blur and stays for the whole duration at a set opacity. Optional fade-out at the end.",
+  "use_when": "Brand every video: channel watermark, client logo on deliverables, event branding. Render it with the full video duration.",
+  "default_duration": 10,
+  "params": {
+    "image": {"type": "image", "default": "", "description": "Logo URL or file path (PNG/SVG with transparency works best). Empty = use the text brand."},
+    "brand": {"type": "text", "default": "Sua Marca", "description": "Text shown when there is no image."},
+    "corner": {"type": "enum", "options": ["top-right", "top-left", "bottom-right", "bottom-left"], "default": "top-right", "description": "Which corner (inside vertical-video safe areas)."},
+    "size": {"type": "number", "default": 11, "description": "Logo width in % of the short side of the frame (text scales with it)."},
+    "opacity": {"type": "number", "default": 0.85, "description": "Opacity while held (0-1)."},
+    "exit": {"type": "boolean", "default": false, "description": "Fade out at the end of the duration."},
+    "text_color": {"type": "color", "default": "#ffffff", "description": "Text brand color."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

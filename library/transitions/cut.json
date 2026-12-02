@@ -1,0 +1,9 @@
+{
+  "id": "cut",
+  "name": "Hard cut",
+  "description": "No transition, a straight cut.",
+  "use_when": "Default. Most professional edits are 90% cuts.",
+  "xfade": "none",
+  "duration": 0,
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

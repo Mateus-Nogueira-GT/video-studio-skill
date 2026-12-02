@@ -1,0 +1,119 @@
+{
+  "title": "High-conversion vertical ad: hook, proof, offer, CTA",
+  "output": {
+    "preset": "reels",
+    "path": "../out/ad-vertical.mp4"
+  },
+  "clips": [
+    {
+      "src": "../media/talk_vertical.mp4",
+      "in": 0,
+      "out": 3.2,
+      "effects": [
+        {
+          "id": "punch-zoom",
+          "start": 0,
+          "end": 1.2,
+          "params": {
+            "amount": 0.22
+          }
+        }
+      ],
+      "transition": "flash-white"
+    },
+    {
+      "src": "../media/broll1.mp4",
+      "in": 0.5,
+      "out": 3.5,
+      "fit": "blur",
+      "transition": "whip-left"
+    },
+    {
+      "src": "../media/talk_vertical.mp4",
+      "in": 4,
+      "out": 8,
+      "transition": "push-up"
+    },
+    {
+      "src": "../media/broll2.mp4",
+      "in": 0,
+      "out": 3,
+      "fit": "cover"
+    }
+  ],
+  "look": "clean-commercial",
+  "overlays": [
+    {
+      "template": "headline",
+      "start": 0,
+      "duration": 2.8,
+      "params": {
+        "text": "Pare de perder vendas",
+        "highlight": "vendas",
+        "accent": "#ffd400",
+        "position": "top"
+      }
+    },
+    {
+      "template": "stat-counter",
+      "start": 3.4,
+      "duration": 2.6,
+      "params": {
+        "from": 0,
+        "to": 312,
+        "prefix": "+",
+        "suffix": "%",
+        "label": "de conversão",
+        "position": "top"
+      }
+    },
+    {
+      "template": "offer-badge",
+      "start": 7.2,
+      "duration": 3.0,
+      "params": {
+        "old_price": "R$ 497",
+        "new_price": "R$ 297",
+        "discount": "-40%",
+        "position": "top"
+      }
+    },
+    {
+      "template": "cta-end",
+      "start": 9.6,
+      "duration": 2.6,
+      "params": {
+        "text": "Link na bio",
+        "subline": "Só até domingo"
+      }
+    }
+  ],
+  "captions": {
+    "style": "highlight-box",
+    "source": "../media/talk.words.json",
+    "params": {
+      "box_color": "#ff3d6e"
+    }
+  },
+  "audio": {
+    "auto_transition_sfx": true,
+    "music": {
+      "src": "../media/music.wav",
+      "volume": 0.2
+    },
+    "sfx": [
+      {
+        "id": "impact",
+        "at": 0.05
+      },
+      {
+        "id": "coin",
+        "at": 7.3
+      },
+      {
+        "id": "ding",
+        "at": 9.7
+      }
+    ]
+  }
+}

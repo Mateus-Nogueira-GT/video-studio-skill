@@ -1,0 +1,10 @@
+{
+  "id": "wind",
+  "name": "Wind",
+  "description": "Ragged streak wipe.",
+  "use_when": "Energetic, sporty, gaming.",
+  "xfade": "hlwind",
+  "duration": 0.5,
+  "suggested_sfx": "whoosh",
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* comparison (MIT): split screen "them vs us" / before-after with drawn crosses and checks. */
+  :root { --background:#0e0f13; --left_color:#1c1e25; --right_color:#10291e; --bad:#ff5a5f; --good:#2ee59d; --text_color:#ffffff;
+          --u: min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56)); }
+  .bg { position:absolute; inset:0; background: var(--background); }
+  .split { position:absolute; inset:0; display:flex; flex-direction:column;
+           animation: out .6s cubic-bezier(.7,0,.84,0) forwards calc(var(--vs-duration) - .65s); }
+  .vs-landscape .split, .vs-square .split { flex-direction:row; }
+  @keyframes out { to { opacity:0; } }
+  .side { position:relative; flex:1 1 0; display:flex; flex-direction:column; justify-content:center; gap: calc(var(--u) * 4);
+          padding: 6% 9%; color: var(--text_color); overflow:hidden; }
+  .vs-landscape .side { padding: 5% 6%; }
+  .vs-square .side { padding: 6% 5.5%; }
+  .vs-portrait .side.l { padding-bottom: calc(var(--u) * 10); } .vs-portrait .side.r { padding-top: calc(var(--u) * 10); }
+  .vs-landscape .side.l, .vs-square .side.l { padding-right: calc(var(--u) * 9); }
+  .vs-landscape .side.r, .vs-square .side.r { padding-left: calc(var(--u) * 9); }
+  .side.l { background: var(--left_color); clip-path: inset(0 0 100% 0); animation: wipeDown .8s cubic-bezier(.76,0,.24,1) forwards .1s; }
+  .side.r { background: radial-gradient(ellipse 90% 70% at 50% 40%, color-mix(in srgb, var(--good) 18%, transparent), transparent 70%), var(--right_color);
+            clip-path: inset(100% 0 0 0); animation: wipeUp .8s cubic-bezier(.76,0,.24,1) forwards .1s; }
+  .vs-landscape .side.l, .vs-square .side.l { clip-path: inset(0 100% 0 0); animation-name: wipeRight; }
+  .vs-landscape .side.r, .vs-square .side.r { clip-path: inset(0 0 0 100%); animation-name: wipeLeft; }
+  @keyframes wipeDown { to { clip-path: inset(0 0 0 0); } } @keyframes wipeUp { to { clip-path: inset(0 0 0 0); } }
+  @keyframes wipeRight { to { clip-path: inset(0 0 0 0); } } @keyframes wipeLeft { to { clip-path: inset(0 0 0 0); } }
+
+  .tag { align-self:flex-start; font: 800 calc(var(--u) * 2)/1 var(--font-body); letter-spacing:.25em; text-transform:uppercase;
+         padding: .6em 1em; border-radius: 99px; opacity:0; animation: up .6s cubic-bezier(.16,1,.3,1) forwards .55s; }
+  .l .tag { color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, transparent); }
+  .r .tag { color: var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); }
+  .side h2 { font: 800 calc(var(--u) * 6.4)/1.05 var(--font-display); letter-spacing:-.02em; text-wrap: balance;
+             opacity:0; animation: up .8s cubic-bezier(.16,1,.3,1) forwards .65s; }
+  .vs-portrait .side h2 { font-size: calc(var(--u) * 9); }
+  .vs-portrait li { font-size: calc(var(--u) * 5); }
+  .vs-portrait .tag { font-size: calc(var(--u) * 2.8); }
+  .vs-landscape .side h2 { font-size: calc(var(--u) * 4.6); }
+  .l h2 { opacity:0; }
+  @keyframes up { from { opacity:0; transform: translateY(40%); } to { opacity:1; transform:none; } }
+  ul { list-style:none; display:flex; flex-direction:column; gap: calc(var(--u) * 2.2); }
+  li { display:flex; align-items:center; gap: .7em; font: 500 calc(var(--u) * 3.8)/1.25 var(--font-body);
+       opacity:0; animation: itemIn .6s cubic-bezier(.16,1,.3,1) forwards; animation-delay: var(--d); }
+  .vs-landscape li { font-size: calc(var(--u) * 2.7); }
+  .vs-square li { font-size: calc(var(--u) * 2.9); }
+  @keyframes itemIn { from { opacity:0; transform: translateX(-10%); } to { opacity:1; transform:none; } }
+  li svg { flex:none; width: 1.25em; height: 1.25em; border-radius:50%; padding:.22em; overflow:visible; }
+  .l li svg { background: color-mix(in srgb, var(--bad) 18%, transparent); stroke: var(--bad); }
+  .r li svg { background: var(--good); stroke: var(--right_color); }
+  li svg path { fill:none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1;
+                animation: draw .45s cubic-bezier(.65,0,.35,1) forwards; animation-delay: calc(var(--d) + .15s); }
+  li svg path + path { animation-delay: calc(var(--d) + .3s); }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  /* the losing side dims, the winning side gets a soft lift */
+  .l .dim { animation: dim .8s ease forwards var(--dimAt, 3s); }
+  @keyframes dim { to { opacity:.45; filter: saturate(.3); } }
+  .r .lift { animation: lift 1s cubic-bezier(.16,1,.3,1) forwards var(--dimAt, 3s); transform-origin: left center; }
+  @keyframes lift { to { transform: scale(1.04); } }
+
+  .divider { position:absolute; left:0; right:0; top:50%; height: max(3px, calc(var(--u) * .45)); margin-top: calc(var(--u) * -.22);
+             background: var(--text_color); transform: scaleX(0); animation: grow .7s cubic-bezier(.76,0,.24,1) forwards .55s; }
+  .vs-landscape .divider, .vs-square .divider { left:50%; right:auto; top:0; bottom:0; height:auto; margin:0; width: max(3px, calc(var(--u) * .45));
+             margin-left: calc(var(--u) * -.22); transform: scaleY(0); animation-name: growY; }
+  @keyframes grow { to { transform: scaleX(1); } } @keyframes growY { to { transform: scaleY(1); } }
+  .vs { position:absolute; left:50%; top:50%; width: calc(var(--u) * 13); aspect-ratio:1; margin: calc(var(--u) * -6.5) 0 0 calc(var(--u) * -6.5);
+        border-radius:50%; background: var(--text_color); color: var(--background); display:grid; place-items:center;
+        font: 900 calc(var(--u) * 4.6)/1 var(--font-impact); letter-spacing:.02em; transform: scale(0) rotate(-120deg);
+        box-shadow: 0 0 0 calc(var(--u) * 1.2) var(--background); animation: vsIn .7s cubic-bezier(.34,1.56,.64,1) forwards 1s; }
+  .vs-landscape .vs { width: calc(var(--u) * 10); margin: calc(var(--u) * -5) 0 0 calc(var(--u) * -5); font-size: calc(var(--u) * 3.6); }
+  @keyframes vsIn { to { transform: none; } }
+</style></head>
+<body>
+  <div class="bg"></div>
+  <div class="split">
+    <div class="side l"><div class="dim" style="display:flex;flex-direction:column;gap:inherit">
+      <div class="tag" data-text="left_tag" data-show="left_tag">Antes</div>
+      <h2 data-text="left_title">Do jeito antigo</h2>
+      <ul></ul></div>
+    </div>
+    <div class="side r"><div class="lift" style="display:flex;flex-direction:column;gap:inherit">
+      <div class="tag" data-text="right_tag" data-show="right_tag">Depois</div>
+      <h2 data-text="right_title">Com a gente</h2>
+      <ul></ul></div>
+    </div>
+    <div class="divider"></div>
+    <div class="vs" data-text="badge" data-show="badge">VS</div>
+  </div>
+<script>
+const CROSS = '<path pathLength="1" d="M7 7l10 10"/><path pathLength="1" d="M17 7L7 17"/>';
+const CHECK = '<path pathLength="1" d="M5.5 12.5l4 4 9-9.5"/>';
+window.vsSetup = async (vs) => {
+  const P = vs.params, D = vs.meta.duration;
+  const list = v => (typeof v === 'string' ? v.split(/\n|\|/) : (v || [])).map(s => String(s).trim()).filter(Boolean).slice(0, 5);
+  const L = list(P.left_items), R = list(P.right_items);
+  const rows = Math.max(L.length, R.length, 1);
+  // Items alternate left/right, row by row, filling ~55% of the clip.
+  const t0 = 1.2, step = Math.min(0.45, Math.max(0.22, (D * 0.55 - t0) / rows));
+  const fill = (ul, items, svg, off) => items.forEach((txt, i) => {
+    const li = document.createElement('li'); li.style.setProperty('--d', (t0 + i * step + off) + 's');
+    li.innerHTML = `<svg viewBox="0 0 24 24">${svg}</svg>`;
+    const sp = document.createElement('span'); sp.textContent = txt; li.appendChild(sp); ul.appendChild(li);
+  });
+  const uls = document.querySelectorAll('ul');
+  fill(uls[0], L, CROSS, 0); fill(uls[1], R, CHECK, step * 0.5);
+  document.documentElement.style.setProperty('--dimAt', Math.min(D - 1.2, t0 + rows * step + 0.5) + 's');
+  // Keep both halves inside their box.
+  try { await document.fonts.ready; } catch (e) {}
+  const base = 'min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56))';
+  const sides = document.querySelectorAll('.side');
+  const over = () => Array.from(sides).some(s => s.firstElementChild.offsetHeight > s.clientHeight * 0.8);
+  let k = 1;
+  for (let n = 0; n < 20 && over(); n++) { k *= 0.94; document.documentElement.style.setProperty('--u', `calc(${base} * ${k})`); }
+};
+</script>
+</body></html>

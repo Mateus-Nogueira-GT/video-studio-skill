@@ -1,0 +1,16 @@
+{
+  "id": "crt",
+  "name": "CRT television",
+  "category": "retro",
+  "description": "Curved screen, scanlines, RGB fringing and vignette of an old TV.",
+  "use_when": "Retro gaming, 'found footage', tech nostalgia.",
+  "params": {},
+  "filter": "lenscorrection=k1=0.12:k2=0.04,drawgrid=w=iw:h=3:t=1:c=black@0.35,rgbashift=rh=2:bh=-2,vignette=angle=0.75,eq=contrast=1.15:saturation=1.15",
+  "cost": "fast",
+  "requires_filters": [
+    "lenscorrection",
+    "drawgrid",
+    "rgbashift"
+  ],
+  "license": "MIT (original recipe)"
+}

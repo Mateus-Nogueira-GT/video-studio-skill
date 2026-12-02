@@ -1,0 +1,9 @@
+{
+  "id": "diagonal",
+  "name": "Diagonal wipe",
+  "description": "Corner-to-corner wipe.",
+  "use_when": "Dynamic sports and fashion edits.",
+  "xfade": "diagtl",
+  "duration": 0.5,
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

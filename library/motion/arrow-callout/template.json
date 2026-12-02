@@ -1,0 +1,24 @@
+{
+  "id": "arrow-callout",
+  "name": "Arrow callout",
+  "kind": "overlay",
+  "description": "A label box pops in, a curved arrow draws itself toward a point (x, y in %), then a hand-drawn circle loops around it. The label auto-places toward the frame center and stays inside safe areas.",
+  "use_when": "Point at a detail on screen: a product feature, a UI button, a person, a number in a chart. Tutorials, reviews, reaction videos.",
+  "default_duration": 4,
+  "params": {
+    "x": {"type": "number", "default": 68, "description": "Target point X in % of the frame width."},
+    "y": {"type": "number", "default": 42, "description": "Target point Y in % of the frame height."},
+    "label": {"type": "text", "default": "Olha esse detalhe", "description": "Label text."},
+    "sublabel": {"type": "text", "default": "", "description": "Optional smaller second line."},
+    "label_side": {"type": "enum", "options": ["auto", "above", "below", "left", "right"], "default": "auto", "description": "Where the label sits relative to the point. auto = toward the frame center."},
+    "circle": {"type": "boolean", "default": true, "description": "Draw a circle around the point."},
+    "radius": {"type": "number", "default": 9, "description": "Circle radius in % of the short side of the frame."},
+    "dot": {"type": "boolean", "default": true, "description": "Pulsing dot on the exact point."},
+    "curve": {"type": "number", "default": 0.25, "description": "Arrow bend (0 = straight, negative bends the other way)."},
+    "accent": {"type": "color", "default": "#ffe14d", "description": "Label box, circle and dot color."},
+    "stroke": {"type": "color", "default": "#ffffff", "description": "Arrow color."},
+    "text_color": {"type": "color", "default": "#111111", "description": "Label text color."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

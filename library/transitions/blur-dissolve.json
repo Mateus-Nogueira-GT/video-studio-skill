@@ -1,0 +1,9 @@
+{
+  "id": "blur-dissolve",
+  "name": "Blur dissolve",
+  "description": "Crossfade through a horizontal blur.",
+  "use_when": "Dreams, memories, smooth B-roll.",
+  "xfade": "hblur",
+  "duration": 0.6,
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

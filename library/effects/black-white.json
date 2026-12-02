@@ -1,0 +1,17 @@
+{
+  "id": "black-white",
+  "name": "Black & white",
+  "category": "color",
+  "description": "High-quality monochrome with adjustable contrast.",
+  "use_when": "Flashbacks, dramatic moments, documentaries, quotes.",
+  "params": {
+    "contrast": {
+      "default": 1.15,
+      "description": "Contrast (1 = unchanged)."
+    }
+  },
+  "filter": "hue=s=0,eq=contrast={contrast}",
+  "cost": "fast",
+  "requires_filters": [],
+  "license": "MIT (original recipe)"
+}

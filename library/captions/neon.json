@@ -1,0 +1,20 @@
+{
+  "id": "neon",
+  "name": "Neon glow",
+  "description": "Glowing outline text; the active word burns brighter.",
+  "use_when": "Gaming, nightlife, music, tech, cyberpunk looks.",
+  "mode": "neon",
+  "max_words": 3,
+  "max_chars": 20,
+  "style": {
+    "weight": 800,
+    "size": 0.075,
+    "uppercase": true,
+    "color": "#d7fbff",
+    "active_color": "#ffffff",
+    "glow": "#00e5ff",
+    "y": 0.64,
+    "y_landscape": 0.8
+  },
+  "license": "MIT"
+}

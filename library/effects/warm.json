@@ -1,0 +1,19 @@
+{
+  "id": "warm",
+  "name": "Warm up",
+  "category": "color",
+  "description": "Shifts white balance warmer.",
+  "use_when": "Golden hour, cozy, lifestyle, fix bluish footage.",
+  "params": {
+    "kelvin": {
+      "default": 4800,
+      "description": "Lower = warmer (6500 neutral)."
+    }
+  },
+  "filter": "colortemperature=temperature={kelvin}",
+  "cost": "fast",
+  "requires_filters": [
+    "colortemperature"
+  ],
+  "license": "MIT (original recipe)"
+}

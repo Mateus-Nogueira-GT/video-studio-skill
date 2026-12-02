@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  #cap { position:absolute; left:50%; transform:translate(-50%,-50%); width:86%; text-align:center; line-height:1.12;
+         display:flex; flex-wrap:wrap; justify-content:center; align-items:center; column-gap:.28em; row-gap:.08em; }
+  .w { display:inline-block; position:relative; white-space:nowrap; transform-origin:50% 60%;
+       paint-order: stroke fill; -webkit-text-stroke: var(--stroke-w) var(--stroke-c); }
+  .w.box-on { border-radius:.18em; padding:0 .14em; margin:0 -.14em; }
+  .hidden { visibility:hidden; }
+  .bg { position:absolute; inset:-.25em -.45em; border-radius:.25em; z-index:-1; }
+</style>
+<script>
+window.vsSetup = (vs) => {
+  const P = vs.params, M = vs.meta;
+  const base = Math.min(M.width, M.height);
+  const portrait = M.height > M.width;
+  const el = document.getElementById('cap');
+  const css = el.style;
+  css.fontFamily = P.font || 'var(--font-display)';
+  css.fontWeight = P.weight || 800;
+  css.fontSize = (base * (P.size || 0.07)) + 'px';
+  css.color = P.color || '#fff';
+  css.top = ((portrait ? P.y : (P.y_landscape ?? P.y)) ?? 0.7) * 100 + '%';
+  if (P.max_width) css.width = (P.max_width * 100) + '%';
+  css.letterSpacing = P.letter_spacing || '0';
+  css.fontStyle = P.italic ? 'italic' : 'normal';
+  document.documentElement.style.setProperty('--stroke-w', (P.stroke ?? 0.0) * base * (P.size || 0.07) + 'px');
+  document.documentElement.style.setProperty('--stroke-c', P.stroke_color || '#000');
+  if (P.shadow) css.textShadow = P.shadow;
+  const groups = P.groups || [];
+  const mode = P.mode || 'pop';
+  const upper = !!P.uppercase;
+  let shown = -1, spans = [], bg = null;
+  const E = vs.ease;
+
+  function find(t) {           // binary search the group visible at t
+    let lo = 0, hi = groups.length - 1, ans = -1;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (groups[mid].start <= t) { ans = mid; lo = mid + 1; } else hi = mid - 1; }
+    return ans >= 0 && t < groups[ans].end ? ans : -1;
+  }
+  function build(gi) {
+    el.innerHTML = ''; spans = [];
+    if (gi < 0) return;
+    if (P.box_bg) { bg = document.createElement('div'); bg.className = 'bg'; bg.style.background = P.box_bg; el.appendChild(bg); }
+    for (const w of groups[gi].words) {
+      const s = document.createElement('span'); s.className = 'w';
+      s.textContent = upper ? w.w.toUpperCase() : w.w; el.appendChild(s); spans.push(s);
+    }
+  }
+  vs.onSeek(t => {
+    const gi = find(t);
+    if (gi !== shown) { build(gi); shown = gi; }
+    if (gi < 0) return;
+    const g = groups[gi];
+    const kIn = vs.progress(t, g.start, 0.14);
+    const kOut = vs.progress(t, g.end - 0.12, 0.12);
+    let active = -1;
+    g.words.forEach((w, i) => { if (t >= w.start) active = i; });
+    // group entrance
+    let gs = 1, go = 1;
+    if (mode === 'clean' || mode === 'documentary') { go = Math.min(E.outCubic(kIn), 1 - kOut); }
+    else if (mode !== 'word' && mode !== 'typewriter') { gs = 0.86 + 0.14 * E.outBack(kIn); go = Math.min(1, kIn * 2.5); }
+    el.style.opacity = go;
+    el.style.transform = `translate(-50%,-50%) scale(${gs})`;
+    g.words.forEach((w, i) => {
+      const s = spans[i]; if (!s) return;
+      const isA = i === active, past = i < active;
+      const kw = vs.progress(t, w.start, 0.12);
+      s.classList.toggle('hidden', (mode === 'typewriter' && t < w.start) || (mode === 'word' && !isA));
+      let color = P.color || '#fff', scale = 1, bgc = 'transparent', glow = '';
+      if (mode === 'pop' || mode === 'neon') {
+        if (isA) { color = P.active_color || '#ffe14d'; scale = 1 + (P.pop ?? 0.12) * (1 - E.outCubic(kw)) + (P.active_scale ?? 0.06); }
+        if (mode === 'neon') glow = `0 0 .15em ${isA ? (P.active_color || '#fff') : (P.glow || '#0ff')}, 0 0 .5em ${P.glow || '#0ff'}`;
+      } else if (mode === 'box') {
+        if (isA) { bgc = P.box_color || '#7c4dff'; scale = 1 + 0.08 * (1 - E.outCubic(kw)); color = P.active_text || color; }
+        s.classList.add('box-on');
+      } else if (mode === 'karaoke') {
+        const p = isA ? vs.clamp((t - w.start) / Math.max(0.05, w.end - w.start)) : (past ? 1 : 0);
+        s.style.backgroundImage = `linear-gradient(90deg, ${P.active_color || '#ffe14d'} ${p * 100}%, ${color} ${p * 100}%)`;
+        s.style.webkitBackgroundClip = 'text'; s.style.backgroundClip = 'text'; color = 'transparent';
+      } else if (mode === 'word') {
+        if (isA) scale = 0.7 + 0.3 * E.outBack(kw);
+      } else if (mode === 'typewriter') {
+        if (isA) { color = P.active_color || color; }
+      } else if (mode === 'clean' || mode === 'documentary') {
+        /* no per-word animation */
+      }
+      if (P.dim_future && i > active && mode !== 'typewriter') s.style.opacity = 0.55; else s.style.opacity = 1;
+      s.style.color = color; s.style.transform = `scale(${scale})`; s.style.background = mode === 'karaoke' ? s.style.background : bgc;
+      if (glow) s.style.textShadow = glow;
+    });
+  });
+  vs.keyFn = t => {
+    const gi = find(t); if (gi < 0) return 'none';
+    const g = groups[gi];
+    if (t - g.start < 0.16 || g.end - t < 0.14) return null;
+    if (mode === 'karaoke') return null;
+    let active = -1; g.words.forEach((w, i) => { if (t >= w.start) active = i; });
+    if (active >= 0 && t - g.words[active].start < 0.14) return null;
+    return gi + ':' + active;
+  };
+};
+</script></head>
+<body><div id="cap"></div></body></html>

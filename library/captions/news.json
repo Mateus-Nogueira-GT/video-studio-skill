@@ -1,0 +1,21 @@
+{
+  "id": "news",
+  "name": "News bold",
+  "description": "Bold white on red bars, broadcast style.",
+  "use_when": "News, opinion, commentary, urgent updates.",
+  "mode": "box",
+  "max_words": 4,
+  "max_chars": 26,
+  "style": {
+    "weight": 900,
+    "size": 0.062,
+    "uppercase": true,
+    "color": "#ffffff",
+    "box_color": "#e1251b",
+    "active_text": "#ffffff",
+    "box_bg": "rgba(10,10,10,.82)",
+    "y": 0.64,
+    "y_landscape": 0.84
+  },
+  "license": "MIT"
+}

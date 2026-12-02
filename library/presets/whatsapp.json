@@ -1,0 +1,16 @@
+{
+  "id": "whatsapp",
+  "name": "WhatsApp-friendly vertical (small)",
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "crf": 26,
+  "maxrate": "2M",
+  "audio_bitrate": "96k",
+  "loudness": -14,
+  "platforms": [
+    "whatsapp",
+    "telegram"
+  ],
+  "notes": "Small file for messaging apps."
+}

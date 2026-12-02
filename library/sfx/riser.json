@@ -1,0 +1,9 @@
+{
+  "id": "riser",
+  "name": "Riser",
+  "use_when": "Build-up before a drop/reveal (place so it ends at the moment). Lasts 2.5s — place it so it ENDS on the moment (at = moment - duration).",
+  "source": "aevalsrc='(0.35*sin(2*PI*(220*t+700*t*t/2.5))+0.25*(random(0)*2-1))*pow(t/2.5,2)':d=2.5:s=48000",
+  "filter": "highpass=f=180,aecho=0.8:0.6:60:0.3",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 2.5
+}

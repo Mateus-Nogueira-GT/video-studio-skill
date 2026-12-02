@@ -1,0 +1,15 @@
+{
+  "id": "master",
+  "name": "Master ProRes 422 HQ (for further editing)",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "codec": "prores",
+  "audio_codec": "pcm_s16le",
+  "container": "mov",
+  "loudness": -16,
+  "platforms": [
+    "archive",
+    "editor"
+  ]
+}

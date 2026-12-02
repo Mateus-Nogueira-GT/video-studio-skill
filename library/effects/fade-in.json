@@ -1,0 +1,18 @@
+{
+  "id": "fade-in",
+  "name": "Fade in from black",
+  "category": "utility",
+  "description": "Fades in from black at the start of the window.",
+  "use_when": "Video start, chapter starts.",
+  "params": {
+    "fade": {
+      "default": 0.6,
+      "description": "Seconds."
+    }
+  },
+  "filter": "fade=t=in:st={start}:d={fade}",
+  "self_timed": true,
+  "cost": "fast",
+  "requires_filters": [],
+  "license": "MIT (original recipe)"
+}

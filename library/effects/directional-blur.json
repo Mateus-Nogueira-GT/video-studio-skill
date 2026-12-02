@@ -1,0 +1,19 @@
+{
+  "id": "directional-blur",
+  "name": "Directional motion blur",
+  "category": "motion",
+  "description": "Horizontal smear blur. Used on the tail/head of whip-pan transitions.",
+  "use_when": "Whip pans, fast movement, transitions.",
+  "params": {
+    "size": {
+      "default": 40,
+      "description": "Blur length in pixels."
+    }
+  },
+  "filter": "avgblur=sizeX={size}:sizeY=1",
+  "cost": "fast",
+  "requires_filters": [
+    "avgblur"
+  ],
+  "license": "MIT (original recipe)"
+}

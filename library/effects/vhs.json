@@ -1,0 +1,21 @@
+{
+  "id": "vhs",
+  "name": "VHS tape",
+  "category": "retro",
+  "description": "Chroma bleed, color fringing, soft focus, scanlines and noise like a 90s tape.",
+  "use_when": "Nostalgia, humor, music videos, retro brand content.",
+  "params": {
+    "bleed": {
+      "default": 6,
+      "description": "Color bleed in pixels."
+    }
+  },
+  "filter": "chromashift=cbh={bleed}:crh=-{bleed},rgbashift=rh=-2:bh=2,gblur=sigma=0.7,noise=alls=14:allf=t,eq=saturation=1.3:contrast=1.05,drawgrid=w=iw:h=4:t=1:c=black@0.22",
+  "cost": "fast",
+  "requires_filters": [
+    "chromashift",
+    "rgbashift",
+    "drawgrid"
+  ],
+  "license": "MIT (original recipe)"
+}

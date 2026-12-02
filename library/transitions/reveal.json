@@ -1,0 +1,9 @@
+{
+  "id": "reveal",
+  "name": "Reveal",
+  "description": "Current shot slides away revealing the next.",
+  "use_when": "Reveals, unveilings.",
+  "xfade": "revealleft",
+  "duration": 0.5,
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

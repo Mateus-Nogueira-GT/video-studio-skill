@@ -1,0 +1,25 @@
+{
+  "id": "reels",
+  "name": "Vertical 9:16 (Reels, TikTok, Shorts)",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "crf": 20,
+  "maxrate": "12M",
+  "audio_bitrate": "192k",
+  "loudness": -14,
+  "platforms": [
+    "instagram-reels",
+    "tiktok",
+    "youtube-shorts",
+    "kwai",
+    "stories"
+  ],
+  "safe_zone": {
+    "top": 0.14,
+    "bottom": 0.35,
+    "left": 0.06,
+    "right": 0.09
+  },
+  "notes": "Keep captions/CTAs between 14% and 65% of the height and 6%-91% of the width (worst case across Reels, TikTok and Shorts UI; heuristic, see references/platforms.md)."
+}

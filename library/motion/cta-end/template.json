@@ -1,0 +1,19 @@
+{
+  "id": "cta-end",
+  "name": "Call to action (pulsing button)",
+  "kind": "overlay",
+  "description": "Big pill button with an arrow that springs in, pulses with a ripple and a light sweep, plus an optional subline and @handle. Exits at the end of its duration.",
+  "use_when": "Last seconds of ads, reels and shorts: 'Link na bio', 'Inscreva-se', 'Compre agora', 'Comente QUERO'.",
+  "default_duration": 4,
+  "params": {
+    "text": {"type": "text", "default": "Link na bio", "description": "Button text. Keep it short (1-3 words)."},
+    "subline": {"type": "text", "default": "Garanta sua vaga hoje", "description": "Small line under the button. Empty hides it."},
+    "handle": {"type": "text", "default": "@seuperfil", "description": "Optional @handle chip. Empty hides it."},
+    "accent": {"type": "color", "default": "#ff3d6e", "description": "Button color."},
+    "button_text": {"type": "color", "default": "#ffffff", "description": "Button text color."},
+    "text_color": {"type": "color", "default": "#ffffff", "description": "Subline and handle color."},
+    "position": {"type": "enum", "options": ["top", "center", "bottom"], "default": "bottom", "description": "Vertical placement (stays inside vertical-video safe areas)."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

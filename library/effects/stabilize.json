@@ -1,0 +1,14 @@
+{
+  "id": "stabilize",
+  "name": "Stabilize (quick)",
+  "category": "utility",
+  "description": "Single-pass shake reduction for handheld phone footage.",
+  "use_when": "Shaky phone videos. For strong shake use the two-pass vidstab workflow (references/ffmpeg-cookbook.md).",
+  "params": {},
+  "filter": "deshake=rx=32:ry=32,scale={W}:{H}",
+  "cost": "slow",
+  "requires_filters": [
+    "deshake"
+  ],
+  "license": "MIT (original recipe)"
+}

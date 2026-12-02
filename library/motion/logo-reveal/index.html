@@ -1,0 +1,126 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* logo-reveal (MIT): premium brand reveal with mask, light sweep and glow. Styles: minimal | bold | glow. */
+  :root { --background:#07080c; --accent:#5ac8ff; --text_color:#f5f7fb;
+          --u: min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56)); }
+  .bg { position:absolute; inset:0; background:
+          radial-gradient(ellipse 70% 45% at 50% 50%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+          radial-gradient(ellipse 120% 90% at 50% 120%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+          var(--background); }
+  .halo { position:absolute; left:50%; top:50%; width: calc(var(--u) * 120); height: calc(var(--u) * 120); margin: calc(var(--u) * -60) 0 0 calc(var(--u) * -60);
+          border-radius:50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 45%, transparent), transparent);
+          opacity:0; animation: halo 2.4s cubic-bezier(.16,1,.3,1) forwards .5s; }
+  @keyframes halo { from { opacity:0; transform: scale(.3); } 40% { opacity:.9; } to { opacity:.55; transform: scale(1); } }
+  .streak { position:absolute; left:0; right:0; top:50%; height: calc(var(--u) * .5); margin-top: calc(var(--u) * -.25);
+            background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 60%, white) 50%, transparent);
+            opacity:0; transform: scaleX(0); animation: streak 1.3s cubic-bezier(.16,1,.3,1) forwards .55s; }
+  @keyframes streak { 0% { opacity:0; transform: scaleX(0); } 25% { opacity:1; } 100% { opacity:0; transform: scaleX(1.4); } }
+
+  .stage { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+  .content { display:flex; flex-direction:column; align-items:center; gap: calc(var(--u) * 4); width: 86%;
+             animation: out .8s cubic-bezier(.7,0,.84,0) forwards calc(var(--vs-duration) - .85s); }
+  @keyframes out { to { opacity:0; transform: scale(.96); } }
+
+  /* ---- mark: logo image ---- */
+  .logo-wrap { position:relative; width: calc(var(--u) * 46); height: calc(var(--u) * 26); display:none; }
+  .vs-portrait .logo-wrap { width: calc(var(--u) * 62); height: calc(var(--u) * 34); }
+  .has-logo .logo-wrap { display:block; }
+  .has-logo .brand { display:none; }
+  .has-logo.show-brand .mark { flex-direction:column; }
+  .has-logo.show-brand .brand { display:block; font-size: calc(var(--u) * 7) !important; margin-top: calc(var(--u) * 3); }
+  .logo-wrap img { width:100%; height:100%; object-fit:contain; display:block;
+                   clip-path: circle(0% at 50% 50%); transform: scale(1.18); filter: blur(10px);
+                   animation: logoIn 1.5s cubic-bezier(.16,1,.3,1) forwards .35s; }
+  @keyframes logoIn { to { clip-path: circle(75% at 50% 50%); transform: scale(1); filter: blur(0); } }
+  .shine { position:absolute; inset:0; -webkit-mask-size: contain; -webkit-mask-repeat:no-repeat; -webkit-mask-position:center;
+           mask-size: contain; mask-repeat:no-repeat; mask-position:center; overflow:hidden; }
+  .shine::after { content:""; position:absolute; top:-20%; bottom:-20%; width:35%; left:-50%;
+                  background: linear-gradient(100deg, transparent, rgba(255,255,255,.85), transparent); transform: skewX(-18deg);
+                  animation: sweep 1.1s cubic-bezier(.45,0,.2,1) forwards 1.55s; }
+  @keyframes sweep { to { left: 120%; } }
+
+  /* ---- mark: brand name text ---- */
+  .brand { font: 300 calc(var(--u) * 15)/1 var(--font-display); white-space:nowrap; letter-spacing:.14em; margin-right:-.14em;
+           color: transparent; -webkit-background-clip:text; background-clip:text;
+           background-image: linear-gradient(100deg, var(--text_color) 0 40%, #fff 47%, color-mix(in srgb, var(--accent) 50%, #fff) 50%, #fff 53%, var(--text_color) 60% 100%);
+           background-size: 300% 100%; background-position: 100% 0;
+           opacity:0; animation: trackIn 1.8s cubic-bezier(.16,1,.3,1) forwards .3s, shineText 1.2s cubic-bezier(.45,0,.2,1) forwards 1.6s; }
+  @keyframes trackIn { from { opacity:0; letter-spacing:.7em; margin-right:-.7em; filter: blur(12px); } to { opacity:1; letter-spacing:.14em; margin-right:-.14em; filter: blur(0); } }
+  @keyframes shineText { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+
+  .rule { width: calc(var(--u) * 18); height: max(2px, calc(var(--u) * .25)); background: var(--accent); transform: scaleX(0);
+          animation: rule 1s cubic-bezier(.16,1,.3,1) forwards 1.25s; }
+  @keyframes rule { to { transform: scaleX(1); } }
+  .tagline { color: var(--text_color); font: 500 calc(var(--u) * 3)/1.3 var(--font-body); letter-spacing:.28em; text-transform: uppercase;
+             margin-right:-.28em; text-align:center; opacity:0; animation: tagIn 1.1s cubic-bezier(.16,1,.3,1) forwards 1.5s; }
+  .vs-landscape .tagline { font-size: calc(var(--u) * 2.4); }
+  @keyframes tagIn { from { opacity:0; transform: translateY(50%); } to { opacity:.8; transform:none; } }
+
+  /* ---- style: bold ---- */
+  .style-bold .halo, .style-bold .streak { display:none; }
+  .style-bold .brand { font-weight: 900; text-transform: uppercase; letter-spacing:-.02em; margin-right:0;
+                       animation: slam .9s cubic-bezier(.34,1.56,.64,1) forwards .45s, shineText 1.1s cubic-bezier(.45,0,.2,1) forwards 1.4s; }
+  @keyframes slam { from { opacity:0; transform: scale(1.9); } 30% { opacity:1; } to { opacity:1; transform: scale(1); } }
+  .mark { position:relative; }
+  .block { display:none; position:absolute; inset:-6% -4%; background: var(--accent); transform-origin:left; transform: scaleX(0);
+           animation: blockIn .45s cubic-bezier(.7,0,.2,1) forwards .1s, blockOut .45s cubic-bezier(.7,0,.2,1) forwards .55s; }
+  .style-bold .block { display:block; }
+  @keyframes blockIn { to { transform: scaleX(1); } }
+  @keyframes blockOut { from { transform: scaleX(1); transform-origin:right; } to { transform: scaleX(0); transform-origin:right; } }
+  .style-bold .rule { height: calc(var(--u) * .9); width: calc(var(--u) * 10); }
+  .style-bold .tagline { font-weight:800; letter-spacing:.12em; margin-right:-.12em; }
+  .style-bold .logo-wrap img { animation: slamImg .9s cubic-bezier(.34,1.56,.64,1) forwards .45s; }
+  @keyframes slamImg { from { clip-path: circle(75% at 50% 50%); transform: scale(1.8); filter:none; opacity:0; } 30% { opacity:1; }
+                       to { clip-path: circle(75% at 50% 50%); transform: scale(1); filter:none; opacity:1; } }
+
+  /* ---- style: minimal ---- */
+  .style-minimal .halo, .style-minimal .streak { display:none; }
+  .style-minimal .bg { background: var(--background); }
+  .style-minimal .brand { font-weight: 200; }
+
+  /* ---- style: glow ---- */
+  .style-glow .brand { font-weight: 500; }
+  .style-glow .mark { animation: glowPulse 1.6s ease-in-out infinite alternate; }
+  @keyframes glowPulse { from { filter: drop-shadow(0 0 calc(var(--u) * 1) color-mix(in srgb, var(--accent) 55%, transparent)); }
+                         to   { filter: drop-shadow(0 0 calc(var(--u) * 2.6) color-mix(in srgb, var(--accent) 85%, transparent)); } }
+  .vs-measure * { animation: none !important; }
+</style></head>
+<body>
+  <div class="bg"></div><div class="halo"></div><div class="streak"></div>
+  <div class="stage"><div class="content">
+    <div class="mark">
+      <div class="block"></div>
+      <div class="logo-wrap"><img data-src="logo" alt=""><div class="shine"></div></div>
+      <div class="brand" data-text="brand">AURORA</div>
+    </div>
+    <div class="rule" data-show="tagline"></div>
+    <div class="tagline" data-text="tagline" data-show="tagline">Feito para durar</div>
+  </div></div>
+<script>
+window.vsSetup = async (vs) => {
+  const root = document.documentElement, P = vs.params;
+  const style = ['minimal', 'bold', 'glow'].includes(P.style) ? P.style : 'glow';
+  root.classList.add('style-' + style);
+  const img = document.querySelector('.logo-wrap img');
+  if (P.logo) {
+    const ok = await new Promise(r => { const t = new Image(); t.onload = () => r(true); t.onerror = () => r(false); t.src = P.logo; });
+    if (ok) {
+      root.classList.add('has-logo');
+      if (P.show_brand) root.classList.add('show-brand');
+      const sh = document.querySelector('.shine');
+      sh.style.webkitMaskImage = sh.style.maskImage = `url("${P.logo}")`;
+    }
+  }
+  try { await document.fonts.ready; } catch (e) {}
+  // Fit the brand name to ~84% of the width.
+  const brand = document.querySelector('.brand');
+  root.classList.add('vs-measure');
+  let fs = parseFloat(getComputedStyle(brand).fontSize);
+  for (let k = 0; k < 50 && brand.getBoundingClientRect().width > vs.meta.width * 0.84; k++) { fs *= 0.95; brand.style.fontSize = fs + 'px'; }
+  root.classList.remove('vs-measure');
+};
+</script>
+</body></html>

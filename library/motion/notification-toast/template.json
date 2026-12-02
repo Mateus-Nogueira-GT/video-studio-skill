@@ -1,0 +1,19 @@
+{
+  "id": "notification-toast",
+  "name": "Phone notification toast",
+  "kind": "overlay",
+  "description": "Generic phone-style notification card (app icon, app name, time, title, message) that drops in from the top with a spring, holds and slides away at the end. Up to 3 notifications stack, newest on top, older ones pushed down.",
+  "use_when": "Social proof and storytelling: 'new sale', 'new message', 'payment received', reminders, app demos.",
+  "default_duration": 5,
+  "params": {
+    "items": {"type": "array", "default": [{"app": "Loja", "title": "Nova venda!", "message": "Pedido #1042 — R$ 297,00 aprovado", "time": "agora"}, {"app": "Loja", "title": "Nova venda!", "message": "Pedido #1043 — R$ 497,00 aprovado", "time": "agora"}], "description": "Up to 3 notifications: array of {app, title, message, time}. Arrive in order; the last one ends on top."},
+    "position": {"type": "enum", "options": ["top", "center"], "default": "top", "description": "Stack placement (top stays below the 12% safe margin on vertical video)."},
+    "side": {"type": "enum", "options": ["center", "right"], "default": "center", "description": "On 16:9, center or right-aligned stack."},
+    "accent": {"type": "color", "default": "#3d7bff", "description": "Icon gradient start."},
+    "accent2": {"type": "color", "default": "#7c5cff", "description": "Icon gradient end."},
+    "card": {"type": "color", "default": "rgba(246,246,248,.94)", "description": "Card background (use a dark rgba for dark mode)."},
+    "text_color": {"type": "color", "default": "#121318", "description": "Card text color."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

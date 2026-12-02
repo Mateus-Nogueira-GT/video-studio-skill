@@ -1,0 +1,9 @@
+{
+  "id": "split-open",
+  "name": "Split open",
+  "description": "Frame splits open vertically from the center.",
+  "use_when": "Big reveals, intros, titles.",
+  "xfade": "vertopen",
+  "duration": 0.5,
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

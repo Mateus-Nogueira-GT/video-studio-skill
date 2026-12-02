@@ -1,0 +1,9 @@
+{
+  "id": "squeeze",
+  "name": "Squeeze",
+  "description": "Current shot squeezes away.",
+  "use_when": "Playful, cartoonish edits.",
+  "xfade": "squeezeh",
+  "duration": 0.5,
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

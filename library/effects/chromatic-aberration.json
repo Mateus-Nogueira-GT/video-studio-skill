@@ -1,0 +1,19 @@
+{
+  "id": "chromatic-aberration",
+  "name": "Chromatic aberration",
+  "category": "stylize",
+  "description": "Subtle lens-like color fringing.",
+  "use_when": "Make clean digital footage feel more 'lens-like'.",
+  "params": {
+    "px": {
+      "default": 3,
+      "description": "Fringe size in pixels."
+    }
+  },
+  "filter": "rgbashift=rh=-{px}:bh={px}:rv=-1:bv=1",
+  "cost": "fast",
+  "requires_filters": [
+    "rgbashift"
+  ],
+  "license": "MIT (original recipe)"
+}

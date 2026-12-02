@@ -1,0 +1,10 @@
+{
+  "id": "pixelize",
+  "name": "Pixelize",
+  "description": "Shots pixelate into each other.",
+  "use_when": "Tech, gaming, digital, retro.",
+  "xfade": "pixelize",
+  "duration": 0.6,
+  "suggested_sfx": "glitch",
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

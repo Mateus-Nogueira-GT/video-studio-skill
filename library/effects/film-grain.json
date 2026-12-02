@@ -1,0 +1,19 @@
+{
+  "id": "film-grain",
+  "name": "Film grain",
+  "category": "texture",
+  "description": "Fine animated grain like analog film.",
+  "use_when": "Cinematic, documentary, vintage looks. Pairs with any LUT look. Hides compression banding.",
+  "params": {
+    "strength": {
+      "default": 10,
+      "description": "Grain amount (5 subtle, 20 heavy)."
+    }
+  },
+  "filter": "noise=alls={strength}:allf=t+u",
+  "cost": "fast",
+  "requires_filters": [
+    "noise"
+  ],
+  "license": "MIT (original recipe)"
+}

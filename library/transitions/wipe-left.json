@@ -1,0 +1,9 @@
+{
+  "id": "wipe-left",
+  "name": "Wipe left",
+  "description": "Clean hard-edged wipe.",
+  "use_when": "Corporate, news, comparisons.",
+  "xfade": "wipeleft",
+  "duration": 0.5,
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

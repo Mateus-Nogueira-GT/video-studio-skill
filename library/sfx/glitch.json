@@ -1,0 +1,9 @@
+{
+  "id": "glitch",
+  "name": "Digital glitch",
+  "use_when": "Glitch effects and transitions, tech moments. Lasts 0.45s.",
+  "source": "aevalsrc='0.6*(random(0)*2-1)*lt(mod(t*23,1),0.55)+0.3*sin(2*PI*90*t)*lt(mod(t*7,1),0.4)':d=0.45:s=48000",
+  "filter": "acrusher=bits=6:mode=log:aa=1",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 0.45
+}

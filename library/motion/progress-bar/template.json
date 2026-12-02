@@ -1,0 +1,21 @@
+{
+  "id": "progress-bar",
+  "name": "Progress bar (with chapters)",
+  "kind": "overlay",
+  "description": "Thin bar at the top or bottom edge that fills over the whole duration, with a glowing playhead. Optional chapter ticks with labels that light up when reached.",
+  "use_when": "Retention aid on shorts/reels, tutorials with steps, long talks split into chapters. Render it with the same duration as the video section it tracks.",
+  "default_duration": 10,
+  "params": {
+    "position": {"type": "enum", "options": ["top", "bottom"], "default": "top", "description": "Top or bottom edge."},
+    "offset": {"type": "number", "default": 0, "description": "Distance from the edge in % of the frame height (e.g. 12 to clear app UI on vertical video)."},
+    "thickness": {"type": "number", "default": 0.9, "description": "Bar thickness in % of the short side of the frame."},
+    "inset": {"type": "boolean", "default": false, "description": "Rounded bar with side margins instead of edge-to-edge."},
+    "show_head": {"type": "boolean", "default": true, "description": "Show the glowing playhead dot."},
+    "chapters": {"type": "array", "default": [{"at": 0, "label": "Intro"}, {"at": 3, "label": "Passo 1"}, {"at": 6.5, "label": "Passo 2"}], "description": "Chapter marks: array of {at: seconds, label}. Empty array = plain bar."},
+    "accent": {"type": "color", "default": "#ff3d6e", "description": "Fill color."},
+    "track": {"type": "color", "default": "rgba(255,255,255,.28)", "description": "Unfilled track color."},
+    "text_color": {"type": "color", "default": "#ffffff", "description": "Chapter label color."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

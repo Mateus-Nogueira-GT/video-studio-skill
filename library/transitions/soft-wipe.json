@@ -1,0 +1,9 @@
+{
+  "id": "soft-wipe",
+  "name": "Soft wipe",
+  "description": "Wipe with a feathered edge.",
+  "use_when": "Elegant, corporate, subtle.",
+  "xfade": "smoothright",
+  "duration": 0.6,
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

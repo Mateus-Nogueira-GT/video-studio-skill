@@ -1,0 +1,9 @@
+{
+  "id": "typewriter",
+  "name": "Typewriter key",
+  "use_when": "Typing text animations (place one per character group). Lasts 0.08s.",
+  "source": "aevalsrc='0.8*(random(0)*2-1)*exp(-t*220)+0.5*sin(2*PI*180*t)*exp(-t*60)':d=0.08:s=48000",
+  "filter": "",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 0.08
+}

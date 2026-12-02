@@ -1,0 +1,34 @@
+{
+  "id": "blur-region",
+  "name": "Blur region (censor)",
+  "category": "utility",
+  "description": "Blurs a rectangular area. Coordinates are fractions of the frame (0–1).",
+  "use_when": "Hide faces, screens, documents.",
+  "params": {
+    "x": {
+      "default": 0.35
+    },
+    "y": {
+      "default": 0.3
+    },
+    "w": {
+      "default": 0.3
+    },
+    "h": {
+      "default": 0.2
+    },
+    "radius": {
+      "default": 20
+    }
+  },
+  "graph": "{in}split[a{u}][b{u}];[b{u}]crop={rw}:{rh}:{rx}:{ry},boxblur={radius}:2[p{u}];[a{u}][p{u}]overlay={rx}:{ry}{out}",
+  "computed": {
+    "rx": "int(W*x)//2*2",
+    "ry": "int(H*y)//2*2",
+    "rw": "max(2,int(W*w)//2*2)",
+    "rh": "max(2,int(H*h)//2*2)"
+  },
+  "cost": "fast",
+  "requires_filters": [],
+  "license": "MIT (original recipe)"
+}

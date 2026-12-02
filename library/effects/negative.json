@@ -1,0 +1,12 @@
+{
+  "id": "negative",
+  "name": "Negative / invert",
+  "category": "stylize",
+  "description": "Inverts the colors.",
+  "use_when": "X-ray gags, glitchy hits (use short windows).",
+  "params": {},
+  "filter": "negate",
+  "cost": "fast",
+  "requires_filters": [],
+  "license": "MIT (original recipe)"
+}

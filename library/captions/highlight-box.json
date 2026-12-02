@@ -1,0 +1,22 @@
+{
+  "id": "highlight-box",
+  "name": "Highlight box",
+  "description": "Clean bold words; the spoken word sits in a colored rounded box.",
+  "use_when": "Educational creators, tech, productivity, explainer shorts.",
+  "mode": "box",
+  "max_words": 4,
+  "max_chars": 24,
+  "style": {
+    "weight": 800,
+    "size": 0.068,
+    "color": "#ffffff",
+    "box_color": "#7c4dff",
+    "active_text": "#ffffff",
+    "stroke": 0.1,
+    "stroke_color": "#000",
+    "shadow": "0 .05em .1em rgba(0,0,0,.6)",
+    "y": 0.64,
+    "y_landscape": 0.82
+  },
+  "license": "MIT"
+}

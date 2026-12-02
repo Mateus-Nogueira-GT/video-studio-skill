@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  :root { --accent:#ff3d6e; --track:rgba(255,255,255,.28); --text_color:#ffffff; --thickness:0.9; --offset:0;
+          --u: calc(min(var(--vs-width), var(--vs-height)) / 100); --th: calc(var(--u) * var(--thickness)); }
+  .bar { position:absolute; left:0; right:0; top: calc(var(--offset) * 1%); }
+  .pos-bottom .bar { top:auto; bottom: calc(var(--offset) * 1%); }
+  .inset .bar { left:5%; right:5%; }
+  .appear { position:relative; animation: appear .5s cubic-bezier(.2,.9,.25,1) both, out .4s cubic-bezier(.6,0,.9,.3) calc(var(--vs-duration) - .25s) forwards; }
+  .track { position:relative; height: var(--th); background: var(--track); box-shadow: 0 0 calc(var(--u) * 1.2) rgba(0,0,0,.35); }
+  .inset .track { border-radius:99px; }
+  .fill { position:absolute; inset:0; background: var(--accent);
+          transform-origin:left; transform: scaleX(0); animation: fill var(--vs-duration) linear both; }
+  .inset .fill { border-radius:99px; }
+  .head { position:absolute; top:50%; left:0; width: calc(var(--th) * 2.6); height: calc(var(--th) * 2.6); margin: calc(var(--th) * -1.3) 0 0 calc(var(--th) * -1.3);
+          border-radius:50%; background:#fff; box-shadow: 0 0 0 calc(var(--th) * .5) var(--accent), 0 0 calc(var(--th) * 4) var(--accent);
+          animation: head var(--vs-duration) linear both; }
+  .tick { position:absolute; top:0; bottom:0; width: max(2px, calc(var(--th) * .45)); margin-left: max(-1px, calc(var(--th) * -.22)); background: rgba(10,10,14,.75); }
+  .lbl { position:absolute; top: calc(var(--th) + var(--u) * 1.4); transform: translateX(-2px); white-space:nowrap;
+         font: 700 calc(var(--u) * 2.3)/1 var(--font-body); color: var(--text_color); letter-spacing:.02em;
+         text-shadow: 0 1px 3px rgba(0,0,0,.8); opacity:.55; padding-left: calc(var(--u) * .6);
+         animation: lit .35s cubic-bezier(.2,.9,.25,1) both; }
+  .pos-bottom .lbl { top:auto; bottom: calc(var(--th) + var(--u) * 1.4); }
+  .lbl.start { padding-left: calc(var(--u) * 1.6); }
+  .lbl.end { transform: translateX(-100%); padding: 0 calc(var(--u) * .6) 0 0; }
+  @keyframes fill { to { transform: scaleX(1); } }
+  @keyframes head { to { left:100%; } }
+  @keyframes appear { from { opacity:0; transform: scaleY(0); } to { opacity:1; transform:none; } }
+  @keyframes lit { from { opacity:.55; } to { opacity:1; } }
+  @keyframes out { to { opacity:0; } }
+</style>
+<script>
+  window.vsSetup = vs => {
+    const P = vs.params, D = vs.meta.duration, root = document.documentElement;
+    root.classList.add(String(P.position || "top").toLowerCase() === "bottom" ? "pos-bottom" : "pos-top");
+    if (P.inset === true || P.inset === "true") root.classList.add("inset");
+    if (P.show_head === false || P.show_head === "false") document.querySelector(".head").style.display = "none";
+    const track = document.querySelector(".track");
+    const chapters = (Array.isArray(P.chapters) ? P.chapters : []).filter(c => c && isFinite(Number(c.at)) && Number(c.at) < D)
+      .map(c => ({ at: Number(c.at), label: String(c.label || "") })).sort((a, b) => a.at - b.at);
+    chapters.forEach(c => {
+      const x = vs.clamp(c.at / D) * 100;
+      if (x > 0.5 && x < 99.5) {
+        const t = document.createElement("div");
+        t.className = "tick"; t.style.left = x + "%";
+        track.appendChild(t);
+      }
+      if (c.label) {
+        const l = document.createElement("div");
+        l.className = "lbl" + (x > 82 ? " end" : "") + (x < 2 ? " start" : "");
+        l.style.left = x + "%"; l.textContent = c.label;
+        l.style.animationDelay = Math.max(0, c.at) + "s";  // brightens when the playhead reaches it
+        track.appendChild(l);
+      }
+    });
+  };
+</script></head>
+<body>
+  <div class="bar"><div class="appear"><div class="track"><div class="fill"></div><div class="head"></div></div></div></div>
+</body></html>

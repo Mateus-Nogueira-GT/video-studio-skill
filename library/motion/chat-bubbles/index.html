@@ -1,0 +1,108 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  :root { --accent:#2f80ff; --me_text:#ffffff; --them:#ffffff; --them_text:#14161c;
+          --u: calc(min(var(--vs-width), var(--vs-height)) / 100); }
+  .frame { position:absolute; left:6%; right:6%; top:13%; bottom:21%; display:flex; flex-direction:column; font-size: calc(var(--u) * 3.9); }
+  .vs-landscape .frame { left:50%; right:auto; width: calc(var(--u) * 84); margin-left: calc(var(--u) * -42); top:7%; bottom:8%; font-size: calc(var(--u) * 3.7); }
+  .vs-landscape.side-right .frame { left:auto; right:4%; margin-left:0; }
+  .vs-landscape.side-left .frame { left:4%; margin-left:0; }
+  .exit { position:relative; flex:1; display:flex; flex-direction:column; min-height:0;
+          animation: out .45s cubic-bezier(.6,0,.9,.3) calc(var(--vs-duration) - .5s) forwards; }
+  .header { flex:none; align-self:center; display:flex; align-items:center; gap:.5em; padding:.35em 1em .35em .35em; border-radius:999px;
+            background: rgba(12,12,16,.72); color:#fff; margin-bottom: .8em; font: 700 1em/1 var(--font-body);
+            animation: hdr .5s cubic-bezier(.2,.9,.25,1.1) both; }
+  .avatar { width:1.9em; height:1.9em; border-radius:50%; display:grid; place-items:center; font-size:.85em;
+            background: linear-gradient(140deg, #ffb347, #ff5c8a); color:#fff; font-weight:800; }
+  .online { display:block; font: 500 .72em/1 var(--font-body); opacity:.7; margin-top:.2em; }
+  .viewport { position:relative; flex:1; min-height:0; overflow:hidden;
+              --fade: 0px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade)); mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade)); }
+  .row { position:absolute; left:0; right:0; top:0; display:flex; will-change: transform; }
+  .row.me { justify-content:flex-end; }
+  .b { max-width: 78%; padding: .55em .85em .6em; border-radius: 1.05em; font: 500 1em/1.3 var(--font-body); white-space: pre-wrap;
+       box-shadow: 0 .2em .8em rgba(0,0,0,.22); }
+  .them .b { background: var(--them); color: var(--them_text); border-bottom-left-radius:.3em; transform-origin: 0 100%; }
+  .me .b { background: var(--accent); color: var(--me_text); border-bottom-right-radius:.3em; transform-origin: 100% 100%; }
+  .typing .b { display:flex; gap:.32em; padding: .8em .95em; }
+  .typing i { width:.48em; height:.48em; border-radius:50%; background: color-mix(in srgb, var(--them_text) 55%, transparent); display:block; }
+  @keyframes hdr { from { opacity:0; transform: translateY(-40%) scale(.9); } to { opacity:1; transform:none; } }
+  @keyframes out { to { opacity:0; transform: translateY(-3%); filter: blur(5px); } }
+</style>
+<script>
+  window.vsSetup = async vs => {
+    const P = vs.params, D = vs.meta.duration, root = document.documentElement;
+    const side = String(P.side || "center");
+    if (side === "left" || side === "right") root.classList.add("side-" + side);
+    const vp = document.querySelector(".viewport");
+    if (!P.contact) document.querySelector(".header").remove();
+    else document.querySelector(".avatar").textContent = String(P.contact).trim().charAt(0).toUpperCase();
+    const msgs = (Array.isArray(P.messages) ? P.messages : []).filter(m => m && m.text)
+      .map(m => ({ me: String(m.from || "them").toLowerCase() === "me", text: String(m.text) }));
+    const mk = (cls, inner) => {
+      const r = document.createElement("div"); r.className = "row " + cls;
+      const b = document.createElement("div"); b.className = "b";
+      if (inner) b.innerHTML = inner; r.appendChild(b); vp.appendChild(r); return r;
+    };
+    const rows = msgs.map(m => { const r = mk(m.me ? "me" : "them"); r.firstChild.textContent = m.text; return r; });
+    const typ = mk("them typing", "<i></i><i></i><i></i>");
+    await document.fonts.ready;
+    const gap = parseFloat(getComputedStyle(vp).fontSize) * 0.45;
+    const hs = rows.map(r => r.offsetHeight), th = typ.offsetHeight, vpH = vp.clientHeight;
+    // Timeline: each "them" message gets a typing phase first. Weights scale to fit the clip.
+    const TYPE = 0.75, BEAT = 0.55;
+    const start = P.contact ? 0.45 : 0.2, end = D - 1.6;
+    const raw = msgs.map((m, i) => (m.me ? 0 : TYPE) + (i ? BEAT : 0) + Math.min(0.6, m.text.length * 0.012));
+    const sum = raw.reduce((a, b) => a + b, 0) || 1;
+    const scale = Math.min(1.4, Math.max(0.25, (end - start) / sum));
+    let cur = start;
+    const show = [], typeFrom = [];
+    msgs.forEach((m, i) => {
+      cur += raw[i] * scale;
+      show.push(cur);
+      typeFrom.push(m.me ? null : cur - TYPE * scale);
+    });
+    const pop = 0.38;
+    vs.onSeek(t => {
+      // Presence of each bubble (0..1) drives both the stacking offset and its pop.
+      const e = show.map(s => vs.ease.outCubic(vs.progress(t, s, pop)));
+      // Typing indicator: grows in, then hands its slot to the message it precedes.
+      let ty = 0;
+      typeFrom.forEach((f, i) => {
+        if (f === null) return;
+        const a = vs.ease.outCubic(vs.progress(t, f, 0.25)) * (1 - vs.progress(t, show[i], 0.12));
+        if (a > ty) ty = a;
+      });
+      // Top-anchored stack that scrolls up once it overflows the viewport.
+      let total = 0;
+      const ys = e.map((v, i) => { const y0 = total; total += v * (hs[i] + gap); return y0; });
+      const typY = total;
+      total += ty * (th + gap);
+      const scroll = Math.max(0, total - gap - vpH);
+      rows.forEach((r, i) => {
+        if (e[i] <= 0) { r.style.opacity = 0; return; }
+        const k = vs.progress(t, show[i], pop);
+        const s = 0.6 + 0.4 * vs.ease.outBack(k, 2.2);
+        r.style.opacity = vs.clamp(k * 4).toFixed(3);
+        r.style.transform = `translateY(${(ys[i] - scroll).toFixed(2)}px)`;
+        r.firstChild.style.transform = `scale(${s.toFixed(4)})`;
+      });
+      typ.style.transform = `translateY(${(typY - scroll).toFixed(2)}px)`;
+      vp.style.setProperty("--fade", Math.min(scroll, vpH * 0.14).toFixed(1) + "px");
+      typ.style.opacity = ty.toFixed(3);
+      typ.firstChild.style.transform = `scale(${(0.7 + 0.3 * ty).toFixed(4)})`;
+      typ.querySelectorAll("i").forEach((d, j) => {
+        const ph = (t * 2.6 - j * 0.18) % 1, b = Math.max(0, Math.sin(ph * Math.PI * 2));
+        d.style.transform = `translateY(${(-b * 0.28).toFixed(3)}em)`;
+        d.style.opacity = (0.45 + 0.55 * b).toFixed(3);
+      });
+    });
+  };
+</script></head>
+<body>
+  <div class="frame"><div class="exit">
+    <div class="header"><div class="avatar">A</div><div><span data-text="contact">Ana</span><span class="online" data-text="status" data-show="status">online</span></div></div>
+    <div class="viewport"></div>
+  </div></div>
+</body></html>

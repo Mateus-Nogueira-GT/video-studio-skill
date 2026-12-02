@@ -1,0 +1,12 @@
+{
+  "id": "sepia",
+  "name": "Sepia",
+  "category": "color",
+  "description": "Warm brown vintage tone.",
+  "use_when": "Old memories, history segments, vintage.",
+  "params": {},
+  "filter": "colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131",
+  "cost": "fast",
+  "requires_filters": [],
+  "license": "MIT (original recipe)"
+}

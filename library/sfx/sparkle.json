@@ -1,0 +1,9 @@
+{
+  "id": "sparkle",
+  "name": "Sparkle / magic",
+  "use_when": "Reveals, before/after, 'magic' moments, beauty. Lasts 1.2s.",
+  "source": "aevalsrc='0.25*sin(2*PI*(2800+900*sin(t*47))*t)*exp(-t*2.5)+0.2*sin(2*PI*(4200+700*sin(t*31))*t)*exp(-t*3)':d=1.2:s=48000",
+  "filter": "aecho=0.8:0.7:40|80:0.4|0.25",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 1.2
+}

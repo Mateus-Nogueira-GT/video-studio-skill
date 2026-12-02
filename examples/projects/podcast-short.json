@@ -1,0 +1,61 @@
+{
+  "title": "Podcast/long video → vertical short (blur fill, hook headline, captions, CTA)",
+  "output": {
+    "preset": "reels",
+    "path": "../out/podcast-short.mp4"
+  },
+  "clips": [
+    {
+      "src": "../media/interview.mp4",
+      "in": 0.0,
+      "out": 4.6,
+      "fit": "blur"
+    },
+    {
+      "src": "../media/interview.mp4",
+      "in": 5.4,
+      "out": 9.4,
+      "fit": "cover",
+      "focus_x": 0.3,
+      "effects": [
+        {
+          "id": "punch-zoom",
+          "start": 1,
+          "end": 2.5
+        }
+      ]
+    }
+  ],
+  "overlays": [
+    {
+      "template": "headline",
+      "start": 0,
+      "duration": 2.5,
+      "params": {
+        "text": "Ninguém te conta isso",
+        "highlight": "isso",
+        "position": "top"
+      }
+    },
+    {
+      "template": "progress-bar",
+      "start": 0,
+      "duration": 8.6
+    },
+    {
+      "template": "cta-end",
+      "start": 6.4,
+      "duration": 2.2,
+      "params": {
+        "text": "Episódio completo no link"
+      }
+    }
+  ],
+  "captions": {
+    "style": "bold-pop",
+    "source": "../media/talk.words.json"
+  },
+  "audio": {
+    "enhance_voice": true
+  }
+}

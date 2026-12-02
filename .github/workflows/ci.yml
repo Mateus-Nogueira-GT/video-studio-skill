@@ -1,0 +1,50 @@
+name: tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.12"]
+        include:
+          - os: ubuntu-latest
+            python: "3.9"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install ffmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install ffmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      - name: Install ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      - name: Health check
+        run: python scripts/vstudio.py doctor
+      - name: Generated docs are up to date
+        run: python scripts/build_library_docs.py --check
+      - name: Tool catalog is valid
+        run: python scripts/build_catalog.py --check
+      - name: Smoke tests (whole library on Linux, core elsewhere)
+        shell: bash
+        run: |
+          if [ "${{ runner.os }}" = "Linux" ] && [ "${{ matrix.python }}" = "3.12" ]; then
+            python tests/smoke.py --full
+          else
+            python tests/smoke.py
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selftest-${{ matrix.os }}-${{ matrix.python }}
+          path: ~/.video-studio-skill/selftest/selftest-report.json

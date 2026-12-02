@@ -1,0 +1,22 @@
+{
+  "id": "one-word",
+  "name": "One word at a time",
+  "description": "A single huge word pops for each spoken word.",
+  "use_when": "Fast-paced hooks, hype edits, motivational clips.",
+  "mode": "word",
+  "max_words": 1,
+  "max_chars": 14,
+  "style": {
+    "font": "var(--font-impact)",
+    "weight": 900,
+    "size": 0.13,
+    "uppercase": true,
+    "color": "#ffffff",
+    "stroke": 0.14,
+    "stroke_color": "#000",
+    "shadow": "0 .05em .15em rgba(0,0,0,.5)",
+    "y": 0.55,
+    "y_landscape": 0.55
+  },
+  "license": "MIT"
+}

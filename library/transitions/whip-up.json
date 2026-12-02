@@ -1,0 +1,10 @@
+{
+  "id": "whip-up",
+  "name": "Whip pan up",
+  "description": "Fast vertical whip.",
+  "use_when": "Vertical video, upward energy, reveals.",
+  "xfade": "slideup",
+  "duration": 0.3,
+  "suggested_sfx": "whoosh",
+  "license": "MIT (original recipe on ffmpeg xfade)"
+}

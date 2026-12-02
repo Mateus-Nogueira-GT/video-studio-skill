@@ -1,0 +1,9 @@
+{
+  "id": "pop",
+  "name": "Pop",
+  "use_when": "Text/emoji/sticker appearing, bubbles, UI elements. Lasts 0.18s.",
+  "source": "aevalsrc='0.8*sin(2*PI*(350*t+1400*(1-exp(-t*35))/35))*exp(-t*28)':d=0.18:s=48000",
+  "filter": "",
+  "license": "CC0 / MIT — synthesized by this project, no samples used",
+  "duration": 0.18
+}

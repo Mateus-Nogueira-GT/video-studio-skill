@@ -1,0 +1,19 @@
+{
+  "id": "countdown-intro",
+  "name": "Countdown intro (film leader)",
+  "kind": "scene",
+  "description": "Film-leader style countdown (3, 2, 1 by default): a crosshair, double rings, a radar hand and a tinted sector sweeping the circle once per number, the number punching in on each tick with a small white flash, plus 24 fps film jitter, dust specks and scratches. Optionally ends with a bright title punch-in.",
+  "use_when": "Start of a live, premiere, launch, vintage/retro intro, 'countdown to reveal', school/cinema themes.",
+  "default_duration": 4.5,
+  "params": {
+    "from": {"type": "number", "default": 3, "description": "Number to count down from (1-10). The countdown splits the time before the title evenly."},
+    "title": {"type": "text", "default": "Vamos lá!", "description": "Title shown after the countdown (last ~1.4 s). Empty = countdown fills the whole clip."},
+    "label": {"type": "text", "default": "START", "description": "Small label in the top-left corner."},
+    "background": {"type": "color", "default": "#1c1a17", "description": "Leader background."},
+    "accent": {"type": "color", "default": "#e9dfc6", "description": "Rings, crosshair and sweep color."},
+    "text_color": {"type": "color", "default": "#f6f1e4", "description": "Number color."},
+    "title_color": {"type": "color", "default": "#ffb02e", "description": "Final title color."}
+  },
+  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "license": "MIT"
+}

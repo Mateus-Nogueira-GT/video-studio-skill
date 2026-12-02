@@ -1,0 +1,53 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  :root { --accent:#e9c46a; --text_color:#ffffff;
+          --u: calc(min(var(--vs-width), var(--vs-height)) / 100); }
+  .stage { position:absolute; left:7%; bottom:22%; display:flex; flex-direction:column; align-items:flex-start; color: var(--text_color);
+           font-size: calc(var(--u) * 1); text-shadow: 0 0 calc(var(--u) * 2) rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6); }
+  .vs-landscape .stage { left:6%; bottom:12%; }
+  .p-top-left .stage { bottom:auto; top:14%; }
+  .vs-landscape.p-top-left .stage { top:9%; }
+  .p-bottom-center .stage, .p-center .stage { left:0; right:0; align-items:center; text-align:center; }
+  .p-center .stage { bottom:auto; top:50%; transform: translateY(-50%); }
+  .exit { display:flex; flex-direction:inherit; align-items:inherit; animation: out .9s cubic-bezier(.5,0,.75,0) calc(var(--vs-duration) - .95s) forwards; }
+  .title { font: 300 9em/1 var(--font-body); text-transform: uppercase; white-space:nowrap; letter-spacing:.32em; margin-right:-.32em;
+           animation: track 2.6s cubic-bezier(.16,1,.3,1) .15s both; }
+  .vs-landscape .title { font-size: 7.4em; }
+  .row { display:flex; align-items:center; gap: 2em; margin-top: 2.6em; }
+  .line { height: max(1px, .2em); width: 14em; background: var(--accent); transform-origin:left; box-shadow: 0 0 6px rgba(0,0,0,.4);
+          animation: draw 1.1s cubic-bezier(.65,0,.35,1) .55s both; }
+  .p-bottom-center .line, .p-center .line { transform-origin:center; }
+  .sub { font: 500 3.3em/1 var(--font-body); letter-spacing:.42em; text-transform:uppercase; white-space:nowrap; color: var(--accent);
+         animation: fade 1.4s cubic-bezier(.2,.7,.2,1) 1s both; }
+  .p-bottom-center .row, .p-center .row { flex-direction:column; gap:1.8em; }
+  .coords { margin-top: 1.6em; font: 400 2.4em/1 ui-monospace, "DejaVu Sans Mono", Consolas, monospace; letter-spacing:.2em; opacity:.75;
+            animation: fade 1.4s cubic-bezier(.2,.7,.2,1) 1.35s both; }
+  @keyframes track { from { opacity:0; letter-spacing:.9em; margin-right:-.9em; filter: blur(8px); } 60% { opacity:1; } to { opacity:1; letter-spacing:.32em; margin-right:-.32em; filter:none; } }
+  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes fade { from { opacity:0; transform: translateY(40%); } to { opacity:1; transform:none; } }
+  @keyframes out { to { opacity:0; filter: blur(4px); letter-spacing:.04em; } }
+</style>
+<script>
+  window.vsSetup = async vs => {
+    const p = String(vs.params.position || "bottom-left").toLowerCase();
+    document.documentElement.classList.add("p-" + (["bottom-left", "top-left", "bottom-center", "center"].includes(p) ? p : "bottom-left"));
+    // Fit long place names: measure an unanimated clone at its final tracking.
+    await document.fonts.ready;
+    const t = document.querySelector(".title"), c = t.cloneNode(true);
+    c.style.cssText = "animation:none;position:absolute;visibility:hidden;left:0;top:0";
+    t.parentNode.appendChild(c);
+    const max = vs.meta.width * 0.86;
+    if (c.offsetWidth > max) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * max / c.offsetWidth) + "px";
+    c.remove();
+  };
+</script></head>
+<body>
+  <div class="stage"><div class="exit">
+    <div class="title" data-text="title">Lisboa</div>
+    <div class="row"><div class="line"></div><div class="sub" data-text="subtitle" data-show="subtitle">Portugal — 1994</div></div>
+    <div class="coords" data-text="coords" data-show="coords">38.7223° N, 9.1393° W</div>
+  </div></div>
+</body></html>

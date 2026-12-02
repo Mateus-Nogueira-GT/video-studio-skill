@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  :root { --accent:#ff3d6e; --text_color:#ffffff; --disc:rgba(10,10,14,.62);
+          --u: calc(min(var(--vs-width), var(--vs-height)) / 100); --d: calc(var(--u) * 52); }
+  .vs-landscape { --d: calc(var(--u) * 46); }
+  .stage { position:absolute; left:50%; top:50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); }
+  .exit { position:absolute; inset:0; animation: in .55s cubic-bezier(.2,1.3,.4,1) both, out .4s cubic-bezier(.6,0,.9,.3) calc(var(--vs-duration) - .45s) forwards; }
+  .disc { position:absolute; inset:6%; border-radius:50%; background: var(--disc); box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 6) rgba(0,0,0,.35); }
+  svg { position:absolute; inset:0; width:100%; height:100%; transform: rotate(-90deg); overflow:visible; }
+  .track { fill:none; stroke: rgba(255,255,255,.18); stroke-width:4; }
+  .ring { fill:none; stroke: var(--accent); stroke-width:4.4; stroke-linecap:round; filter: drop-shadow(0 0 1.6px var(--accent)); }
+  .ticks line { stroke: rgba(255,255,255,.4); stroke-width:.7; stroke-linecap:round; }
+  .num { position:absolute; inset:0; display:grid; place-items:center; color: var(--text_color);
+         font: 900 calc(var(--d) * .5)/1 var(--font-display); letter-spacing:-.04em; font-variant-numeric: tabular-nums;
+         text-shadow: 0 calc(var(--u) * .6) calc(var(--u) * 2.4) rgba(0,0,0,.5); will-change: transform, opacity, filter; }
+  .num.word { font-size: calc(var(--d) * .24); letter-spacing:-.01em; text-transform: uppercase; }
+  .flash { position:absolute; inset:6%; border-radius:50%; border: calc(var(--u) * .8) solid var(--accent); opacity:0; }
+  .label { position:absolute; left:50%; top:100%; transform: translateX(-50%); margin-top: calc(var(--u) * 3); white-space:nowrap;
+           font: 700 calc(var(--u) * 4)/1 var(--font-body); color: var(--text_color); letter-spacing:.12em; text-transform:uppercase;
+           text-shadow: 0 2px 8px rgba(0,0,0,.7); animation: rise .6s cubic-bezier(.2,.9,.25,1) .25s both; }
+  @keyframes in { from { opacity:0; transform: scale(.6); } to { opacity:1; transform:none; } }
+  @keyframes out { to { opacity:0; transform: scale(1.15); filter: blur(8px); } }
+  @keyframes rise { from { opacity:0; transform: translate(-50%, 50%); } to { opacity:1; transform: translateX(-50%); } }
+</style>
+<script>
+  window.vsSetup = vs => {
+    const P = vs.params, D = vs.meta.duration;
+    const from = Math.max(1, Math.min(99, parseInt(P.from, 10) || 3));
+    const final = String(P.final || "");
+    const steps = []; for (let i = from; i >= 1; i--) steps.push(String(i));
+    if (final) steps.push(final);
+    const usable = Math.max(0.5, D - 0.45);
+    const seg = usable / steps.length;
+    const num = document.querySelector(".num"), ring = document.querySelector(".ring"), flash = document.querySelector(".flash");
+    const ticks = document.querySelector(".ticks");
+    for (let i = 0; i < 60; i++) {
+      const a = i / 60 * Math.PI * 2, r1 = i % 5 ? 45.2 : 44.2;
+      const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      l.setAttribute("x1", 50 + Math.cos(a) * r1); l.setAttribute("y1", 50 + Math.sin(a) * r1);
+      l.setAttribute("x2", 50 + Math.cos(a) * 46.4); l.setAttribute("y2", 50 + Math.sin(a) * 46.4);
+      ticks.appendChild(l);
+    }
+    const C = 2 * Math.PI * 49;
+    ring.style.strokeDasharray = C;
+    vs.onSeek(t => {
+      const i = Math.min(steps.length - 1, Math.floor(Math.max(0, t) / seg));
+      const local = (t - i * seg) / seg;           // 0..1 within this number
+      const isFinal = final && i === steps.length - 1;
+      if (num.textContent !== steps[i]) num.textContent = steps[i];
+      num.classList.toggle("word", !!isFinal || steps[i].length > 2);
+      // Number slams in (scale down from big + blur), then shrinks and fades before the next.
+      const kin = vs.progress(local, 0, 0.28), kout = vs.progress(local, 0.8, 0.2);
+      const sIn = 1.7 - 0.7 * vs.ease.outBack(kin, 1.4);
+      const s = isFinal ? sIn : sIn * (1 - 0.35 * vs.ease.inOutCubic(kout));
+      const blur = (1 - vs.ease.outCubic(kin)) * 12 + (isFinal ? 0 : kout * 6);
+      num.style.transform = `scale(${s.toFixed(4)})`;
+      num.style.opacity = (vs.clamp(kin * 3) * (isFinal ? 1 : 1 - kout)).toFixed(3);
+      num.style.filter = blur > 0.05 ? `blur(${(blur * vs.meta.height / 1920).toFixed(2)}px)` : "none";
+      // Ring drains over each number; full on the final word.
+      const fill = isFinal ? vs.ease.outCubic(vs.progress(local, 0, 0.3)) : 1 - vs.ease.inOutCubic(vs.clamp(local));
+      ring.style.strokeDashoffset = (C * (1 - fill)).toFixed(2);
+      // Ripple flash at every change.
+      const f = vs.progress(local, 0, 0.45);
+      flash.style.opacity = ((1 - f) * 0.9 * (f > 0 ? 1 : 0)).toFixed(3);
+      flash.style.transform = `scale(${(1 + 0.25 * vs.ease.outCubic(f)).toFixed(4)})`;
+    });
+  };
+</script></head>
+<body>
+  <div class="stage"><div class="exit">
+    <div class="disc"></div><div class="flash"></div>
+    <svg viewBox="0 0 100 100"><g class="ticks"></g><circle class="track" cx="50" cy="50" r="49"/><circle class="ring" cx="50" cy="50" r="49"/></svg>
+    <div class="num">3</div>
+    <div class="label" data-text="label" data-show="label">Começa em</div>
+  </div></div>
+</body></html>

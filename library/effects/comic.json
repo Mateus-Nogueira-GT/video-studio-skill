@@ -1,0 +1,14 @@
+{
+  "id": "comic",
+  "name": "Comic / cartoon",
+  "category": "stylize",
+  "description": "Edge lines mixed with flat colors (illustrated look).",
+  "use_when": "Humor, memes, kids content, stylized intros.",
+  "params": {},
+  "filter": "edgedetect=mode=colormix:high=0.25:low=0.08,eq=saturation=1.6:contrast=1.2",
+  "cost": "medium",
+  "requires_filters": [
+    "edgedetect"
+  ],
+  "license": "MIT (original recipe)"
+}
