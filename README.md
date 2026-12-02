@@ -244,6 +244,8 @@ Lista completa: [references/troubleshooting.md](references/troubleshooting.md). 
 - **Teste com agentes "do zero":** dois agentes novos, sem nenhuma explicação além da skill, receberam pedidos
   reais ("legendas dinâmicas + tirar pausas para o Reels" e "animação da minha marca em 16:9 e vertical") e
   entregaram os vídeos em ~8 minutos cada; os pontos de atrito que eles relataram foram corrigidos.
+- **Instalação verificada** com o repositório público: `git clone`, `npx skills add` (Claude Code + Codex),
+  plugin do Claude Code (`/plugin marketplace add` + `/plugin install`) e `gemini skills install`.
 - **Windows e Linux:** testados automaticamente no GitHub Actions a cada mudança (veja o selo/aba *Actions*).
   Se algo falhar no seu sistema, abra uma *issue* com a saída do `doctor`.
 

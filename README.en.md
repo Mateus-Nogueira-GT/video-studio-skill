@@ -94,6 +94,8 @@ PATH (reopen the terminal after installing), `python3` vs `py` on Windows, skill
   runs every shortcut command and the 8 example projects. Speech-to-text tested with whisper-ctranslate2 and whisper.cpp.
 - Cold-start tests: two fresh agents with nothing but the skill handled real requests end to end (~8 min each);
   the friction they reported was fixed.
+- Install paths verified against the public repo: `git clone`, `npx skills add` (Claude Code + Codex), the Claude
+  Code plugin marketplace and `gemini skills install`.
 - Windows and Linux run in GitHub Actions on every change.
 
 ## Contributing & license
