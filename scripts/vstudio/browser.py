@@ -192,8 +192,11 @@ class Browser:
         deadline = time.time() + 30
         while time.time() < deadline:
             if f.exists():
-                lines = f.read_text().splitlines()
-                if lines and lines[0].strip().isdigit():
+                try:   # on Windows the file is briefly locked while Chrome writes it
+                    lines = f.read_text().splitlines()
+                except OSError:
+                    lines = []
+                if len(lines) >= 2 and lines[0].strip().isdigit():
                     return int(lines[0])
             if self.proc.poll() is not None:
                 raise VSError("The browser exited right after starting.",

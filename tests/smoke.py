@@ -33,6 +33,8 @@ def check(name, cond, detail=""):
 
 
 def unit():
+    import subprocess
+    subprocess.run([sys.executable, str(ROOT / "examples" / "make_media.py")], check=True)  # examples reference it
     check("parse_time seconds", parse_time("12.5") == 12.5)
     check("parse_time mm:ss", parse_time("1:02.5") == 62.5)
     check("parse_time hh:mm:ss", parse_time("01:00:01") == 3601)
