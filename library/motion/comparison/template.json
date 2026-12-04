@@ -2,24 +2,94 @@
   "id": "comparison",
   "name": "Comparison split screen (them vs us / before-after)",
   "kind": "scene",
-  "description": "Two halves wipe in from the edges, a divider line grows between them and a round VS badge spins in. Items appear row by row, alternating sides: red crosses drawn on the left, green checks drawn on the right. At the end the left side dims and the right side lifts slightly. Top/bottom split in 9:16, left/right in 16:9 and 1:1.",
+  "description": "Editorial two-column comparison: a hairline divider draws, each side gets a small label and a title revealed through a mask, then rows separated by hairlines appear alternating sides, with thin drawn crosses on the left (muted) and checks on the right (accent). At the end the left side quietly recedes. Flat background; left/right in 16:9 and 1:1, top/bottom in 9:16.",
   "use_when": "Before/after, old way vs new way, competitor vs us, without vs with the product, myths vs facts.",
   "default_duration": 6,
   "params": {
-    "left_tag": {"type": "text", "default": "Antes", "description": "Small label of the left/top side. Empty hides it."},
-    "left_title": {"type": "text", "default": "Do jeito antigo", "description": "Title of the left/top side."},
-    "left_items": {"type": "list", "default": ["Horas editando à mão", "Arquivos espalhados", "Resultado inconsistente"], "description": "Up to 5 negatives (shown with crosses)."},
-    "right_tag": {"type": "text", "default": "Depois", "description": "Small label of the right/bottom side. Empty hides it."},
-    "right_title": {"type": "text", "default": "Com a gente", "description": "Title of the right/bottom side."},
-    "right_items": {"type": "list", "default": ["Pronto em minutos", "Tudo num só lugar", "Qualidade sempre igual"], "description": "Up to 5 positives (shown with checks)."},
-    "badge": {"type": "text", "default": "VS", "description": "Text of the round badge on the divider. Empty hides it."},
-    "background": {"type": "color", "default": "#0e0f13", "description": "Color behind the panels (also badge text)."},
-    "left_color": {"type": "color", "default": "#1c1e25", "description": "Left/top panel color."},
-    "right_color": {"type": "color", "default": "#10291e", "description": "Right/bottom panel color."},
-    "bad": {"type": "color", "default": "#ff5a5f", "description": "Cross color."},
-    "good": {"type": "color", "default": "#2ee59d", "description": "Check color."},
-    "text_color": {"type": "color", "default": "#ffffff", "description": "Text, divider and badge color."}
+    "left_tag": {
+      "type": "text",
+      "default": "Antes",
+      "description": "Small label of the left/top side. Empty hides it."
+    },
+    "left_title": {
+      "type": "text",
+      "default": "Do jeito antigo",
+      "description": "Title of the left/top side."
+    },
+    "left_items": {
+      "type": "list",
+      "default": [
+        "Horas editando à mão",
+        "Arquivos espalhados",
+        "Resultado inconsistente"
+      ],
+      "description": "Up to 5 negatives (shown with crosses)."
+    },
+    "right_tag": {
+      "type": "text",
+      "default": "Depois",
+      "description": "Small label of the right/bottom side. Empty hides it."
+    },
+    "right_title": {
+      "type": "text",
+      "default": "Com a gente",
+      "description": "Title of the right/bottom side."
+    },
+    "right_items": {
+      "type": "list",
+      "default": [
+        "Pronto em minutos",
+        "Tudo num só lugar",
+        "Qualidade sempre igual"
+      ],
+      "description": "Up to 5 positives (shown with checks)."
+    },
+    "badge": {
+      "type": "text",
+      "default": "",
+      "description": "Optional small italic word on the divider (e.g. vs, ou). Empty hides it."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color."
+    },
+    "left_color": {
+      "type": "color",
+      "default": "",
+      "description": "Optional fill of the left/top half. Empty = background."
+    },
+    "right_color": {
+      "type": "color",
+      "default": "",
+      "description": "Optional fill of the right/bottom half. Empty = background."
+    },
+    "bad": {
+      "type": "color",
+      "default": "",
+      "description": "Cross color. Empty = muted text color."
+    },
+    "good": {
+      "type": "color",
+      "default": "",
+      "description": "Check color. Empty = accent."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text and hairline color."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent (right label and checks)."
+    }
   },
-  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
   "license": "MIT"
 }

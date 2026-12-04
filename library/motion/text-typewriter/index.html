@@ -3,39 +3,55 @@
 <link rel="stylesheet" href="../_runtime/base.css">
 <script src="../_runtime/vs-runtime.js"></script>
 <style>
-  :root { --accent:#39ff88; --text_color:#ffffff; --panel:rgba(10,11,14,.78);
+  /* Neutral defaults; a style (library/styles) overrides every token below. */
+  :root { --ink:#F5F3EE; --paper:#12110F; --accent:#C9A46A; --line:rgba(245,243,238,.32);
+          --ease-out:cubic-bezier(.22,.61,.36,1); --ease-in-out:cubic-bezier(.65,0,.35,1); --speed:1; --radius:4px;
+          --font-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+          --text_color:var(--ink); --panel:rgba(16,15,13,.8);
           --u: calc(min(var(--vs-width), var(--vs-height)) / 100); }
-  .stage { position:absolute; left:7%; right:7%; top:50%; transform: translateY(-50%); display:flex; justify-content:center; }
+  html { font-synthesis: none; }
+  .stage { position:absolute; left:7%; right:7%; top:40%; transform: translateY(-50%); display:flex; justify-content:center; }
   .pos-top .stage { top:14%; transform:none; }
-  .pos-bottom .stage { top:auto; bottom:21%; transform:none; }
-  .vs-landscape .stage { left:12%; right:12%; }
+  .pos-bottom .stage { top:auto; bottom:35%; transform:none; }
+  .vs-landscape .stage { left:12%; right:12%; top:50%; }
   .vs-landscape.pos-top .stage { top:8%; }
-  .vs-landscape.pos-bottom .stage { bottom:10%; }
+  .vs-landscape.pos-bottom .stage { top:auto; bottom:10%; }
   .al-left .stage { justify-content:flex-start; }
-  .exit { max-width:100%; animation: out .45s cubic-bezier(.6,0,.9,.3) calc(var(--vs-duration) - .5s) forwards; }
-  .box { position:relative; color: var(--text_color); animation: boxIn .5s cubic-bezier(.2,.9,.25,1) both; }
-  .panel .box { background: var(--panel); padding: .55em .8em .6em; border-radius: .35em; box-shadow: 0 .3em 1.2em rgba(0,0,0,.35); }
-  .t { position:relative; white-space: pre-wrap; font: 600 calc(var(--u) * var(--fs, 6))/1.3 var(--font-body); letter-spacing:-.005em; }
-  .mono .t { font-family: ui-monospace, "DejaVu Sans Mono", Consolas, "Liberation Mono", monospace; font-weight:500; letter-spacing:-.02em; }
+  .exit { max-width:100%; animation: out calc(.4s * var(--speed)) var(--ease-in-out) calc(var(--vs-duration) - .45s * var(--speed)) forwards; }
+  .box { position:relative; color: var(--text_color); font-size: calc(var(--u) * var(--fs, 6)); animation: boxIn calc(.5s * var(--speed)) var(--ease-out) both; }
+  .panel .box { background: var(--panel); padding: .6em .85em .66em; border-radius: var(--radius); }
+  .t { position:relative; white-space: pre-wrap; font: 500 1em/1.32 var(--font-body); letter-spacing:-.008em; }
+  .mono .t { font-family: var(--font-mono); font-weight:400; letter-spacing:-.01em; }
   .al-center .t { text-align:center; }
-  html:not(.panel) .t { text-shadow: 0 2px calc(var(--u) * 1.2) rgba(0,0,0,.75); }
+  html:not(.panel) .t { text-shadow: 0 .04em .2em rgba(0,0,0,.45); }
   .t .c { visibility:hidden; }
   .t .c.on { visibility:visible; }
   .prompt { color: var(--accent); margin-right:.45em; }
-  .caret { position:absolute; left:0; top:0; width:.09em; min-width:2px; background: var(--accent); border-radius:1px;
-           box-shadow: 0 0 .25em var(--accent); }
-  .mono .caret { width:.56em; opacity:.85; }
-  @keyframes boxIn { from { opacity:0; transform: translateY(12%) scale(.98); } to { opacity:1; transform:none; } }
-  @keyframes out { to { opacity:0; filter: blur(5px); } }
+  .caret { position:absolute; left:0; top:0; width:max(2px, .06em); background: var(--accent); }
+  .mono .caret { width:.55em; opacity:.7; }
+  @keyframes boxIn { from { opacity:0; transform: translateY(calc(var(--u) * 1.5)); } to { opacity:1; transform:none; } }
+  @keyframes out { to { opacity:0; transform: translateY(calc(var(--u) * -1)); } }
 </style>
 <script>
   window.vsSetup = async vs => {
     const P = vs.params, D = vs.meta.duration, root = document.documentElement;
+    // Clamp --speed so entrance + exit fit short clips.
+    const S = parseFloat(getComputedStyle(root).getPropertyValue("--speed")) || 1;
+    const sp = Math.min(S, Math.max(0.5, D / 3));
+    root.style.setProperty("--speed", sp.toFixed(3));
     const pos = String(P.position || "center").toLowerCase();
     root.classList.add("pos-" + (["top", "center", "bottom"].includes(pos) ? pos : "center"));
     root.classList.add(String(P.align || "left") === "center" ? "al-center" : "al-left");
     if (String(P.style || "sans") === "mono") root.classList.add("mono");
     if (P.panel_on !== false && P.panel_on !== "false") root.classList.add("panel");
+    else {   // no panel + dark style text (e.g. editorial): a light plate keeps it legible over footage
+      const pr = document.createElement("i"); pr.style.color = "var(--text_color)"; document.body.appendChild(pr);
+      const [r, g, b] = getComputedStyle(pr).color.match(/[\d.]+/g).map(Number); pr.remove();
+      if (0.2126 * r + 0.7152 * g + 0.0722 * b < 90) { root.classList.add("panel"); root.style.setProperty("--panel", "var(--paper)");
+        const pp = document.createElement("i"); pp.style.color = "var(--paper)"; document.body.appendChild(pp);
+        const [p1, p2, p3] = getComputedStyle(pp).color.match(/[\d.]+/g).map(Number); pp.remove();
+        if (0.2126 * p1 + 0.7152 * p2 + 0.0722 * p3 < 128) root.style.setProperty("--panel", "#F3F0E8"); }
+    }
     const text = String(P.text || "");
     const t = document.querySelector(".t");
     if (P.prompt) { const pr = document.createElement("span"); pr.className = "prompt"; pr.textContent = P.prompt; t.appendChild(pr); }
@@ -44,11 +60,13 @@
       const s = document.createElement("span"); s.className = "c"; s.textContent = ch; t.appendChild(s); return s;
     });
     const caret = document.createElement("div"); caret.className = "caret"; t.appendChild(caret);
-    // Font size by length so long text still fits.
+    // Font size: measured so the block fits its share of the frame (or the fixed `size`).
     const land = vs.meta.width > vs.meta.height;
-    const fs = Number(P.size) || vs.clamp((land ? 50 : 54) / Math.sqrt(Math.max(chars.length, 1)), 3.8, land ? 6.4 : 8);
-    root.style.setProperty("--fs", fs.toFixed(2));
     await document.fonts.ready;
+    let fs = Number(P.size) || (land ? 5.4 : 7);
+    root.style.setProperty("--fs", fs.toFixed(2));
+    const box = document.querySelector(".box"), maxH = vs.meta.height * (land ? 0.42 : 0.3);
+    if (!Number(P.size)) while (fs > 3 && box.offsetHeight > maxH) { fs -= 0.1; root.style.setProperty("--fs", fs.toFixed(2)); }
     // Caret anchor for "after n chars": right edge of char n-1 (or the start).
     const lh = parseFloat(getComputedStyle(t).lineHeight);
     const anchor = [];
@@ -70,7 +88,7 @@
       return w;
     });
     const total = weights.reduce((a, b) => a + b, 0) || 1;
-    const start = 0.5;
+    const start = 0.45 * sp;
     const cps = Number(P.cps) || 0;
     const typeDur = cps > 0 ? chars.length / cps : Math.max(0.3, Math.min(D * 0.62, D - 1.6) - start);
     const times = []; let acc = 0;

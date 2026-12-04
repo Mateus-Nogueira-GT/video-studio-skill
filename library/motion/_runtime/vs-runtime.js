@@ -31,11 +31,21 @@
   window.vs = vs;
 
   function injectFonts() {
-    if (!M.fonts || !M.fonts.length) return;
-    const css = M.fonts.map(f => `@font-face{font-family:"${f.family}";src:url("${f.url}");font-weight:${f.weight};font-display:block;}`).join("\n");
-    const s = document.createElement("style");
-    s.textContent = css;
-    document.head.appendChild(s);
+    if (M.fonts && M.fonts.length) {
+      const css = M.fonts.map(f => `@font-face{font-family:"${f.family}";src:url("${f.url}");font-weight:${f.weight};font-style:${f.style || "normal"};font-display:block;}`).join("\n");
+      const s = document.createElement("style");
+      s.textContent = css;
+      document.head.appendChild(s);
+    }
+    // A style (library/styles) sets the font stacks and design tokens used by every template.
+    const S = M.style;
+    if (S) {
+      const root = document.documentElement;
+      const fonts = S.fonts || {};
+      for (const k of ["display", "body", "serif", "impact", "mono"]) if (fonts[k]) root.style.setProperty("--font-" + k, fonts[k]);
+      for (const [k, v] of Object.entries(S.tokens || {})) root.style.setProperty("--" + k.replace(/_/g, "-"), String(v));
+      if (S.id) root.classList.add("vs-style-" + S.id);
+    }
   }
 
   function bind() {

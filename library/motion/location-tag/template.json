@@ -2,17 +2,62 @@
   "id": "location-tag",
   "name": "Location / date caption",
   "kind": "overlay",
-  "description": "Cinematic documentary caption: a light, widely tracked place name that tightens from blur, a thin accent line that draws, a date/country line and optional coordinates. Slow fade-out at the end.",
+  "description": "Documentary place/date caption: the place name in the display face settles into its tracking, a thin accent line draws, then a small tracked date/country line and optional coordinates in mono. Slow fade-up exit. Dark style text sits on a paper plate.",
   "use_when": "Establishing shots, travel videos, documentaries, flashbacks ('LISBOA — 1994'), event recaps.",
   "default_duration": 5,
   "params": {
-    "title": {"type": "text", "default": "Lisboa", "description": "Place name (uppercased)."},
-    "subtitle": {"type": "text", "default": "Portugal — 1994", "description": "Date / country line. Empty hides it."},
-    "coords": {"type": "text", "default": "", "description": "Optional small coordinates line, e.g. '38.7223° N, 9.1393° W'."},
-    "position": {"type": "enum", "options": ["bottom-left", "top-left", "bottom-center", "center"], "default": "bottom-left", "description": "Placement."},
-    "accent": {"type": "color", "default": "#e9c46a", "description": "Line and subtitle color."},
-    "text_color": {"type": "color", "default": "#ffffff", "description": "Title color."}
+    "title": {
+      "type": "text",
+      "default": "Lisboa",
+      "description": "Place name."
+    },
+    "subtitle": {
+      "type": "text",
+      "default": "Portugal — 1994",
+      "description": "Date / country line. Empty hides it."
+    },
+    "coords": {
+      "type": "text",
+      "default": "",
+      "description": "Optional small coordinates line, e.g. '38.7223° N, 9.1393° W'."
+    },
+    "position": {
+      "type": "enum",
+      "options": [
+        "bottom-left",
+        "top-left",
+        "bottom-center",
+        "center"
+      ],
+      "default": "bottom-left",
+      "description": "Placement."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C9A46A",
+      "description": "Line color."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F5F3EE",
+      "description": "Text color."
+    },
+    "uppercase": {
+      "type": "boolean",
+      "default": false,
+      "description": "Uppercase, widely tracked place name (classic documentary caps)."
+    },
+    "panel": {
+      "type": "color",
+      "default": "",
+      "description": "Plate behind the text when the text color is dark (e.g. editorial). Empty = the style paper color."
+    }
   },
-  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
   "license": "MIT"
 }

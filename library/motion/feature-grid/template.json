@@ -2,23 +2,72 @@
   "id": "feature-grid",
   "name": "Feature grid (cards with icons)",
   "kind": "scene",
-  "description": "Heading plus 2-4 feature cards that rise in with a slight overshoot, one after another; each card has an icon tile that pops in and an accent bar that draws along its edge. Stacked list in 9:16, a row of columns in 16:9, a 2x2 grid in 1:1. Clean, light SaaS look by default.",
+  "description": "Heading (small accent kicker + title revealed through a mask) and 2-4 feature cells on a strict grid: flat cells in card_color with a hairline border and the style radius, a small line icon in the accent, title and muted text. Cells rise in with an 80 ms stagger, no overshoot, no shadows. Columns in 16:9, stacked list in 9:16, 2x2 in 1:1.",
   "use_when": "SaaS/product presentations, 'what you get' slides, course modules, service lists, benefits.",
   "default_duration": 6,
   "params": {
-    "kicker": {"type": "text", "default": "Recursos", "description": "Small pill label above the title. Empty hides it."},
-    "title": {"type": "text", "default": "Tudo o que sua equipe precisa", "description": "Heading. Empty hides it."},
-    "features": {"type": "list", "default": [
-      {"title": "Automação", "text": "Tarefas repetitivas rodando sozinhas, 24 horas por dia.", "icon": "bolt"},
-      {"title": "Segurança", "text": "Dados criptografados e backups automáticos.", "icon": "shield"},
-      {"title": "Relatórios", "text": "Métricas claras para decidir mais rápido.", "icon": "chart"},
-      {"title": "Colaboração", "text": "Todo o time trabalhando no mesmo lugar.", "icon": "users"}
-    ], "description": "2-4 items {title, text, icon}. icon = one of bolt, shield, chart, star, heart, clock, check, globe, chat, lock, users, spark, or any emoji."},
-    "background": {"type": "color", "default": "#f4f5fa", "description": "Background color."},
-    "card_color": {"type": "color", "default": "#ffffff", "description": "Card color."},
-    "accent": {"type": "color", "default": "#5b5bf7", "description": "Accent (icon tiles, bars, kicker)."},
-    "text_color": {"type": "color", "default": "#15161c", "description": "Text color."}
+    "kicker": {
+      "type": "text",
+      "default": "Recursos",
+      "description": "Small label above the title (accent color). Empty hides it."
+    },
+    "title": {
+      "type": "text",
+      "default": "Tudo o que sua equipe precisa",
+      "description": "Heading. Empty hides it."
+    },
+    "features": {
+      "type": "list",
+      "default": [
+        {
+          "title": "Automação",
+          "text": "Tarefas repetitivas rodando sozinhas, 24 horas por dia.",
+          "icon": "bolt"
+        },
+        {
+          "title": "Segurança",
+          "text": "Dados criptografados e backups automáticos.",
+          "icon": "shield"
+        },
+        {
+          "title": "Relatórios",
+          "text": "Métricas claras para decidir mais rápido.",
+          "icon": "chart"
+        },
+        {
+          "title": "Colaboração",
+          "text": "Todo o time trabalhando no mesmo lugar.",
+          "icon": "users"
+        }
+      ],
+      "description": "2-4 items {title, text, icon}. icon = one of bolt, shield, chart, star, heart, clock, check, globe, chat, lock, users, spark. Any other value (emoji included) shows the item number instead."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color."
+    },
+    "card_color": {
+      "type": "color",
+      "default": "#171716",
+      "description": "Cell color (keep it close to the background)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent (kicker and icons)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text color."
+    }
   },
-  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
   "license": "MIT"
 }

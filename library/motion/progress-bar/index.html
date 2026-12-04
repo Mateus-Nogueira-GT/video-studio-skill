@@ -3,40 +3,58 @@
 <link rel="stylesheet" href="../_runtime/base.css">
 <script src="../_runtime/vs-runtime.js"></script>
 <style>
-  :root { --accent:#ff3d6e; --track:rgba(255,255,255,.28); --text_color:#ffffff; --thickness:0.9; --offset:0;
-          --u: calc(min(var(--vs-width), var(--vs-height)) / 100); --th: calc(var(--u) * var(--thickness)); }
+  /* Neutral defaults; a style (library/styles) overrides every token below. */
+  :root { --ink:#F5F3EE; --paper:#12110F; --accent:#C9A46A; --ease-out:cubic-bezier(.22,.61,.36,1); --ease-in-out:cubic-bezier(.65,0,.35,1);
+          --speed:1; --radius:4px; --track:rgba(245,243,238,.25); --text_color:var(--ink); --plate:var(--paper);
+          --thickness:0.6; --offset:0;
+          --u: calc(min(var(--vs-width), var(--vs-height)) / 100); --th: max(2px, calc(var(--u) * var(--thickness))); }
+  html { font-synthesis: none; }
   .bar { position:absolute; left:0; right:0; top: calc(var(--offset) * 1%); }
   .pos-bottom .bar { top:auto; bottom: calc(var(--offset) * 1%); }
-  .inset .bar { left:5%; right:5%; }
-  .appear { position:relative; animation: appear .5s cubic-bezier(.2,.9,.25,1) both, out .4s cubic-bezier(.6,0,.9,.3) calc(var(--vs-duration) - .25s) forwards; }
-  .track { position:relative; height: var(--th); background: var(--track); box-shadow: 0 0 calc(var(--u) * 1.2) rgba(0,0,0,.35); }
-  .inset .track { border-radius:99px; }
-  .fill { position:absolute; inset:0; background: var(--accent);
-          transform-origin:left; transform: scaleX(0); animation: fill var(--vs-duration) linear both; }
-  .inset .fill { border-radius:99px; }
-  .head { position:absolute; top:50%; left:0; width: calc(var(--th) * 2.6); height: calc(var(--th) * 2.6); margin: calc(var(--th) * -1.3) 0 0 calc(var(--th) * -1.3);
-          border-radius:50%; background:#fff; box-shadow: 0 0 0 calc(var(--th) * .5) var(--accent), 0 0 calc(var(--th) * 4) var(--accent);
+  .inset .bar { left:6%; right:6%; }
+  .exit { animation: out calc(.3s * var(--speed)) var(--ease-in-out) calc(var(--vs-duration) - .3s * var(--speed)) forwards; }
+  .appear { position:relative; transform-origin: 50% 0; animation: appear calc(.5s * var(--speed)) var(--ease-out) both; }
+  .pos-bottom .appear { transform-origin: 50% 100%; }
+  .track { position:relative; height: var(--th); background: var(--track); }
+  .inset .track, .inset .fill { border-radius: var(--th); }
+  .fill { position:absolute; inset:0; background: var(--accent); transform-origin:left; transform: scaleX(0);
+          animation: fill var(--vs-duration) linear both; }
+  .head { position:absolute; top:50%; left:0; width: max(2px, calc(var(--u) * .35)); height: calc(var(--th) * 3.2);
+          margin: calc(var(--th) * -1.6) 0 0 calc(var(--u) * -.175); background: var(--text_color);
           animation: head var(--vs-duration) linear both; }
-  .tick { position:absolute; top:0; bottom:0; width: max(2px, calc(var(--th) * .45)); margin-left: max(-1px, calc(var(--th) * -.22)); background: rgba(10,10,14,.75); }
-  .lbl { position:absolute; top: calc(var(--th) + var(--u) * 1.4); transform: translateX(-2px); white-space:nowrap;
-         font: 700 calc(var(--u) * 2.3)/1 var(--font-body); color: var(--text_color); letter-spacing:.02em;
-         text-shadow: 0 1px 3px rgba(0,0,0,.8); opacity:.55; padding-left: calc(var(--u) * .6);
-         animation: lit .35s cubic-bezier(.2,.9,.25,1) both; }
-  .pos-bottom .lbl { top:auto; bottom: calc(var(--th) + var(--u) * 1.4); }
-  .lbl.start { padding-left: calc(var(--u) * 1.6); }
-  .lbl.end { transform: translateX(-100%); padding: 0 calc(var(--u) * .6) 0 0; }
+  .tick { position:absolute; top:0; bottom:0; width: max(2px, calc(var(--u) * .3)); margin-left: max(-1px, calc(var(--u) * -.15)); background: rgba(0,0,0,.6); }
+  .lbl { position:absolute; top: calc(var(--th) + var(--u) * 1.6); white-space:nowrap; padding-left: calc(var(--u) * .9);
+         font: 500 calc(var(--u) * 2.3)/1 var(--font-body); color: var(--text_color); letter-spacing:.02em;
+         text-shadow: 0 .04em .2em rgba(0,0,0,.45); opacity:.5; animation: lit calc(.4s * var(--speed)) var(--ease-out) both; }
+  .pos-bottom .lbl { top:auto; bottom: calc(var(--th) + var(--u) * 1.6); }
+  .lbl.start { padding-left: calc(var(--u) * 2); }
+  .inset .lbl.start { padding-left: 0; }
+  .lbl.end { transform: translateX(-100%); padding: 0 calc(var(--u) * .9) 0 0; }
+  .plated .lbl { text-shadow:none; background: var(--plate); padding: .3em .5em; margin-left: calc(var(--u) * .9); }
   @keyframes fill { to { transform: scaleX(1); } }
   @keyframes head { to { left:100%; } }
   @keyframes appear { from { opacity:0; transform: scaleY(0); } to { opacity:1; transform:none; } }
-  @keyframes lit { from { opacity:.55; } to { opacity:1; } }
+  @keyframes lit { from { opacity:.5; } to { opacity:1; } }
   @keyframes out { to { opacity:0; } }
 </style>
 <script>
   window.vsSetup = vs => {
     const P = vs.params, D = vs.meta.duration, root = document.documentElement;
+    // Clamp --speed so entrance + exit fit short clips.
+    const S = parseFloat(getComputedStyle(root).getPropertyValue("--speed")) || 1;
+    root.style.setProperty("--speed", Math.min(S, Math.max(0.5, D / 3)).toFixed(3));
     root.classList.add(String(P.position || "top").toLowerCase() === "bottom" ? "pos-bottom" : "pos-top");
     if (P.inset === true || P.inset === "true") root.classList.add("inset");
     if (P.show_head === false || P.show_head === "false") document.querySelector(".head").style.display = "none";
+    // Dark style text (e.g. editorial): chapter labels sit on small light plates.
+    const pr = document.createElement("i"); pr.style.color = "var(--text_color)"; document.body.appendChild(pr);
+    const [r, g, b] = getComputedStyle(pr).color.match(/[\d.]+/g).map(Number); pr.remove();
+    if (0.2126 * r + 0.7152 * g + 0.0722 * b < 90) {
+      root.classList.add("plated");
+      const pp = document.createElement("i"); pp.style.color = "var(--paper)"; document.body.appendChild(pp);
+      const [pr2, pg, pb] = getComputedStyle(pp).color.match(/[\d.]+/g).map(Number); pp.remove();
+      if (0.2126 * pr2 + 0.7152 * pg + 0.0722 * pb < 128) root.style.setProperty("--plate", "#F3F0E8");   // paper is dark: use a light plate
+    }
     const track = document.querySelector(".track");
     const chapters = (Array.isArray(P.chapters) ? P.chapters : []).filter(c => c && isFinite(Number(c.at)) && Number(c.at) < D)
       .map(c => ({ at: Number(c.at), label: String(c.label || "") })).sort((a, b) => a.at - b.at);
@@ -58,5 +76,5 @@
   };
 </script></head>
 <body>
-  <div class="bar"><div class="appear"><div class="track"><div class="fill"></div><div class="head"></div></div></div></div>
+  <div class="bar"><div class="exit"><div class="appear"><div class="track"><div class="fill"></div><div class="head"></div></div></div></div></div>
 </body></html>

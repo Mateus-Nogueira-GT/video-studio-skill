@@ -1,0 +1,22 @@
+{
+ "id": "_label",
+ "name": "Style board label (internal)",
+ "kind": "overlay",
+ "internal": true,
+ "default_duration": 1,
+ "params": {
+  "num": {
+   "type": "text",
+   "default": "1"
+  },
+  "name": {
+   "type": "text",
+   "default": "Estilo"
+  },
+  "title": {
+   "type": "text",
+   "default": ""
+  }
+ },
+ "license": "MIT"
+}

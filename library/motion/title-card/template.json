@@ -2,7 +2,7 @@
   "id": "title-card",
   "name": "Title card (kinetic intro)",
   "kind": "scene",
-  "description": "Full-frame intro: the title's letters rise in with a staggered mask, a small kicker with accent rules and a subtitle follow, over a slowly drifting two-color gradient with optional film grain. Everything lifts away and blurs out at the end.",
+  "description": "Editorial title card: flat background, the title revealed line by line through a mask (one word optionally in the accent color), a small kicker over a short accent rule, a muted subtitle, a slow 3% push-in and a quick fade at the end. Durations follow the style speed.",
   "use_when": "Opening of a video, episode or section; YouTube/Reels intro; event or course title.",
   "default_duration": 5,
   "params": {
@@ -24,32 +24,32 @@
     "kicker": {
       "type": "text",
       "default": "Episódio 01",
-      "description": "Small uppercase label above the title. Empty hides it."
+      "description": "Small label above the title. Empty hides it."
     },
     "background": {
       "type": "color",
-      "default": "#0b0c12",
+      "default": "#0F0F0E",
       "description": "Base background color."
     },
     "accent": {
       "type": "color",
-      "default": "#7c5cff",
-      "description": "Accent color (rules, highlight word, main glow)."
+      "default": "#C49A6C",
+      "description": "Accent color (kicker rule and highlight word)."
     },
     "accent2": {
       "type": "color",
-      "default": "#ff5c8a",
-      "description": "Second glow color of the gradient."
+      "default": "#6E5A3A",
+      "description": "Not used by the current design (kept so older projects still validate)."
     },
     "text_color": {
       "type": "color",
-      "default": "#ffffff",
+      "default": "#F2EFE8",
       "description": "Text color."
     },
     "grain": {
       "type": "boolean",
       "default": false,
-      "description": "Animated film grain texture. Off by default: grain makes every frame slower to capture/encode (~+30% render time)."
+      "description": "Very light film grain. Off by default: grain makes every frame slower to capture/encode (~+30% render time)."
     }
   },
   "aspects": [

@@ -3,61 +3,103 @@
 <link rel="stylesheet" href="../_runtime/base.css">
 <script src="../_runtime/vs-runtime.js"></script>
 <style>
-  :root { --accent:#ffd23f; --text_color:#ffffff;
+  /* Neutral defaults; a style (library/styles) overrides every token below. */
+  :root { --ink:#F5F3EE; --paper:#12110F; --accent:#C9A46A; --line:rgba(245,243,238,.32);
+          --ease-out:cubic-bezier(.22,.61,.36,1); --ease-in-out:cubic-bezier(.65,0,.35,1); --speed:1; --radius:4px;
+          --text_color:var(--ink); --plate:var(--paper);
           --u: calc(min(var(--vs-width), var(--vs-height)) / 100); }
-  .stage { position:absolute; left:5%; right:5%; display:flex; justify-content:center; top:50%; transform:translateY(-50%); }
+  html { font-synthesis: none; }
+  .stage { position:absolute; left:6%; right:6%; display:flex; justify-content:center; top:40%; transform:translateY(-50%); }
   .pos-top .stage { top:14%; transform:none; }
-  .pos-bottom .stage { top:auto; bottom:21%; transform:none; }
+  .pos-bottom .stage { top:auto; bottom:35%; transform:none; }
+  .vs-landscape .stage { top:50%; }
   .vs-landscape.pos-top .stage { top:9%; }
-  .vs-landscape.pos-bottom .stage { bottom:10%; }
+  .vs-landscape.pos-bottom .stage { top:auto; bottom:10%; }
   .exit { display:flex; flex-direction:column; align-items:center; text-align:center; color:var(--text_color);
-          animation: out .45s cubic-bezier(.6,0,.9,.3) calc(var(--vs-duration) - .5s) forwards; }
+          text-shadow: 0 .04em .2em rgba(0,0,0,.45);
+          animation: out calc(.4s * var(--speed)) var(--ease-in-out) calc(var(--vs-duration) - .45s * var(--speed)) forwards; }
+  .plated .exit { text-shadow:none; background: var(--plate); border-radius: var(--radius);
+                  padding: calc(var(--u) * 5) calc(var(--u) * 7) calc(var(--u) * 5.5); }
+  .mask { overflow:hidden; padding:.08em .1em .06em; margin:-.08em -.1em -.06em; }
   .num { display:flex; align-items:baseline; justify-content:center; white-space:nowrap;
-         font: 900 calc(var(--u) * 19)/1 var(--font-display); letter-spacing:-.03em; font-variant-numeric: tabular-nums;
-         text-shadow: 0 calc(var(--u) * .8) calc(var(--u) * 4) rgba(0,0,0,.55);
-         animation: numIn .7s cubic-bezier(.2,.9,.25,1.2) both; }
-  .vs-landscape .num { font-size: calc(var(--u) * 21); }
-  .land { animation: land .5s cubic-bezier(.3,1.6,.5,1) both; }
-  .affix { color: var(--accent); font-size:.55em; letter-spacing:-.01em; }
-  .prefix { margin-right:.12em; }
+         font: 500 calc(var(--u) * var(--ns, 22))/1 var(--font-display); letter-spacing:-.025em; font-variant-numeric: tabular-nums lining-nums;
+         animation: rise calc(.7s * var(--speed)) var(--ease-out) both; }
+  .value { display:inline-block; }
+  .affix { color: var(--accent); font-size:.46em; letter-spacing:0; }
+  .prefix { margin-right:.14em; }
   .suffix { margin-left:.06em; }
-  .bar { width: calc(var(--u) * 26); height: calc(var(--u) * 1.1); border-radius:99px; background:var(--accent); margin: calc(var(--u) * 2.4) 0 calc(var(--u) * 2.2);
-         box-shadow: 0 2px 10px rgba(0,0,0,.35); transform-origin:center; animation: grow .8s cubic-bezier(.2,.9,.25,1) .25s both; }
-  .label { font: 700 calc(var(--u) * 4.4)/1.2 var(--font-body); max-width: 86vw; letter-spacing:.01em;
-           padding: calc(var(--u) * 1.4) calc(var(--u) * 3.2); border-radius: calc(var(--u) * 1.6); background: rgba(10,10,14,.55);
-           animation: rise .6s cubic-bezier(.2,.9,.25,1) .45s both; }
-  @keyframes numIn { from { opacity:0; transform: translateY(18%) scale(.8); filter: blur(10px); } to { opacity:1; transform:none; filter:none; } }
-  @keyframes land { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  .rule { width: calc(var(--u) * 10); height: max(2px, calc(var(--u) * .25)); background:var(--accent);
+          margin: calc(var(--u) * 3.4) 0 calc(var(--u) * 3);
+          transform-origin:center; animation: grow calc(.7s * var(--speed)) var(--ease-in-out) calc(.35s * var(--speed)) both; }
+  .label { font: 500 calc(var(--u) * 3.8)/1.3 var(--font-body); max-width: calc(var(--vs-width) * .78); letter-spacing:.005em; opacity:.85;
+           animation: fade calc(.6s * var(--speed)) var(--ease-out) calc(.5s * var(--speed)) both; }
+  @keyframes rise { from { opacity:0; transform: translateY(70%); } to { opacity:1; transform:none; } }
   @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes rise { from { opacity:0; transform: translateY(40%); } to { opacity:1; transform:none; } }
-  @keyframes out { to { opacity:0; transform: scale(.92); filter: blur(6px); } }
+  @keyframes fade { from { opacity:0; transform: translateY(.4em); } }
+  .plated .exit { animation: plateIn calc(.6s * var(--speed)) var(--ease-out) both, out calc(.4s * var(--speed)) var(--ease-in-out) calc(var(--vs-duration) - .45s * var(--speed)) forwards; }
+  @keyframes plateIn { from { clip-path: inset(0 100% 0 0 round var(--radius)); } to { clip-path: inset(0 0 0 0 round var(--radius)); } }
+  @keyframes out { to { opacity:0; transform: translateY(calc(var(--u) * -1.2)); } }
 </style>
 <script>
-  window.vsSetup = vs => {
-    const P = vs.params, D = vs.meta.duration;
+  // Shared taste helper (repeated in each template so templates stay self-contained):
+  // clamps --speed so entrance + exit fit short clips, and puts dark text on a light plate over footage.
+  function vsTaste(vs, probeVar) {
+    const root = document.documentElement, P = vs.params;
+    const S = parseFloat(getComputedStyle(root).getPropertyValue("--speed")) || 1;
+    const sp = Math.min(S, Math.max(0.5, vs.meta.duration / 3));
+    root.style.setProperty("--speed", sp.toFixed(3));
+    const probe = document.createElement("i"); probe.style.display = "none"; document.body.appendChild(probe);
+    const lum = css => {
+      probe.style.color = "#fff"; probe.style.color = css;
+      const [r, g, b] = (getComputedStyle(probe).color.match(/[\d.]+/g) || [255, 255, 255]).slice(0, 3)
+        .map(v => { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const dark = lum(`var(${probeVar || "--text_color"})`) < 0.3;
+    if (dark) {
+      const plate = [P.panel, "var(--paper)", "#F3F0E8"].find(c => c && lum(c) > 0.5);
+      root.style.setProperty("--plate", plate);
+      root.classList.add("plated");
+    }
+    probe.remove();
+    return { sp, dark };
+  }
+  window.vsSetup = async vs => {
+    const P = vs.params, D = vs.meta.duration, root = document.documentElement;
+    const { sp } = vsTaste(vs);
     const pos = String(P.position || "center").toLowerCase();
-    document.documentElement.classList.add("pos-" + (["top", "center", "bottom"].includes(pos) ? pos : "center"));
+    root.classList.add("pos-" + (["top", "center", "bottom"].includes(pos) ? pos : "center"));
     const from = Number(P.from) || 0, to = Number(P.to);
     const target = isFinite(to) ? to : 0;
     const dec = Math.max(0, Math.min(3, parseInt(P.decimals, 10) || 0));
     const fmt = new Intl.NumberFormat(P.locale || "pt-BR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
-    const countDur = Math.max(0.6, Math.min(Number(P.count_duration) || 2.2, D - 1.5));
-    const start = 0.25;
+    const start = 0.2 * sp;
+    // The final number holds ~1 s before the exit.
+    const countDur = Math.max(0.6, Math.min(Number(P.count_duration) || 2.2, D - 0.45 * sp - 1 - start));
     const el = document.querySelector(".value");
-    document.querySelector(".land").style.animationDelay = (start + countDur * 0.82) + "s";
+    // Fit and freeze the width at the widest value so the centered number never shifts while counting.
+    await document.fonts.ready;
+    const num = document.querySelector(".num");
+    num.style.animation = "none";
+    el.textContent = fmt.format(Math.abs(from) > Math.abs(target) ? from : target);
+    const max = vs.meta.width * (root.classList.contains("plated") ? 0.72 : 0.86);
+    let ns = 22;
+    while (ns > 6 && num.offsetWidth > max) { ns -= 0.5; root.style.setProperty("--ns", ns); }
+    el.style.minWidth = el.offsetWidth + "px";
+    el.style.textAlign = "right";
+    num.style.animation = "";
     vs.onSeek(t => {
-      const k = vs.ease.outExpo(vs.progress(t, start, countDur));
-      const v = k >= 1 ? target : from + (target - from) * k;
-      el.textContent = fmt.format(v);
+      const k = vs.progress(t, start, countDur), e = 1 - Math.pow(1 - k, 4);   // quart ease-out: settles, no bump
+      el.textContent = fmt.format(k >= 1 ? target : from + (target - from) * e);
     });
   };
 </script></head>
 <body>
   <div class="stage"><div class="exit">
-    <div class="num"><div class="land" style="display:flex;align-items:baseline">
+    <div class="mask"><div class="num">
       <span class="affix prefix" data-text="prefix" data-show="prefix"></span><span class="value">0</span><span class="affix suffix" data-text="suffix" data-show="suffix">+</span>
     </div></div>
-    <div class="bar"></div>
+    <div class="rule"></div>
     <div class="label" data-text="label" data-show="label">alunos formados</div>
   </div></div>
 </body></html>

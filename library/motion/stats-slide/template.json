@@ -2,21 +2,65 @@
   "id": "stats-slide",
   "name": "Stats slide (counting numbers)",
   "kind": "scene",
-  "description": "One to three big numbers count up with an expo ease, each with a label and an accent bar that fills, over a dark background with a softly moving grid. Numbers use Brazilian formatting (1.234,5). Stacked in 9:16, side by side in 16:9 and 1:1.",
+  "description": "One to three figures count up in the display face, each over a hairline that draws, with a quiet label; the title is revealed through a mask. Flat background, strict grid, prefix/suffix set smaller and muted, digit width locked so counting never jitters. Numbers use Brazilian formatting (1.234,5). Columns in 16:9 and 1:1, stacked in 9:16.",
   "use_when": "Results, metrics, social proof, case studies, reports, 'em números' slides.",
   "default_duration": 5,
   "params": {
-    "kicker": {"type": "text", "default": "Em números", "description": "Small label above the title. Empty hides it."},
-    "title": {"type": "text", "default": "Um ano de crescimento", "description": "Slide title. Empty hides it."},
-    "stats": {"type": "list", "default": [
-      {"value": 12500, "prefix": "+", "suffix": "", "label": "clientes atendidos"},
-      {"value": 98.7, "prefix": "", "suffix": "%", "label": "de satisfação"},
-      {"value": 3.2, "prefix": "R$ ", "suffix": " mi", "label": "em receita recorrente"}
-    ], "description": "1-3 items {value, prefix, suffix, label, decimals?}. decimals defaults to the decimals written in value."},
-    "background": {"type": "color", "default": "#0c0f1d", "description": "Background color."},
-    "accent": {"type": "color", "default": "#3ee6a8", "description": "Accent (bars, prefix/suffix, kicker, glow)."},
-    "text_color": {"type": "color", "default": "#ffffff", "description": "Text color."}
+    "kicker": {
+      "type": "text",
+      "default": "Em números",
+      "description": "Small label above the title. Empty hides it."
+    },
+    "title": {
+      "type": "text",
+      "default": "Um ano de crescimento",
+      "description": "Slide title. Empty hides it."
+    },
+    "stats": {
+      "type": "list",
+      "default": [
+        {
+          "value": 12500,
+          "prefix": "+",
+          "suffix": "",
+          "label": "clientes atendidos"
+        },
+        {
+          "value": 98.7,
+          "prefix": "",
+          "suffix": "%",
+          "label": "de satisfação"
+        },
+        {
+          "value": 3.2,
+          "prefix": "R$ ",
+          "suffix": " mi",
+          "label": "em receita recorrente"
+        }
+      ],
+      "description": "1-3 items {value, prefix, suffix, label, decimals?}. decimals defaults to the decimals written in value."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent (kicker)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text color."
+    }
   },
-  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
   "license": "MIT"
 }

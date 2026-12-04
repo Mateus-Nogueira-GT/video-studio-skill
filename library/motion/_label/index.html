@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* Internal: what each tile of the style board shows on top of the graded frame:
+     a numbered name tag and a sample title set in the style's own typography. */
+  :root { --u: calc(min(var(--vs-width), var(--vs-height)) / 100); }
+  .tag { position:absolute; left:5%; top:4%; display:flex; align-items:baseline; gap:.5em;
+         font: 600 calc(var(--u) * 4.4)/1 var(--font-body); color: var(--ink, #fff);
+         background: var(--paper, #111); padding:.45em .7em; border-radius: var(--radius, 4px); }
+  .num { font-family: var(--font-display); font-weight: 500; color: var(--accent, #c9a76b); }
+  .title { position:absolute; left:8%; right:8%; top:26%; color: var(--ink, #fff); text-shadow: 0 .03em .25em rgba(0,0,0,.35);
+           font: 600 calc(var(--u) * 9)/1.05 var(--font-display); letter-spacing:-.01em; }
+  .title em { font-style: italic; color: var(--accent); }
+  .vs-style-criador .title { font-weight: 800; letter-spacing:-.02em; }
+  .vs-style-comercial .title { font-weight: 800; letter-spacing:-.03em; }
+  .vs-style-editorial .title { font-weight: 400; font-size: calc(var(--u) * 11); letter-spacing:-.02em; }
+  .vs-style-documental .title { font-weight: 400; font-size: calc(var(--u) * 10); }
+  .vs-style-documental .title::after { content:""; display:block; width:18%; height:1px; margin-top:.35em; background: var(--accent); }
+  .vs-style-cinema .title { font-weight: 500; font-size: calc(var(--u) * 6.2); letter-spacing:.32em; text-align:center; top:44%; }
+</style>
+<script>
+window.vsSetup = vs => {   // "*word*" -> italic accent word
+  const el = document.querySelector('.title');
+  const t = String(vs.params.title || '');
+  el.innerHTML = t.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+};
+</script></head>
+<body><div class="tag"><span class="num" data-text="num">1</span><span data-text="name">Estilo</span></div><div class="title"></div></body></html>

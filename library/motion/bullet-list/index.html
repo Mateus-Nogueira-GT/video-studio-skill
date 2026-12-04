@@ -3,63 +3,73 @@
 <link rel="stylesheet" href="../_runtime/base.css">
 <script src="../_runtime/vs-runtime.js"></script>
 <style>
-  :root { --accent:#22d38a; --text_color:#ffffff; --panel:rgba(14,15,20,.84);
+  /* Neutral defaults; a style (library/styles) overrides every token below. */
+  :root { --ink:#F5F3EE; --paper:#12110F; --accent:#C9A46A; --line:rgba(245,243,238,.22);
+          --ease-out:cubic-bezier(.22,.61,.36,1); --ease-in-out:cubic-bezier(.65,0,.35,1); --speed:1; --radius:4px;
+          --font-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+          --text_color:var(--ink); --panel:rgba(16,15,13,.8);
           --u: calc(min(var(--vs-width), var(--vs-height)) / 100); }
-  .stage { position:absolute; left:7%; right:7%; display:flex; justify-content:center; top:50%; transform:translateY(-50%); }
+  html { font-synthesis: none; }
+  .stage { position:absolute; left:7%; right:7%; display:flex; justify-content:center; top:40%; transform:translateY(-50%); }
   .pos-top .stage { top:14%; transform:none; }
-  .pos-bottom .stage { top:auto; bottom:21%; transform:none; }
-  .vs-landscape .stage { left:6%; right:auto; justify-content:flex-start; width:46%; }
+  .pos-bottom .stage { top:auto; bottom:35%; transform:none; }
+  .vs-landscape .stage { left:6%; right:auto; justify-content:flex-start; width:44%; top:50%; }
   .vs-landscape.pos-top .stage { top:9%; }
-  .vs-landscape.pos-bottom .stage { bottom:9%; }
-
-  .exit { width:100%; animation: out .45s cubic-bezier(.6,0,.9,.3) calc(var(--vs-duration) - .5s) forwards; }
-  .card { position:relative; padding: calc(var(--u) * 5) calc(var(--u) * 5.5) calc(var(--u) * 4.4);
-          border-radius: calc(var(--u) * 3.6); background: var(--panel); color: var(--text_color);
-          box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 6) rgba(0,0,0,.35);
-          animation: cardIn .7s cubic-bezier(.2,.9,.25,1.12) both; }
-  .vs-landscape .card { padding: calc(var(--u) * 4.2) calc(var(--u) * 4.6) calc(var(--u) * 3.6); }
-  .title { font: 800 calc(var(--u) * 6.8)/1.08 var(--font-display); letter-spacing:-.015em; margin-bottom: calc(var(--u) * 3.4);
-           animation: rise .6s cubic-bezier(.2,.9,.25,1) .15s both; }
-  .vs-landscape .title { font-size: calc(var(--u) * 5.6); }
-  .title::after { content:""; display:block; width: calc(var(--u) * 12); height: calc(var(--u) * .9); border-radius:9px;
-                  margin-top: calc(var(--u) * 2.2); background: var(--accent); transform-origin:left;
-                  animation: grow .6s cubic-bezier(.2,.9,.25,1) .35s both; }
-  ul { list-style:none; display:flex; flex-direction:column; gap: calc(var(--u) * 2.6); }
-  li { display:flex; align-items:center; gap: calc(var(--u) * 3); font: 600 calc(var(--u) * 5)/1.2 var(--font-body);
-       animation: itemIn .55s cubic-bezier(.2,.9,.25,1.15) both; }
-  .vs-landscape li { font-size: calc(var(--u) * 4.1); }
-  .check { flex:none; width:1.45em; height:1.45em; }
-  .check circle { fill: var(--accent); transform-origin:center; transform-box: fill-box; animation: pop .45s cubic-bezier(.3,1.6,.5,1) both; animation-delay: inherit; }
-  .check path { fill:none; stroke:#0b0d12; stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round;
-                stroke-dasharray:1; stroke-dashoffset:1; animation: draw .35s cubic-bezier(.3,0,.2,1) both; }
-  @keyframes cardIn { from { opacity:0; transform: translateY(8%) scale(.94); } to { opacity:1; transform:none; } }
-  @keyframes rise { from { opacity:0; transform: translateY(40%); } to { opacity:1; transform:none; } }
+  .vs-landscape.pos-bottom .stage { top:auto; bottom:9%; }
+  .exit { width:100%; animation: out calc(.4s * var(--speed)) var(--ease-in-out) calc(var(--vs-duration) - .45s * var(--speed)) forwards; }
+  .card { position:relative; padding: calc(var(--u) * 6.4) calc(var(--u) * 6.4) calc(var(--u) * 5);
+          border-radius: var(--radius); background: var(--panel); color: var(--text_color);
+          animation: cardIn calc(.7s * var(--speed)) var(--ease-out) both; }
+  .vs-landscape .card { padding: calc(var(--u) * 5) calc(var(--u) * 5) calc(var(--u) * 4); }
+  .title { font: 600 calc(var(--u) * 6.4)/1.1 var(--font-display); letter-spacing:-.01em; padding-bottom: calc(var(--u) * 3.2);
+           animation: rise calc(.6s * var(--speed)) var(--ease-out) calc(.15s * var(--speed)) both; }
+  .vs-landscape .title { font-size: calc(var(--u) * 5.2); }
+  .rule { height:1px; background: var(--line); transform-origin:left; animation: grow calc(.7s * var(--speed)) var(--ease-in-out) calc(.3s * var(--speed)) both; }
+  ul { list-style:none; display:flex; flex-direction:column; }
+  li { display:flex; align-items:baseline; gap: calc(var(--u) * 3); padding: calc(var(--u) * 2.6) 0; border-bottom: 1px solid var(--line);
+       font: 500 calc(var(--u) * 4.4)/1.25 var(--font-body); animation: rise calc(.55s * var(--speed)) var(--ease-out) both; }
+  li:last-child { border-bottom:0; padding-bottom:0; }
+  .vs-landscape li { font-size: calc(var(--u) * 3.7); padding: calc(var(--u) * 2) 0; }
+  .num { flex:none; min-width:1.6em; font: 500 .72em/1 var(--font-mono); color: var(--accent); letter-spacing:.02em; }
+  .check { flex:none; width:.9em; height:.9em; align-self:center; overflow:visible; }
+  .check path { fill:none; stroke: var(--accent); stroke-width:2.6; stroke-linecap:square; stroke-linejoin:miter;
+                stroke-dasharray:1; stroke-dashoffset:1; animation: draw calc(.4s * var(--speed)) var(--ease-out) both; }
+  .dash { flex:none; width:.7em; height:1px; align-self:center; background: var(--accent); }
+  @keyframes cardIn { from { opacity:0; transform: translateY(calc(var(--u) * 2)); } to { opacity:1; transform:none; } }
+  @keyframes rise { from { opacity:0; transform: translateY(.45em); } to { opacity:1; transform:none; } }
   @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes itemIn { from { opacity:0; transform: translateX(-12%); } to { opacity:1; transform:none; } }
-  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
   @keyframes draw { to { stroke-dashoffset:0; } }
-  @keyframes out { to { opacity:0; transform: translateY(-4%) scale(.97); filter: blur(6px); } }
+  @keyframes out { to { opacity:0; transform: translateY(calc(var(--u) * -1.5)); } }
 </style>
 <script>
   window.vsSetup = vs => {
-    const P = vs.params, D = vs.meta.duration;
+    const P = vs.params, D = vs.meta.duration, root = document.documentElement;
+    // Clamp --speed so entrance + exit fit short clips.
+    const S = parseFloat(getComputedStyle(root).getPropertyValue("--speed")) || 1;
+    const sp = Math.min(S, Math.max(0.5, D / 3.5));
+    root.style.setProperty("--speed", sp.toFixed(3));
     const pos = String(P.position || "center").toLowerCase();
-    document.documentElement.classList.add("pos-" + (["top", "center", "bottom"].includes(pos) ? pos : "center"));
+    root.classList.add("pos-" + (["top", "center", "bottom"].includes(pos) ? pos : "center"));
+    if (!P.title) document.querySelector(".rule").style.display = "none";
     let items = P.items;
     if (typeof items === "string") items = items.split(/\n|;/);
     items = (Array.isArray(items) ? items : []).map(s => String(s).trim()).filter(Boolean).slice(0, 5);
-    // Items appear between 0.6s and ~55% of the duration (leaves a hold before the exit).
-    const start = 0.6, span = Math.max(0.3, Math.min(D * 0.55, D - 1.6) - start);
-    const step = items.length > 1 ? Math.min(0.55, span / (items.length - 1)) : 0;
+    const marker = ["check", "number", "dash"].includes(P.marker) ? P.marker : "check";
+    // Items arrive in order (read-along pacing), all in place by ~55% of the clip.
+    const start = 0.55 * sp, span = Math.max(0.3, Math.min(D * 0.55, D - 1.6) - start);
+    const step = items.length > 1 ? Math.min(0.4 * sp, span / (items.length - 1)) : 0;
     const ul = document.querySelector("ul");
     items.forEach((txt, i) => {
       const d = start + i * step;
       const li = document.createElement("li");
       li.style.animationDelay = d + "s";
-      li.innerHTML = '<svg class="check" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15"/><path pathLength="1" d="M9.5 16.5l4.5 4.5 8.5-9"/></svg><span></span>';
-      li.querySelector("circle").style.animationDelay = (d + 0.08) + "s";
-      li.querySelector("path").style.animationDelay = (d + 0.25) + "s";
-      li.querySelector("span").textContent = txt;
+      if (marker === "number") li.innerHTML = `<span class="num">${String(i + 1).padStart(2, "0")}</span>`;
+      else if (marker === "dash") li.innerHTML = '<span class="dash"></span>';
+      else {
+        li.innerHTML = '<svg class="check" viewBox="0 0 24 24"><path pathLength="1" d="M3.5 12.5l5.5 5.5L20.5 6.5"/></svg>';
+        li.querySelector("path").style.animationDelay = (d + 0.18 * sp) + "s";
+      }
+      const s = document.createElement("span"); s.textContent = txt; li.appendChild(s);
       ul.appendChild(li);
     });
   };
@@ -67,6 +77,7 @@
 <body>
   <div class="stage"><div class="exit"><div class="card">
     <div class="title" data-text="title" data-show="title">O que você vai aprender</div>
+    <div class="rule"></div>
     <ul></ul>
   </div></div></div>
 </body></html>

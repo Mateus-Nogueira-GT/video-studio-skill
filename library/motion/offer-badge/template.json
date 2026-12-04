@@ -1,26 +1,107 @@
 {
   "id": "offer-badge",
-  "name": "Offer / price badge",
+  "name": "Offer / price card",
   "kind": "overlay",
-  "description": "White price card that pops in with a springy overshoot: old price gets struck through, the new price slams in, and a rotating starburst with the discount jiggles on the corner. Gently wobbles while held.",
+  "description": "Flat price card: a small tracked tag, the old price fades in and gets a straight accent strike, the new price rises out of a mask (currency and cents set smaller), and a flat accent discount block wipes into the corner. Holds still; quick fade-down exit. Follows the style card/text/accent colors.",
   "use_when": "Ads and product videos with a promotion: discount, launch price, limited-time offer.",
   "default_duration": 5,
   "params": {
-    "tag": {"type": "text", "default": "Só hoje", "description": "Small tag above the prices. Empty hides it."},
-    "old_label": {"type": "text", "default": "de", "description": "Word before the old price ('de', 'antes')."},
-    "old_price": {"type": "text", "default": "R$ 197", "description": "Old price (struck through). Empty hides it."},
-    "new_price": {"type": "text", "default": "R$ 117,90", "description": "New price. Currency and cents are styled automatically (e.g. 'R$ 117,90')."},
-    "discount": {"type": "text", "default": "-40%", "description": "Starburst text. Empty hides the starburst."},
-    "discount_label": {"type": "text", "default": "OFF", "description": "Small text under the discount. Empty hides it."},
-    "points": {"type": "number", "default": 18, "description": "Number of starburst points (8-30)."},
-    "accent": {"type": "color", "default": "#ff2e4d", "description": "Starburst and strike color."},
-    "card": {"type": "color", "default": "#ffffff", "description": "Card background."},
-    "price_color": {"type": "color", "default": "#111111", "description": "Price text color."},
-    "tag_color": {"type": "color", "default": "#111111", "description": "Tag background."},
-    "burst_text": {"type": "color", "default": "#ffffff", "description": "Discount text color."},
-    "position": {"type": "enum", "options": ["top", "center", "bottom"], "default": "center", "description": "Vertical placement."},
-    "align": {"type": "enum", "options": ["left", "center", "right"], "default": "center", "description": "Horizontal placement."}
+    "tag": {
+      "type": "text",
+      "default": "Só hoje",
+      "description": "Small tag above the prices. Empty hides it."
+    },
+    "old_label": {
+      "type": "text",
+      "default": "de",
+      "description": "Word before the old price ('de', 'antes')."
+    },
+    "old_price": {
+      "type": "text",
+      "default": "R$ 197",
+      "description": "Old price (struck through). Empty hides it."
+    },
+    "new_price": {
+      "type": "text",
+      "default": "R$ 117,90",
+      "description": "New price. Currency and cents are styled automatically (e.g. 'R$ 117,90')."
+    },
+    "discount": {
+      "type": "text",
+      "default": "-40%",
+      "description": "Discount block text. Empty hides the block."
+    },
+    "discount_label": {
+      "type": "text",
+      "default": "OFF",
+      "description": "Small text under the discount. Empty hides it."
+    },
+    "points": {
+      "type": "number",
+      "default": 18,
+      "description": "Unused (kept for compatibility; the discount is a flat block, not a starburst)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#B8432E",
+      "description": "Discount block, strike and tag color."
+    },
+    "card": {
+      "type": "color",
+      "default": "",
+      "description": "Card background. Empty = card_color (the style card)."
+    },
+    "price_color": {
+      "type": "color",
+      "default": "",
+      "description": "Price text color. Empty = text_color."
+    },
+    "tag_color": {
+      "type": "color",
+      "default": "",
+      "description": "Tag text color. Empty = accent."
+    },
+    "burst_text": {
+      "type": "color",
+      "default": "",
+      "description": "Discount text color. Empty = the style accent-ink."
+    },
+    "position": {
+      "type": "enum",
+      "options": [
+        "top",
+        "center",
+        "bottom"
+      ],
+      "default": "center",
+      "description": "Vertical placement."
+    },
+    "align": {
+      "type": "enum",
+      "options": [
+        "left",
+        "center",
+        "right"
+      ],
+      "default": "center",
+      "description": "Horizontal placement."
+    },
+    "card_color": {
+      "type": "color",
+      "default": "#F4F1EA",
+      "description": "Card background (filled by styles)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#141414",
+      "description": "Price text color (filled by styles)."
+    }
   },
-  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
   "license": "MIT"
 }

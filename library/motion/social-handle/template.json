@@ -1,20 +1,71 @@
 {
   "id": "social-handle",
-  "name": "Social handle pill",
+  "name": "Social handle tag",
   "kind": "overlay",
-  "description": "Compact pill with a round gradient icon (generic glyphs drawn in SVG: at, play, camera, user, heart) and an @handle. Icon pops, pill unrolls from it, text rises; exits at the end. Sits in a corner inside vertical-video safe areas.",
+  "description": "Compact flat tag: a line icon (at, play, camera, user, heart, or none) in the accent color, a hairline divider and the label/@handle rising out of masks. The tag wipes open from the icon side and fades out at the end. Sits in a corner inside vertical-video safe areas.",
   "use_when": "Credit the creator or show where to follow: intros, outros, reposts, collabs.",
   "default_duration": 4,
   "params": {
-    "handle": {"type": "text", "default": "@seuperfil", "description": "Handle or name."},
-    "label": {"type": "text", "default": "Siga", "description": "Small line above the handle. Empty hides it."},
-    "icon": {"type": "enum", "options": ["at", "play", "camera", "user", "heart"], "default": "at", "description": "Generic icon drawn inside the circle."},
-    "corner": {"type": "enum", "options": ["bottom-left", "bottom-right", "top-left", "top-right"], "default": "bottom-left", "description": "Which corner."},
-    "accent": {"type": "color", "default": "#7c5cff", "description": "Icon gradient start."},
-    "accent2": {"type": "color", "default": "#ff5c8a", "description": "Icon gradient end."},
-    "text_color": {"type": "color", "default": "#ffffff", "description": "Text color."},
-    "panel": {"type": "color", "default": "rgba(12,12,16,.82)", "description": "Pill background."}
+    "handle": {
+      "type": "text",
+      "default": "@seuperfil",
+      "description": "Handle or name."
+    },
+    "label": {
+      "type": "text",
+      "default": "Siga",
+      "description": "Small line above the handle. Empty hides it."
+    },
+    "icon": {
+      "type": "enum",
+      "options": [
+        "at",
+        "play",
+        "camera",
+        "user",
+        "heart",
+        "none"
+      ],
+      "default": "at",
+      "description": "Generic line icon (none = text only)."
+    },
+    "corner": {
+      "type": "enum",
+      "options": [
+        "bottom-left",
+        "bottom-right",
+        "top-left",
+        "top-right"
+      ],
+      "default": "bottom-left",
+      "description": "Which corner."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C9A46A",
+      "description": "Icon color."
+    },
+    "accent2": {
+      "type": "color",
+      "default": "#C9A46A",
+      "description": "Unused (kept for compatibility; the icon is a single flat color)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F5F3EE",
+      "description": "Text color."
+    },
+    "panel": {
+      "type": "color",
+      "default": "rgba(16,15,13,.78)",
+      "description": "Tag background."
+    }
   },
-  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
   "license": "MIT"
 }

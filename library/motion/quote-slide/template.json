@@ -2,7 +2,7 @@
   "id": "quote-slide",
   "name": "Quote slide (editorial)",
   "kind": "scene",
-  "description": "Documentary/editorial full-screen quote in a serif face: words surface one by one with a soft blur, the highlighted word turns italic in the accent color and gets an underline drawn under it, then the author line slides in after a thin rule. Large faded quotation mark, warm vignette, optional grain and a slow push-in over the whole clip.",
+  "description": "Editorial pull-quote: a small accent quotation mark, the quote in the serif face revealed line by line through a mask, highlighted words in accent italic, then a thin rule and the author/role. Flat background, optional light grain, slow 3% push-in, quiet fade at the end.",
   "use_when": "Quotes, testimonials, interview pull-quotes, book or film excerpts, manifesto lines, documentary inter-titles.",
   "default_duration": 7,
   "params": {
@@ -14,7 +14,7 @@
     "highlight": {
       "type": "text",
       "default": "simplicidade",
-      "description": "Word(s) to emphasize (accent italic + underline). Empty = none."
+      "description": "Word(s) to emphasize in accent italic. Empty = none."
     },
     "author": {
       "type": "text",
@@ -28,23 +28,23 @@
     },
     "background": {
       "type": "color",
-      "default": "#14110d",
+      "default": "#0F0F0E",
       "description": "Background color."
     },
     "accent": {
       "type": "color",
-      "default": "#e2a64a",
-      "description": "Highlight, quotation mark and rule color."
+      "default": "#C49A6C",
+      "description": "Quotation mark and highlight color."
     },
     "text_color": {
       "type": "color",
-      "default": "#f3ebdd",
+      "default": "#F2EFE8",
       "description": "Text color."
     },
     "grain": {
       "type": "boolean",
       "default": false,
-      "description": "Animated film grain texture. Off by default: grain makes every frame slower to capture/encode (~+30% render time)."
+      "description": "Very light film grain. Off by default: grain costs render time (~+30%)."
     }
   },
   "aspects": [

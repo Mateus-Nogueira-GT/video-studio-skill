@@ -2,16 +2,42 @@
   "id": "lower-third",
   "name": "Lower third (name + role)",
   "kind": "overlay",
-  "description": "Animated name tag with an accent bar that wipes in, holds, and wipes out at the end of its duration.",
+  "description": "Broadcast name tag: a thin accent rule draws down, a flat panel wipes open from it and the name and role rise out of masks. Fades and slides out at the end of its duration.",
   "use_when": "Introduce a speaker, interviewee, location or product name. Documentaries, interviews, podcasts, corporate.",
   "default_duration": 5,
   "params": {
-    "title": {"type": "text", "default": "Maria Silva", "description": "Main line (name)."},
-    "subtitle": {"type": "text", "default": "Diretora de Produto", "description": "Second line (role). Empty hides it."},
-    "accent": {"type": "color", "default": "#ff4d2e", "description": "Bar color (brand color)."},
-    "text": {"type": "color", "default": "#ffffff", "description": "Text color."},
-    "panel": {"type": "color", "default": "rgba(12,12,14,.86)", "description": "Background of the box."}
+    "title": {
+      "type": "text",
+      "default": "Maria Silva",
+      "description": "Main line (name)."
+    },
+    "subtitle": {
+      "type": "text",
+      "default": "Diretora de Produto",
+      "description": "Second line (role). Empty hides it."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C9A46A",
+      "description": "Rule color (brand color)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F5F3EE",
+      "description": "Text color."
+    },
+    "panel": {
+      "type": "color",
+      "default": "rgba(16,15,13,.78)",
+      "description": "Background of the box."
+    }
   },
-  "aspects": ["9:16", "16:9", "1:1", "4:5"],
-  "license": "MIT"
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT",
+  "zone": "bottom"
 }

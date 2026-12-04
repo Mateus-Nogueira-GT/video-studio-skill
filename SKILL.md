@@ -4,7 +4,7 @@ description: Edit videos, motion graphics, captions, color, sound and exports fr
 license: MIT
 compatibility: Needs Python 3.9+ and ffmpeg. Chrome, Edge or Chromium unlocks motion graphics and animated captions. Speech-to-text is optional.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   repository: https://github.com/Mateus-Nogueira-GT/video-studio-skill
 ---
 

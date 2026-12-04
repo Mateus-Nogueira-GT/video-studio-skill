@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.0 — 2026-12-04
+Refinement: from a box of parts to art direction.
+- **Styles** (`library/styles`): criador, comercial, editorial, documental, cinema. Each sets fonts, colors,
+  color grade, texture, captions, transitions, sound levels and pacing; a project just says `"style": "..."`.
+  Brand overrides: `{"id": "comercial", "accent": "#hex"}`.
+- **Briefing flow** (`workflows/briefing.md`): the user sends a video, the agent answers with one question and a
+  **style board** (`vstudio styles board`) showing their own footage in the 5 styles; or the user sends a
+  reference, analyzed by `vstudio reference` (pace, color, suggested style, matching color grade).
+- **Typography**: 13 OFL font families downloaded on demand; style tokens injected as CSS variables.
+- **Templates redesigned** (23 of 30): no glows, gradients, glassmorphism or bouncy motion; mask reveals,
+  hairlines, one accent, measured text fitting, timings scaled by each style's pace.
+- Captions step aside while bottom overlays (CTA, offers, name tags) are on screen.
+- README rewritten around the new flow.
+
 ## 0.1.0 — 2026-12-02
 First public version.
 - Engine (`scripts/vstudio.py`): project renderer (clips, trims, speed, fit modes, transitions, per-clip and

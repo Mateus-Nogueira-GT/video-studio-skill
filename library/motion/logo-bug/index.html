@@ -3,8 +3,11 @@
 <link rel="stylesheet" href="../_runtime/base.css">
 <script src="../_runtime/vs-runtime.js"></script>
 <style>
-  :root { --opacity:0.85; --size:11; --text_color:#ffffff;
+  /* Neutral defaults; a style (library/styles) overrides every token below. */
+  :root { --ink:#F5F3EE; --paper:#12110F; --ease-out:cubic-bezier(.22,.61,.36,1); --ease-in-out:cubic-bezier(.65,0,.35,1);
+          --speed:1; --radius:4px; --opacity:0.85; --size:11; --text_color:var(--ink); --plate:var(--paper);
           --u: calc(min(var(--vs-width), var(--vs-height)) / 100); }
+  html { font-synthesis: none; }
   .bug { position:absolute; top:13%; right:6%; display:flex; align-items:center; justify-content:flex-end; }
   .vs-landscape .bug { top:5%; right:3.5%; }
   .c-top-left .bug { right:auto; left:6%; justify-content:flex-start; }
@@ -13,29 +16,41 @@
   .c-bottom-left .bug { top:auto; bottom:21%; right:auto; left:6%; justify-content:flex-start; }
   .vs-landscape.c-bottom-right .bug, .vs-landscape.c-bottom-left .bug { bottom:5%; }
   .vs-landscape.c-bottom-left .bug { left:3.5%; }
-  .fade { opacity: var(--opacity); animation: in 1.2s cubic-bezier(.2,.7,.2,1) .2s both; }
-  .exit-on .fade { animation: in 1.2s cubic-bezier(.2,.7,.2,1) .2s both, out .6s ease-in calc(var(--vs-duration) - .6s) forwards; }
+  .exit-on .exit { animation: out calc(.6s * var(--speed)) var(--ease-in-out) calc(var(--vs-duration) - .6s * var(--speed)) forwards; }
+  .fade { opacity: var(--opacity); animation: in calc(.9s * var(--speed)) var(--ease-out) calc(.2s * var(--speed)) both; }
   img { display:block; width: calc(var(--u) * var(--size)); height:auto; max-height: calc(var(--u) * var(--size)); object-fit:contain;
-        filter: drop-shadow(0 1px calc(var(--u) * .6) rgba(0,0,0,.45)); }
-  .brand { font: 800 calc(var(--u) * var(--size) * .3)/1 var(--font-display); color: var(--text_color); letter-spacing:.06em; white-space:nowrap;
-           text-transform: uppercase; text-shadow: 0 1px calc(var(--u) * .8) rgba(0,0,0,.6); display:flex; align-items:center; gap:.4em; }
-  .brand::before { content:""; width:.55em; height:.55em; border-radius:.14em; background: var(--text_color); transform: rotate(45deg); box-shadow: 0 1px 4px rgba(0,0,0,.4); }
-  @keyframes in { from { opacity:0; transform: scale(1.08); filter: blur(6px); } to { opacity: var(--opacity); transform:none; filter:none; } }
+        filter: drop-shadow(0 1px calc(var(--u) * .4) rgba(0,0,0,.3)); }
+  .brand { font: 600 calc(var(--u) * var(--size) * .28)/1 var(--font-display); color: var(--text_color); letter-spacing:.005em; white-space:nowrap;
+           text-shadow: 0 .04em .2em rgba(0,0,0,.45); }
+  .plated .brand { text-shadow:none; background: var(--plate); padding: .3em .5em .34em; border-radius: calc(var(--radius) * .6); }
+  @keyframes in { from { opacity:0; transform: translateY(calc(var(--u) * .6)); } to { opacity: var(--opacity); transform:none; } }
   @keyframes out { to { opacity:0; } }
 </style>
 <script>
   window.vsSetup = vs => {
     const P = vs.params, root = document.documentElement;
+    // Clamp --speed so entrance + exit fit short clips.
+    const S = parseFloat(getComputedStyle(root).getPropertyValue("--speed")) || 1;
+    root.style.setProperty("--speed", Math.min(S, Math.max(0.5, vs.meta.duration / 3)).toFixed(3));
     const c = String(P.corner || "top-right").toLowerCase();
     root.classList.add("c-" + (["top-left", "top-right", "bottom-left", "bottom-right"].includes(c) ? c : "top-right"));
     if (P.exit === true || P.exit === "true") root.classList.add("exit-on");
-    if (P.image) document.querySelector(".brand").remove();
-    else document.querySelector("img").remove();
+    if (P.image) { document.querySelector(".brand").remove(); return; }
+    document.querySelector("img").remove();
+    // Dark style text (e.g. editorial) gets a small light plate so the mark reads over footage.
+    const pr = document.createElement("i"); pr.style.color = "var(--text_color)"; document.body.appendChild(pr);
+    const [r, g, b] = getComputedStyle(pr).color.match(/[\d.]+/g).map(Number); pr.remove();
+    if (0.2126 * r + 0.7152 * g + 0.0722 * b < 90) {
+      root.classList.add("plated");
+      const pp = document.createElement("i"); pp.style.color = "var(--paper)"; document.body.appendChild(pp);
+      const [pr2, pg, pb] = getComputedStyle(pp).color.match(/[\d.]+/g).map(Number); pp.remove();
+      if (0.2126 * pr2 + 0.7152 * pg + 0.0722 * pb < 128) root.style.setProperty("--plate", "#F3F0E8");   // paper is dark: use a light plate
+    }
   };
 </script></head>
 <body>
-  <div class="bug"><div class="fade">
+  <div class="bug"><div class="exit"><div class="fade">
     <img data-src="image" alt="">
     <div class="brand" data-text="brand">Sua Marca</div>
-  </div></div>
+  </div></div></div>
 </body></html>

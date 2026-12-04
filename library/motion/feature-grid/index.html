@@ -3,74 +3,67 @@
 <link rel="stylesheet" href="../_runtime/base.css">
 <script src="../_runtime/vs-runtime.js"></script>
 <style>
-  /* feature-grid (MIT): 2-4 feature cards with drawn icons, staggered in. */
-  :root { --background:#f4f5fa; --card_color:#ffffff; --accent:#5b5bf7; --text_color:#15161c;
-          --u: min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56)); }
-  .bg { position:absolute; inset:0; background: var(--background); overflow:hidden; }
-  .bg::before { content:""; position:absolute; inset:0; opacity:.5;
-                background-image: radial-gradient(color-mix(in srgb, var(--text_color) 22%, transparent) 1.2px, transparent 1.6px);
-                background-size: calc(var(--u) * 3.2) calc(var(--u) * 3.2);
-                -webkit-mask-image: linear-gradient(180deg, #000, transparent 55%); mask-image: linear-gradient(180deg, #000, transparent 55%); }
-  .blob { position:absolute; width: calc(var(--u) * 90); aspect-ratio:1; border-radius:50%; right: calc(var(--u) * -30); bottom: calc(var(--u) * -30);
-          background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 28%, transparent), transparent); animation: drift 8s ease-in-out infinite alternate; }
-  @keyframes drift { to { transform: translate(-12%, -8%) scale(1.1); } }
+  /* feature-grid (MIT): heading plus 2-4 feature cells on a strict grid. Flat cells with a hairline border,
+     a small line icon in the accent, title and text. Cells rise in with a short stagger. */
+  :root { --background:#0F0F0E; --card_color:#171716; --accent:#C49A6C; --text_color:#F2EFE8;
+          --u: calc(min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56)) * var(--k, 1));
+          --sp: var(--speed, 1);
+          --eo: var(--ease-out, cubic-bezier(.16,1,.3,1));
+          --eio: var(--ease-in-out, cubic-bezier(.65,0,.35,1));
+          --rule: color-mix(in srgb, var(--text_color) 16%, transparent);
+          --mute: color-mix(in srgb, var(--text_color) 62%, transparent); }
+  .vs-portrait { --u: calc(var(--vs-width) / 72 * var(--k, 1)); }
+  body { font-synthesis: none; }
+  .bg { position:absolute; inset:0; background: var(--background); }
 
-  .content { position:absolute; inset:0; padding: 9% 7%; display:flex; flex-direction:column; justify-content:center; gap: calc(var(--u) * 6); color: var(--text_color);
-             animation: out .6s cubic-bezier(.7,0,.84,0) forwards calc(var(--vs-duration) - .65s); }
-  .vs-landscape .content { padding: 6% 6%; gap: calc(var(--u) * 4.5); }
-  @keyframes out { to { opacity:0; transform: translateY(-2%); } }
-  .head { display:flex; flex-direction:column; gap: calc(var(--u) * 1.4); }
-  .vs-landscape .head { align-items:center; text-align:center; }
-  .kicker { align-self:flex-start; font: 700 calc(var(--u) * 2.2)/1 var(--font-body); letter-spacing:.22em; text-transform:uppercase; color: var(--accent);
-            background: color-mix(in srgb, var(--accent) 12%, transparent); padding: .6em 1em; border-radius: 99px;
-            opacity:0; animation: up .7s cubic-bezier(.16,1,.3,1) forwards .1s; }
-  .vs-landscape .kicker { align-self:center; }
-  .title { font: 800 calc(var(--u) * 6.4)/1.08 var(--font-display); letter-spacing:-.025em; text-wrap: balance;
-           opacity:0; animation: up .9s cubic-bezier(.16,1,.3,1) forwards .2s; }
-  .vs-landscape .title { font-size: calc(var(--u) * 4.8); }
-  @keyframes up { from { opacity:0; transform: translateY(35%); } to { opacity:1; transform:none; } }
+  .exit { position:absolute; inset:0; animation: out calc(.5s * var(--sp)) var(--eio) forwards;
+          animation-delay: calc(var(--vs-duration) - .5s * var(--sp) - .05s); }
+  @keyframes out { to { opacity:0; transform: translateY(-1%); } }
+  .content { position:absolute; inset:0; padding: 0 8%; display:flex; flex-direction:column; justify-content:center; gap: calc(var(--u) * 5); color: var(--text_color); }
+  .vs-portrait .content { padding: 0 8%; gap: calc(var(--u) * 6); }
+  .head { display:flex; flex-direction:column; align-items:flex-start; gap: calc(var(--u) * 1.8); }
+  .kicker { font: 500 calc(var(--u) * 1.7)/1 var(--font-body); letter-spacing:.16em; text-transform:uppercase; color: var(--accent);
+            opacity:0; animation: up calc(.8s * var(--sp)) var(--eo) forwards calc(.1s * var(--sp)); }
+  .vs-portrait .kicker { font-size: calc(var(--u) * 2.3); }
+  .title { font: 500 calc(var(--u) * 5.2)/1.06 var(--font-display); letter-spacing:-.02em; text-wrap: balance; max-width: 16em; }
+  .vs-portrait .title { font-size: calc(var(--u) * 6.6); }
+  .ln { display:block; overflow:hidden; padding: .1em 0 .16em; margin: -.1em 0 -.16em; }
+  .li { display:block; transform: translateY(130%); animation: rise calc(1s * var(--sp)) var(--eo) forwards;
+        animation-delay: calc((.15s + var(--i) * 70ms) * var(--sp)); }
+  @keyframes rise { to { transform:none; } }
+  @keyframes up { from { opacity:0; transform: translateY(.5em); } to { opacity:1; transform:none; } }
 
-  .grid { display:grid; grid-template-columns: 1fr; gap: calc(var(--u) * 2.6); }
-  .vs-landscape .grid { grid-template-columns: repeat(var(--n), 1fr); gap: calc(var(--u) * 2.4); }
+  .grid { display:grid; grid-template-columns: repeat(var(--n), 1fr); gap: calc(var(--u) * 1.6); }
+  .vs-portrait .grid { grid-template-columns: 1fr; gap: calc(var(--u) * 1.6); }
   .vs-square .grid { grid-template-columns: 1fr 1fr; }
-  .card { position:relative; background: var(--card_color); border-radius: calc(var(--u) * 2.4); padding: calc(var(--u) * 3.2);
-          box-shadow: 0 calc(var(--u) * 1.6) calc(var(--u) * 4) color-mix(in srgb, var(--text_color) 10%, transparent), 0 0 0 1px color-mix(in srgb, var(--text_color) 6%, transparent);
-          display:flex; gap: calc(var(--u) * 3); align-items:center; overflow:hidden;
-          opacity:0; animation: cardIn .8s cubic-bezier(.34,1.4,.64,1) forwards; animation-delay: calc(.55s + var(--i) * .16s); }
-  .vs-landscape .card, .vs-square .card { flex-direction:column; align-items:flex-start; gap: calc(var(--u) * 2.2); padding: calc(var(--u) * 2.8); }
-  @keyframes cardIn { from { opacity:0; transform: translateY(18%) scale(.94); } to { opacity:1; transform:none; } }
-  .card::after { content:""; position:absolute; left:0; top:0; bottom:0; width: max(3px, calc(var(--u) * .5)); background: var(--accent);
-                 transform: scaleY(0); transform-origin: top; animation: bar .6s cubic-bezier(.16,1,.3,1) forwards; animation-delay: calc(.85s + var(--i) * .16s); }
-  .vs-landscape .card::after, .vs-square .card::after { right:0; bottom:auto; width:auto; height: max(3px, calc(var(--u) * .5)); transform: scaleX(0); transform-origin:left; animation-name: barX; }
-  @keyframes bar { to { transform: scaleY(1); } } @keyframes barX { to { transform: scaleX(1); } }
-  .icon { flex: none; width: calc(var(--u) * 11); aspect-ratio:1; border-radius: calc(var(--u) * 2.6); display:grid; place-items:center;
-          background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 70%, #fff), var(--accent)); color:#fff;
-          box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 2.4) color-mix(in srgb, var(--accent) 35%, transparent);
-          transform: scale(0) rotate(-25deg); animation: pop .7s cubic-bezier(.34,1.56,.64,1) forwards; animation-delay: calc(.8s + var(--i) * .16s); }
-  .vs-landscape .icon { width: calc(var(--u) * 8); border-radius: calc(var(--u) * 2); }
-  .icon svg { width: 52%; height: 52%; overflow:visible; }
-  .icon .emoji { font-size: calc(var(--u) * 5.4); line-height:1; }
-  .vs-landscape .icon .emoji { font-size: calc(var(--u) * 4); }
-  @keyframes pop { to { transform: none; } }
-  .txt { display:flex; flex-direction:column; gap: .35em; min-width:0; }
-  .txt h3 { font: 800 calc(var(--u) * 3.8)/1.15 var(--font-display); letter-spacing:-.015em; }
-  .txt p { font: 400 calc(var(--u) * 2.9)/1.4 var(--font-body); opacity:.68; }
-  .vs-landscape .txt h3 { font-size: calc(var(--u) * 3.1); overflow-wrap:anywhere; }
-  .vs-landscape .txt p { font-size: calc(var(--u) * 2.45); }
-  .vs-square .txt h3 { font-size: calc(var(--u) * 3.6); }
-  .vs-square .txt p { font-size: calc(var(--u) * 2.6); }
+  .card { position:relative; background: var(--card_color); border-radius: var(--radius, 2px); box-shadow: inset 0 0 0 1px var(--rule);
+          padding: calc(var(--u) * 2.8); display:flex; flex-direction:column; gap: calc(var(--u) * 2.6); min-width:0;
+          opacity:0; animation: card calc(.9s * var(--sp)) var(--eo) forwards; animation-delay: calc((.6s + var(--i) * 80ms) * var(--sp)); }
+  .vs-portrait .card { flex-direction:row; align-items:flex-start; gap: calc(var(--u) * 3); padding: calc(var(--u) * 3.2); }
+  @keyframes card { from { opacity:0; transform: translateY(calc(var(--u) * 1.5)); } to { opacity:1; transform:none; } }
+  .icon { flex:none; width: calc(var(--u) * 3.6); height: calc(var(--u) * 3.6); color: var(--accent); }
+  .vs-portrait .icon { width: calc(var(--u) * 5); height: calc(var(--u) * 5); margin-top: .1em; }
+  .icon svg { width:100%; height:100%; overflow:visible; display:block; }
+  .icon .num { display:block; font: 500 calc(var(--u) * 1.8)/1 var(--font-mono, monospace); color: var(--accent); letter-spacing:.04em; }
+  .vs-portrait .icon .num { font-size: calc(var(--u) * 2.4); }
+  .txt { display:flex; flex-direction:column; gap: .45em; min-width:0; }
+  .txt h3 { font: 500 calc(var(--u) * 2.5)/1.15 var(--font-display); letter-spacing:-.01em; }
+  .txt h3 span { white-space:nowrap; }
+  .txt p { font: 400 calc(var(--u) * 1.75)/1.45 var(--font-body); color: var(--mute); }
+  .vs-portrait .txt h3 { font-size: calc(var(--u) * 3.8); }
+  .vs-portrait .txt p { font-size: calc(var(--u) * 2.7); }
 </style></head>
 <body>
-  <div class="bg"><div class="blob"></div></div>
-  <div class="content">
+  <div class="bg"></div>
+  <div class="exit"><div class="content">
     <div class="head">
       <div class="kicker" data-text="kicker" data-show="kicker">Recursos</div>
       <div class="title" data-text="title" data-show="title">Tudo o que sua equipe precisa</div>
     </div>
     <div class="grid"></div>
-  </div>
+  </div></div>
 <script>
-// Simple line icons drawn on a 24x24 grid (original, MIT).
+// Simple line icons drawn on a 24x24 grid (original, MIT). Unknown keys (and emoji) fall back to the item number.
 const ICONS = {
   bolt:   '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
   shield: '<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
@@ -91,30 +84,40 @@ window.vsSetup = async (vs) => {
   feats = (feats || []).slice(0, 4).map(f => typeof f === 'string' ? { title: f, text: '' } : f);
   const grid = document.querySelector('.grid');
   grid.style.setProperty('--n', feats.length || 1);
-  const fallback = ['bolt', 'shield', 'chart', 'users'];
   feats.forEach((f, i) => {
     const card = document.createElement('div'); card.className = 'card'; card.style.setProperty('--i', i);
     const icon = document.createElement('div'); icon.className = 'icon';
-    const key = (f.icon || fallback[i]).trim();
-    if (ICONS[key]) icon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[key]}</svg>`;
-    else { const e = document.createElement('span'); e.className = 'emoji'; e.textContent = key; icon.appendChild(e); }
+    const key = String(f.icon || '').trim();
+    if (ICONS[key]) icon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICONS[key]}</svg>`;
+    else { const e = document.createElement('span'); e.className = 'num'; e.textContent = String(i + 1).padStart(2, '0'); icon.appendChild(e); }
     const txt = document.createElement('div'); txt.className = 'txt';
-    const h = document.createElement('h3'); h.textContent = f.title || '';
+    const h = document.createElement('h3');
+    String(f.title || '').split(/\s+/).forEach((w, k) => { if (k) h.appendChild(document.createTextNode(' ')); const s = document.createElement('span'); s.textContent = w; h.appendChild(s); });
     txt.appendChild(h);
     if (f.text) { const p = document.createElement('p'); p.textContent = f.text; txt.appendChild(p); }
     card.append(icon, txt); grid.appendChild(card);
   });
-  // 4 cards in 9:16 get a little tighter so everything fits.
   try { await document.fonts.ready; } catch (e) {}
-  // Shrink the whole layout (via --u) if heading + cards are taller than the safe area.
+  // Shrink the whole layout (via --k) if heading + cells are taller than the safe area.
   const content = document.querySelector('.content'), head = document.querySelector('.head');
-  const base = 'min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56))';
-  const cs = getComputedStyle(content);
-  const avail = () => content.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-  const need = () => head.offsetHeight + grid.offsetHeight + parseFloat(cs.rowGap || 0);
-  let scale = 1;
-  for (let k = 0; k < 20 && need() > avail(); k++) {
-    scale *= 0.94; document.documentElement.style.setProperty('--u', `calc(${base} * ${scale})`);
+  const need = () => head.offsetHeight + grid.offsetHeight + parseFloat(getComputedStyle(content).rowGap || 0);
+  for (let k = 1, n = 0; n < 20 && need() > vs.meta.height * 0.84; n++) { k *= 0.94; document.documentElement.style.setProperty('--k', k); }
+  // Cell titles: one shared size, shrunk until the longest word fits its cell (never break inside a word).
+  const hs = Array.from(grid.querySelectorAll('h3'));
+  if (hs.length) {
+    let hf = parseFloat(getComputedStyle(hs[0]).fontSize);
+    for (let n = 0; n < 30 && hs.some(h => Array.from(h.children).some(s => s.offsetWidth > h.clientWidth + 1)); n++) { hf *= 0.95; hs.forEach(h => h.style.fontSize = hf + 'px'); }
+  }
+  // Title: masked line reveal.
+  const t = document.querySelector('.title');
+  if (t.textContent.trim()) {
+    const words = t.textContent.trim().split(/\s+/); t.textContent = '';
+    const spans = words.map((w, i) => { const s = document.createElement('span'); s.textContent = w; t.appendChild(s); if (i < words.length - 1) t.appendChild(document.createTextNode(' ')); return s; });
+    const lines = [];
+    spans.forEach(s => { const L = lines[lines.length - 1]; if (!L || Math.abs(L.top - s.offsetTop) > 2) lines.push({ top: s.offsetTop, items: [s] }); else L.items.push(s); });
+    t.textContent = '';
+    lines.forEach((L, i) => { const ln = document.createElement('span'); ln.className = 'ln'; const li = document.createElement('span'); li.className = 'li'; li.style.setProperty('--i', i);
+      L.items.forEach((s, k) => { li.appendChild(s); if (k < L.items.length - 1) li.appendChild(document.createTextNode(' ')); }); ln.appendChild(li); t.appendChild(ln); });
   }
 };
 </script>

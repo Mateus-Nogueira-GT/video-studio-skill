@@ -52,10 +52,10 @@
     }
   ],
   "captions": {
-    "style": "bold-pop",
     "source": "../media/talk.words.json"
   },
   "audio": {
     "enhance_voice": true
-  }
+  },
+  "style": "criador"
 }

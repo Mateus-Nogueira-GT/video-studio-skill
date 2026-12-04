@@ -38,10 +38,6 @@
       ]
     }
   ],
-  "look": {
-    "id": "natural-pop",
-    "strength": 0.8
-  },
   "overlays": [
     {
       "template": "headline",
@@ -64,7 +60,6 @@
     }
   ],
   "captions": {
-    "style": "bold-pop",
     "source": "../media/talk.words.json",
     "remove_fillers": true
   },
@@ -86,5 +81,6 @@
         "at": 6.0
       }
     ]
-  }
+  },
+  "style": "criador"
 }

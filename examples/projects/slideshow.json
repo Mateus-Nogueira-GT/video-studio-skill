@@ -1,15 +1,56 @@
 {
   "title": "Photo montage with Ken Burns, crossfades, title and music",
-  "output": { "preset": "reels", "path": "../out/slideshow.mp4" },
-  "default_transition": { "id": "crossfade", "duration": 0.7 },
+  "output": {
+    "preset": "reels",
+    "path": "../out/slideshow.mp4"
+  },
+  "default_transition": {
+    "id": "crossfade",
+    "duration": 0.7
+  },
   "clips": [
-    { "template": "title-card", "duration": 3, "params": { "kicker": "Verão 2026", "title": "Nossas férias", "highlight": "férias", "subtitle": "" } },
-    { "image": "../media/photo1.jpg", "duration": 3, "fit": "blur", "motion": "slow-zoom" },
-    { "image": "../media/photo2.jpg", "duration": 3, "fit": "blur", "motion": "slow-zoom-out" },
-    { "image": "../media/photo3.jpg", "duration": 3, "fit": "blur", "motion": "slow-zoom" },
-    { "image": "../media/photo4.jpg", "duration": 3, "fit": "blur", "motion": "slow-zoom-out" }
+    {
+      "template": "title-card",
+      "duration": 3,
+      "params": {
+        "kicker": "Verão 2026",
+        "title": "Nossas férias",
+        "highlight": "férias",
+        "subtitle": ""
+      }
+    },
+    {
+      "image": "../media/photo1.jpg",
+      "duration": 3,
+      "fit": "blur",
+      "motion": "slow-zoom"
+    },
+    {
+      "image": "../media/photo2.jpg",
+      "duration": 3,
+      "fit": "blur",
+      "motion": "slow-zoom-out"
+    },
+    {
+      "image": "../media/photo3.jpg",
+      "duration": 3,
+      "fit": "blur",
+      "motion": "slow-zoom"
+    },
+    {
+      "image": "../media/photo4.jpg",
+      "duration": 3,
+      "fit": "blur",
+      "motion": "slow-zoom-out"
+    }
   ],
-  "look": { "id": "warm-film", "strength": 0.7 },
-  "effects": [ "dreamy" ],
-  "audio": { "music": { "src": "../media/music.wav", "volume": 0.7, "duck": false, "fade_out": 3 } }
+  "audio": {
+    "music": {
+      "src": "../media/music.wav",
+      "volume": 0.7,
+      "duck": false,
+      "fade_out": 3
+    }
+  },
+  "style": "cinema"
 }

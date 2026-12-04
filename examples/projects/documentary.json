@@ -1,20 +1,87 @@
 {
   "title": "Documentary: chapter card, interview with lower third, B-roll with Ken Burns, film look",
-  "output": { "preset": "youtube", "path": "../out/documentary.mp4" },
+  "output": {
+    "preset": "youtube",
+    "path": "../out/documentary.mp4"
+  },
   "clips": [
-    { "template": "chapter-title", "duration": 3.5, "params": { "chapter": "Capítulo 1", "title": "O mar de antes" },
-      "transition": { "id": "dip-to-black", "duration": 0.8 } },
-    { "src": "../media/interview.mp4", "in": 0, "out": 6, "effects": [ { "id": "slow-zoom", "params": { "amount": 0.05 } } ],
-      "transition": { "id": "crossfade", "duration": 0.8 } },
-    { "image": "../media/photo1.jpg", "duration": 4, "motion": "slow-zoom", "transition": "crossfade" },
-    { "src": "../media/broll3.mp4", "in": 0, "out": 4, "transition": { "id": "dip-to-black", "duration": 1 } },
-    { "template": "quote-slide", "duration": 4 }
+    {
+      "template": "chapter-title",
+      "duration": 3.5,
+      "params": {
+        "chapter": "Capítulo 1",
+        "title": "O mar de antes"
+      },
+      "transition": {
+        "id": "dip-to-black",
+        "duration": 0.8
+      }
+    },
+    {
+      "src": "../media/interview.mp4",
+      "in": 0,
+      "out": 6,
+      "effects": [
+        {
+          "id": "slow-zoom",
+          "params": {
+            "amount": 0.05
+          }
+        }
+      ],
+      "transition": {
+        "id": "crossfade",
+        "duration": 0.8
+      }
+    },
+    {
+      "image": "../media/photo1.jpg",
+      "duration": 4,
+      "motion": "slow-zoom",
+      "transition": "crossfade"
+    },
+    {
+      "src": "../media/broll3.mp4",
+      "in": 0,
+      "out": 4,
+      "transition": {
+        "id": "dip-to-black",
+        "duration": 1
+      }
+    },
+    {
+      "template": "quote-slide",
+      "duration": 4
+    }
   ],
-  "look": { "id": "documentary", "strength": 0.85 },
-  "effects": [ { "id": "film-grain", "params": { "strength": 7 } }, { "id": "vignette", "params": { "angle": 0.4 } } ],
   "overlays": [
-    { "template": "lower-third", "start": 4.0, "duration": 4, "params": { "title": "Ana Souza", "subtitle": "Bióloga marinha", "accent": "#e9c46a" } },
-    { "template": "location-tag", "start": 9.0, "duration": 3.2, "params": { "title": "Arraial do Cabo", "subtitle": "Brasil — 1994" } }
+    {
+      "template": "lower-third",
+      "start": 4.0,
+      "duration": 4,
+      "params": {
+        "title": "Ana Souza",
+        "subtitle": "Bióloga marinha"
+      }
+    },
+    {
+      "template": "location-tag",
+      "start": 9.0,
+      "duration": 3.2,
+      "params": {
+        "title": "Arraial do Cabo",
+        "subtitle": "Brasil — 1994"
+      }
+    }
   ],
-  "audio": { "enhance_voice": true, "music": { "src": "../media/music.wav", "volume": 0.12, "fade_out": 3 }, "loudness": -16 }
+  "audio": {
+    "enhance_voice": true,
+    "music": {
+      "src": "../media/music.wav",
+      "volume": 0.12,
+      "fade_out": 3
+    },
+    "loudness": -16
+  },
+  "style": "documental"
 }

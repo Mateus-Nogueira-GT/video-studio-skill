@@ -3,63 +3,89 @@
 <link rel="stylesheet" href="../_runtime/base.css">
 <script src="../_runtime/vs-runtime.js"></script>
 <style>
-  :root { --accent:#e9b872; --text_color:#ffffff; --panel:rgba(14,14,18,.72);
+  /* Neutral defaults; a style (library/styles) overrides every token below. */
+  :root { --ink:#F5F3EE; --paper:#12110F; --accent:#C9A46A; --line:rgba(245,243,238,.32);
+          --ease-out:cubic-bezier(.22,.61,.36,1); --ease-in-out:cubic-bezier(.65,0,.35,1); --speed:1; --radius:4px;
+          --text_color:var(--ink); --panel:rgba(16,15,13,.8);
           --u: calc(min(var(--vs-width), var(--vs-height)) / 100); }
-  .stage { position:absolute; left:7%; right:7%; top:50%; transform: translateY(-50%); display:flex; justify-content:center; }
+  html { font-synthesis: none; }
+  .stage { position:absolute; left:7%; right:7%; top:40%; transform: translateY(-50%); display:flex; justify-content:center; }
   .pos-top .stage { top:14%; transform:none; }
-  .pos-bottom .stage { top:auto; bottom:21%; transform:none; }
-  .vs-landscape .stage { left:16%; right:16%; }
-  .vs-landscape.pos-top .stage { top:8%; }
-  .vs-landscape.pos-bottom .stage { bottom:9%; }
-  .exit { width:100%; animation: out .6s cubic-bezier(.6,0,.9,.3) calc(var(--vs-duration) - .65s) forwards; }
-  .card { position:relative; padding: calc(var(--u) * 9) calc(var(--u) * 7) calc(var(--u) * 6.4); border-radius: calc(var(--u) * 2.4);
-          background: var(--panel); color: var(--text_color); box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 7) rgba(0,0,0,.35);
-          border: 1px solid rgba(255,255,255,.12); animation: cardIn 1s cubic-bezier(.16,1,.3,1) both; }
-  .vs-landscape .card { padding: calc(var(--u) * 7.5) calc(var(--u) * 8) calc(var(--u) * 5.6); }
-  .mark { position:absolute; left: calc(var(--u) * 5.4); top: calc(var(--u) * -4.6); font: 700 calc(var(--u) * 22)/1 var(--font-serif); color: var(--accent);
-          height: calc(var(--u) * 14); text-shadow: 0 calc(var(--u) * .8) calc(var(--u) * 3) rgba(0,0,0,.35);
-          animation: markIn .9s cubic-bezier(.3,1.5,.5,1) .3s both; }
-  .q { font: italic 400 calc(var(--u) * var(--qs, 5.6))/1.32 var(--font-serif); letter-spacing:.005em; text-wrap: pretty; }
-  .q .w { display:inline-block; animation: word .7s cubic-bezier(.2,.8,.2,1) both; }
-  .by { display:flex; align-items:center; gap: calc(var(--u) * 2.4); margin-top: calc(var(--u) * 4.4); }
-  .rule { width: calc(var(--u) * 8); height: max(1px, calc(var(--u) * .3)); background: var(--accent); transform-origin:left; animation: rule .8s cubic-bezier(.65,0,.35,1) both; }
-  .who { display:flex; flex-direction:column; gap: calc(var(--u) * .8); }
-  .author { font: 700 calc(var(--u) * 3.4)/1.1 var(--font-body); letter-spacing:.14em; text-transform:uppercase; animation: slide .7s cubic-bezier(.2,.9,.25,1) both; }
-  .role { font: 400 calc(var(--u) * 2.8)/1.2 var(--font-body); opacity:.7; animation: slide .7s cubic-bezier(.2,.9,.25,1) both; }
-  @keyframes cardIn { from { opacity:0; transform: translateY(6%); } to { opacity:1; transform:none; } }
-  @keyframes markIn { from { opacity:0; transform: translateY(30%) scale(.6); } to { opacity:1; transform:none; } }
-  @keyframes word { from { opacity:0; transform: translateY(.35em); filter: blur(4px); } to { opacity:1; transform:none; filter:none; } }
-  @keyframes rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes slide { from { opacity:0; transform: translateX(-12%); } to { opacity:1; transform:none; } }
-  @keyframes out { to { opacity:0; transform: translateY(-3%); filter: blur(5px); } }
+  .pos-bottom .stage { top:auto; bottom:35%; transform:none; }
+  .vs-landscape .stage { left:18%; right:18%; top:50%; }
+  .vs-landscape.pos-top .stage { top:9%; }
+  .vs-landscape.pos-bottom .stage { top:auto; bottom:10%; }
+  .exit { width:100%; animation: out calc(.5s * var(--speed)) var(--ease-in-out) calc(var(--vs-duration) - .55s * var(--speed)) forwards; }
+  .card { position:relative; padding: calc(var(--u) * 7) calc(var(--u) * 7.5) calc(var(--u) * 6.5); border-radius: var(--radius);
+          background: var(--panel); color: var(--text_color);
+          animation: cardIn calc(.8s * var(--speed)) var(--ease-out) both; }
+  .vs-landscape .card { padding: calc(var(--u) * 6) calc(var(--u) * 7) calc(var(--u) * 5.5); }
+  .mark { display:block; height: calc(var(--u) * 6); margin-bottom: calc(var(--u) * 2); font: 400 calc(var(--u) * 16)/1 var(--font-serif);
+          color: var(--accent); animation: rise calc(.7s * var(--speed)) var(--ease-out) calc(.2s * var(--speed)) both; }
+  .q { font: italic 400 calc(var(--u) * var(--qs, 6))/1.28 var(--font-serif); letter-spacing:-.005em; }
+  .ln { display:block; overflow:hidden; white-space:nowrap; padding:.1em .3em .14em; margin:-.1em -.3em -.14em; }
+  .li { display:inline-block; animation: lineIn calc(.8s * var(--speed)) var(--ease-out) both; }
+  .by { display:flex; align-items:center; gap: calc(var(--u) * 2.6); margin-top: calc(var(--u) * 5); }
+  .rule { flex:none; width: calc(var(--u) * 7); height: max(1px, calc(var(--u) * .2)); background: var(--accent); transform-origin:left;
+          animation: draw calc(.7s * var(--speed)) var(--ease-in-out) both; }
+  .who { display:flex; flex-direction:column; gap: calc(var(--u) * .9); }
+  .author { font: 600 calc(var(--u) * 2.7)/1.15 var(--font-body); letter-spacing:.12em; text-transform:uppercase;
+            animation: rise calc(.6s * var(--speed)) var(--ease-out) both; }
+  .role { font: 400 calc(var(--u) * 2.7)/1.25 var(--font-body); opacity:.66; animation: rise calc(.6s * var(--speed)) var(--ease-out) both; }
+  @keyframes cardIn { from { opacity:0; transform: translateY(calc(var(--u) * 2)); } to { opacity:1; transform:none; } }
+  @keyframes lineIn { from { opacity:0; transform: translateY(110%); } 35% { opacity:1; } to { opacity:1; transform:none; } }
+  @keyframes rise { from { opacity:0; transform: translateY(.4em); } to { opacity:1; transform:none; } }
+  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes out { to { opacity:0; transform: translateY(calc(var(--u) * -1.5)); } }
 </style>
 <script>
-  window.vsSetup = vs => {
-    const P = vs.params, D = vs.meta.duration, root = document.documentElement;
+  window.vsSetup = async vs => {
+    const P = vs.params, D = vs.meta.duration, root = document.documentElement, land = vs.meta.width > vs.meta.height;
+    // Clamp --speed so entrance + exit fit short clips.
+    const S = parseFloat(getComputedStyle(root).getPropertyValue("--speed")) || 1;
+    const sp = Math.min(S, Math.max(0.5, D / 3.5));
+    root.style.setProperty("--speed", sp.toFixed(3));
     const pos = String(P.position || "center").toLowerCase();
     root.classList.add("pos-" + (["top", "center", "bottom"].includes(pos) ? pos : "center"));
-    const text = String(P.quote || "");
-    // Size by length: short quotes big, long quotes smaller.
-    const n = text.length, land = vs.meta.width > vs.meta.height;
-    const qs = vs.clamp((land ? 64 : 64) / Math.sqrt(Math.max(n, 1)), 3.4, land ? 6.4 : 7.4);
-    root.style.setProperty("--qs", qs.toFixed(2));
-    const q = document.querySelector(".q"), words = text.split(/\s+/).filter(Boolean);
-    // Words fade in over ~1.6 s (or 35% of the clip, whichever is shorter).
-    const span = Math.min(1.6, D * 0.35), step = words.length > 1 ? span / (words.length - 1) : 0;
-    words.forEach((w, i) => {
-      const s = document.createElement("span"); s.className = "w"; s.textContent = w;
-      s.style.animationDelay = (0.45 + i * step) + "s";
-      q.appendChild(s); q.appendChild(document.createTextNode(" "));
+    const q = document.querySelector(".q");
+    const spans = String(P.quote || "").split(/\s+/).filter(Boolean).map(w => {
+      const s = document.createElement("span"); s.textContent = w;
+      q.appendChild(s); q.appendChild(document.createTextNode(" ")); return s;
     });
-    const after = 0.45 + span + 0.1;
-    document.querySelector(".rule").style.animationDelay = after + "s";
-    document.querySelector(".author").style.animationDelay = (after + 0.2) + "s";
-    document.querySelector(".role").style.animationDelay = (after + 0.32) + "s";
+    // Fit by measuring: biggest size whose quote block stays within its share of the frame.
+    await document.fonts.ready;
+    const maxH = vs.meta.height * (land ? 0.4 : 0.3);
+    let qs = land ? 5.6 : 7.4;
+    const set = () => root.style.setProperty("--qs", qs.toFixed(2));
+    set();
+    while (qs > 2.6 && (q.offsetHeight > maxH || q.scrollWidth > q.clientWidth + 1)) { qs -= 0.1; set(); }
+    // Balance: narrow the block while the line count stays the same (no lonely last word).
+    const count = () => new Set(spans.map(s => s.offsetTop)).size, n0 = count(), w0 = q.clientWidth;
+    if (n0 > 1) for (let w = w0 - 8; w > w0 * 0.55; w -= 8) { q.style.maxWidth = w + "px"; if (count() > n0) { q.style.maxWidth = (w + 8) + "px"; break; } }
+    // Group words into masked lines that rise one after the other.
+    const lines = [];
+    spans.forEach(s => {
+      const last = lines[lines.length - 1];
+      if (last && Math.abs(last.top - s.offsetTop) < 2) last.words.push(s); else lines.push({ top: s.offsetTop, words: [s] });
+    });
+    q.textContent = "";
+    const step = Math.min(0.12, 0.9 / Math.max(1, lines.length));
+    lines.forEach((l, i) => {
+      const ln = document.createElement("span"), li = document.createElement("span");
+      ln.className = "ln"; li.className = "li";
+      li.textContent = l.words.map(s => s.textContent).join(" ");
+      li.style.animationDelay = ((0.35 + i * step) * sp) + "s";
+      ln.appendChild(li); q.appendChild(ln);
+    });
+    const after = 0.35 + (lines.length - 1) * step + 0.45;
+    document.querySelector(".rule").style.animationDelay = (after * sp) + "s";
+    document.querySelector(".author").style.animationDelay = ((after + 0.12) * sp) + "s";
+    document.querySelector(".role").style.animationDelay = ((after + 0.2) * sp) + "s";
   };
 </script></head>
 <body>
   <div class="stage"><div class="exit"><div class="card">
-    <div class="mark">&ldquo;</div>
+    <span class="mark">&ldquo;</span>
     <div class="q"></div>
     <div class="by" data-show="author"><div class="rule"></div><div class="who">
       <span class="author" data-text="author">Mariana Costa</span>

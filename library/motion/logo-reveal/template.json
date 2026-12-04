@@ -2,7 +2,7 @@
   "id": "logo-reveal",
   "name": "Logo reveal",
   "kind": "scene",
-  "description": "Premium brand reveal: the logo image (or the brand name as type when no image is given) appears through a mask with a light sweep across it, a thin rule draws in and the tagline follows. Three styles: minimal (thin type tracking in), bold (heavy type slamming in behind an accent block) and glow (soft halo, light streak, pulsing glow).",
+  "description": "Restrained brand reveal: the logo image (or the brand name set in the display face when no image is given) is revealed through a mask, a hairline draws and the tagline follows; slow 3% push-in, quick fade at the end. Three styles: minimal (mask reveal, hairline), bold (a solid accent block wipes in and the heavy wordmark is revealed on it; with a logo image it becomes a solid accent bar), glow (a soft light falloff opens behind the mark, which fades and settles in; no neon, no pulse).",
   "use_when": "Brand intro or outro, sponsor slate, company or product opening, end of an ad.",
   "default_duration": 4,
   "params": {
@@ -13,8 +13,8 @@
     },
     "brand": {
       "type": "text",
-      "default": "AURORA",
-      "description": "Brand name, used when there is no logo image."
+      "default": "Aurora",
+      "description": "Brand name, used when there is no logo image. Set as typed (no forced caps)."
     },
     "tagline": {
       "type": "text",
@@ -28,22 +28,22 @@
         "bold",
         "glow"
       ],
-      "default": "glow",
-      "description": "Animation style."
+      "default": "minimal",
+      "description": "minimal | bold | glow (glow = soft light falloff behind the mark)."
     },
     "background": {
       "type": "color",
-      "default": "#07080c",
+      "default": "#0F0F0E",
       "description": "Background color."
     },
     "accent": {
       "type": "color",
-      "default": "#5ac8ff",
-      "description": "Accent color (rule, glow, bold block)."
+      "default": "#C49A6C",
+      "description": "Accent color (bold block/bar). Text on the block uses the style accent_ink (else the background color)."
     },
     "text_color": {
       "type": "color",
-      "default": "#f5f7fb",
+      "default": "#F2EFE8",
       "description": "Text color."
     },
     "show_brand": {

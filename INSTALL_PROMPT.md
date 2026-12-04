@@ -41,7 +41,8 @@ Passos:
    - fontes gratuitas: python3 scripts/vstudio.py fonts install.
 6. Rode o diagnóstico de novo e depois o teste: python3 <pasta-da-skill>/scripts/vstudio.py selftest
 7. Me diga em linguagem simples o que ficou pronto, o que ficou faltando e me dê 3 exemplos de pedidos
-   que eu já posso fazer (por exemplo: "Adicione legendas dinâmicas no vídeo da minha Área de Trabalho").
+   que eu já posso fazer (por exemplo: "Edita esse vídeo pra mim" mandando o arquivo — você vai me perguntar a
+   referência de estilo — ou "Adicione legendas dinâmicas no vídeo da minha Área de Trabalho").
 8. Se for o Claude Code, lembre-me de que posso precisar rodar /reload-skills ou reiniciar o agente.
 ```
 

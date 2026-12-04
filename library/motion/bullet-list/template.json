@@ -1,18 +1,67 @@
 {
   "id": "bullet-list",
-  "name": "Bullet list with checks",
+  "name": "Bullet list",
   "kind": "overlay",
-  "description": "Card with a title and up to 5 items that pop in one by one, each with a check mark that draws itself. Timing spreads over the duration; exits at the end.",
+  "description": "Flat card with a display title over a hairline rule and up to 5 items separated by hairlines, rising in order; each item has a thin accent check that draws (or a 01/02 number, or a dash). Timing spreads over the duration; quick fade-up exit.",
   "use_when": "Benefits, steps, what's included, agenda, recap of tips. Explainers, ads, course promos.",
   "default_duration": 6,
   "params": {
-    "title": {"type": "text", "default": "O que você vai aprender", "description": "Card title. Empty hides it."},
-    "items": {"type": "array", "default": ["Roteiro em 5 minutos", "Edição sem complicação", "Legendas automáticas", "Publicação no horário certo"], "description": "Up to 5 short items (strings). Also accepts one string separated by ';'."},
-    "accent": {"type": "color", "default": "#22d38a", "description": "Check and underline color."},
-    "text_color": {"type": "color", "default": "#ffffff", "description": "Text color."},
-    "panel": {"type": "color", "default": "rgba(14,15,20,.84)", "description": "Card background."},
-    "position": {"type": "enum", "options": ["top", "center", "bottom"], "default": "center", "description": "Vertical placement. In 16:9 the card sits on the left half."}
+    "title": {
+      "type": "text",
+      "default": "O que você vai aprender",
+      "description": "Card title. Empty hides it."
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        "Roteiro em 5 minutos",
+        "Edição sem complicação",
+        "Legendas automáticas",
+        "Publicação no horário certo"
+      ],
+      "description": "Up to 5 short items (strings). Also accepts one string separated by ';'."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C9A46A",
+      "description": "Marker color."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F5F3EE",
+      "description": "Text color."
+    },
+    "panel": {
+      "type": "color",
+      "default": "rgba(16,15,13,.8)",
+      "description": "Card background."
+    },
+    "position": {
+      "type": "enum",
+      "options": [
+        "top",
+        "center",
+        "bottom"
+      ],
+      "default": "center",
+      "description": "Vertical placement. In 16:9 the card sits on the left half."
+    },
+    "marker": {
+      "type": "enum",
+      "options": [
+        "check",
+        "number",
+        "dash"
+      ],
+      "default": "check",
+      "description": "Item marker: thin check that draws, 01/02 numbers (mono), or a short dash."
+    }
   },
-  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
   "license": "MIT"
 }

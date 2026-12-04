@@ -3,64 +3,63 @@
 <link rel="stylesheet" href="../_runtime/base.css">
 <script src="../_runtime/vs-runtime.js"></script>
 <style>
-  /* chapter-title (MIT): documentary chapter card on a film-like dark ground with grain, flicker and drawn rules. */
-  :root { --background:#0b0a09; --accent:#c9a86a; --text_color:#efe8dc;
-          --u: min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56)); }
-  .vs-portrait { --u: calc(var(--vs-width) / 68); }
-  .bg { position:absolute; inset:0; background: radial-gradient(ellipse 75% 60% at 50% 50%, color-mix(in srgb, var(--background) 80%, #8a7a66), var(--background) 75%); }
-  .leak { position:absolute; inset:-20%; opacity:0;
-          background: radial-gradient(ellipse 40% 60% at 0% 40%, rgba(255,150,70,.35), transparent 70%), radial-gradient(ellipse 30% 40% at 100% 80%, rgba(255,210,140,.18), transparent 70%);
-          animation: leak var(--vs-duration) ease-in-out forwards; }
-  @keyframes leak { 0% { opacity:0; transform: translateX(-10%); } 35% { opacity:1; } 100% { opacity:.3; transform: translateX(8%); } }
-  .weave { position:absolute; inset:0; animation: weave .5s steps(4) infinite; }
-  @keyframes weave { 0% { transform: translate(0, 0) } 25% { transform: translate(0, .09%) } 50% { transform: translate(.05%, -.06%) } 75% { transform: translate(-.04%, .05%) } }
-  .vignette { position:absolute; inset:0; background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.8) 100%); }
-  .grain { position:absolute; inset:-50%; opacity:.08; mix-blend-mode: overlay;
-           animation: grain .5s steps(6) infinite; background-size: 384px 384px; }
-  @keyframes grain { 0% { transform: translate(0,0) } 17% { transform: translate(-8%,5%) } 33% { transform: translate(6%,-7%) } 50% { transform: translate(-4%,9%) }
-                     67% { transform: translate(9%,3%) } 83% { transform: translate(-6%,-4%) } 100% { transform: translate(0,0) } }
-  .flicker { position:absolute; inset:0; background:#000; animation: flick 1.3s steps(1) infinite; }
-  @keyframes flick { 0% { opacity:.0 } 9% { opacity:.08 } 14% { opacity:.02 } 41% { opacity:.06 } 47% { opacity:0 } 73% { opacity:.1 } 78% { opacity:.03 } }
-  .scratch { position:absolute; top:0; bottom:0; width:1px; background: rgba(255,255,255,.18); animation: scratch 2.1s steps(1) infinite; }
-  @keyframes scratch { 0% { left:23%; opacity:1 } 12% { opacity:0 } 40% { left:71%; opacity:.8 } 48% { opacity:0 } 70% { left:38%; opacity:.6 } 74% { opacity:0 } }
+  /* chapter-title (MIT): documentary chapter card. Fades up from the ground color, a small chapter label,
+     a large title revealed through a mask, a hairline drawn from the center, a quiet italic subtitle. */
+  :root { --background:#0F0F0E; --accent:#C49A6C; --text_color:#F2EFE8;
+          --u: min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56));
+          --sp: var(--speed, 1);
+          --eo: var(--ease-out, cubic-bezier(.16,1,.3,1));
+          --eio: var(--ease-in-out, cubic-bezier(.65,0,.35,1));
+          --rule: color-mix(in srgb, var(--text_color) 28%, transparent);
+          --mute: color-mix(in srgb, var(--text_color) 62%, transparent); }
+  .vs-portrait { --u: calc(var(--vs-width) / 72); }
+  body { font-synthesis: none; }
+  .bg { position:absolute; inset:0; background: var(--background); overflow:hidden; }
+  .grain { position:absolute; inset:-50%; opacity:.06; mix-blend-mode: overlay; background-size: 384px 384px;
+           animation: grain .6s steps(4) infinite; }
+  @keyframes grain { 0% { transform: translate(0,0) } 25% { transform: translate(-6%,4%) } 50% { transform: translate(5%,-5%) } 75% { transform: translate(-3%,7%) } }
 
-  .card { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap: calc(var(--u) * 4.4);
-          color: var(--text_color); text-align:center; padding: 0 8%; }
-  .chapter { display:flex; align-items:center; gap: calc(var(--u) * 2.4); font: 500 calc(var(--u) * 2.9)/1 var(--font-body); letter-spacing:.42em;
-             text-transform: uppercase; color: var(--accent); }
-  .chapter span { margin-right:-.42em; opacity:0; animation: fade 1.4s ease-out forwards .3s; }
-  .rule { width: calc(var(--u) * 10); height:1px; background: var(--accent); transform: scaleX(0); animation: draw 1.2s cubic-bezier(.65,0,.35,1) forwards .2s; }
-  .rule.l { transform-origin: right; } .rule.r { transform-origin: left; }
+  .exit { position:absolute; inset:0; opacity:0;
+          animation: fin calc(.9s * var(--sp)) var(--eo) forwards,
+                     fout calc(.8s * var(--sp)) var(--eio) forwards calc(var(--vs-duration) - .8s * var(--sp));
+  }
+  @keyframes fin { to { opacity:1; } }
+  @keyframes fout { from { opacity:1; } to { opacity:0; } }
+  .push { position:absolute; inset:0; animation: push var(--vs-duration) linear forwards; }
+  @keyframes push { from { transform: scale(1); } to { transform: scale(1.03); } }
+
+  .card { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+          color: var(--text_color); text-align:center; padding: 0 9%; }
+  .chapter { font: 500 calc(var(--u) * 1.9)/1 var(--font-body); letter-spacing:.24em; margin-right:-.24em; text-transform: uppercase;
+             color: var(--accent); margin-bottom: calc(var(--u) * 3.6); opacity:0;
+             animation: up calc(1s * var(--sp)) var(--eo) forwards calc(.25s * var(--sp)); }
+  .vs-portrait .chapter { font-size: calc(var(--u) * 2.6); }
+  @keyframes up { from { opacity:0; transform: translateY(.5em); } to { opacity:1; transform:none; } }
+  .title { font: 400 calc(var(--u) * 11)/1.02 var(--font-serif); letter-spacing:-.01em; text-wrap: balance; max-width: 12em; }
+  .vs-portrait .title { font-size: calc(var(--u) * 14); }
+  .ln { display:block; overflow:hidden; padding: .1em .05em .16em; margin: -.1em -.05em -.16em; }
+  .li { display:block; transform: translateY(130%);
+        animation: rise calc(1.4s * var(--sp)) var(--eo) forwards; animation-delay: calc((.55s + var(--i) * 80ms) * var(--sp)); }
+  @keyframes rise { to { transform:none; } }
+  .long { width: calc(var(--u) * 9); height:1px; background: var(--rule); margin: calc(var(--u) * 4) 0 calc(var(--u) * 3);
+          transform: scaleX(0); animation: draw calc(1.2s * var(--sp)) var(--eio) forwards; animation-delay: calc(var(--lineAt, 1.1s) * var(--sp)); }
   @keyframes draw { to { transform: scaleX(1); } }
-  @keyframes fade { to { opacity:1; } }
-  .title { font: 400 calc(var(--u) * 13)/1.02 var(--font-serif); letter-spacing:.02em; text-wrap: balance;
-           opacity:0; animation: titleIn 2.4s cubic-bezier(.16,1,.3,1) forwards .7s; }
-  .vs-landscape .title { font-size: calc(var(--u) * 10); }
-  @keyframes titleIn { from { opacity:0; letter-spacing:.2em; filter: blur(10px); } to { opacity:1; letter-spacing:.02em; filter: blur(0); } }
-  .long { width: min(70%, calc(var(--u) * 60)); height:1px; background: color-mix(in srgb, var(--text_color) 40%, transparent); transform: scaleX(0);
-          animation: draw 1.6s cubic-bezier(.65,0,.35,1) forwards 1.3s; }
-  .subtitle { font: italic 400 calc(var(--u) * 3.6)/1.3 var(--font-serif); opacity:0; animation: sub 1.4s ease-out forwards 1.9s; }
-  .vs-landscape .subtitle { font-size: calc(var(--u) * 2.8); }
-  @keyframes sub { to { opacity:.72; } }
-  .black { position:absolute; inset:0; background:#000; opacity:1; animation: fromBlack 1s ease-out forwards, toBlack .9s ease-in forwards calc(var(--vs-duration) - .9s); }
-  @keyframes fromBlack { to { opacity:0; } }
-  @keyframes toBlack { from { opacity:0; } to { opacity:1; } }
-  .vs-measure * { animation: none !important; }
+  .subtitle { font: italic 400 calc(var(--u) * 2.8)/1.35 var(--font-serif); color: var(--mute); opacity:0;
+              animation: up calc(1.1s * var(--sp)) var(--eo) forwards; animation-delay: calc((var(--lineAt, 1.1s) + .3s) * var(--sp)); }
+  .vs-portrait .subtitle { font-size: calc(var(--u) * 3.6); }
 </style></head>
 <body>
-  <div class="weave">
-    <div class="bg"></div><div class="leak"></div>
+  <div class="bg"><div class="grain"></div></div>
+  <div class="exit"><div class="push">
     <div class="card">
-      <div class="chapter" data-show="chapter"><i class="rule l"></i><span data-text="chapter">Capítulo 2</span><i class="rule r"></i></div>
+      <div class="chapter" data-text="chapter" data-show="chapter">Capítulo 2</div>
       <div class="title" data-text="title">A virada</div>
       <div class="long" data-show="subtitle"></div>
       <div class="subtitle" data-text="subtitle" data-show="subtitle">São Paulo, 1998</div>
     </div>
-  </div>
-  <div class="scratch"></div><div class="flicker"></div><div class="vignette"></div><div class="grain"></div>
-  <div class="black"></div>
+  </div></div>
 <script>
-// Film grain: a tiny seeded noise tile rendered once to PNG (much cheaper per frame than an SVG feTurbulence image).
+// Optional film grain: a small seeded noise tile rendered once (cheap per frame). Only when grain = true.
 function vsNoiseTile(size, seed) {
   const c = document.createElement('canvas'); c.width = c.height = size;
   const g = c.getContext('2d'), d = g.createImageData(size, size);
@@ -69,13 +68,39 @@ function vsNoiseTile(size, seed) {
   g.putImageData(d, 0, 0);
   return `url(${c.toDataURL('image/png')})`;
 }
-{ const g = (window.VS_PARAMS || {}).grain; const on = g === undefined ? true : (g === true || g === 'true');
+{ const g = (window.VS_PARAMS || {}).grain; const on = g === true || g === 'true';
   document.querySelectorAll('.grain').forEach(el => { if (on) el.style.backgroundImage = vsNoiseTile(192, 7); else el.remove(); }); }
+
+// Split an element's words into masked lines (call after the font size is final).
+function vsSplitLines(el) {
+  const words = el.textContent.trim().split(/\s+/).filter(Boolean);
+  el.textContent = '';
+  const spans = words.map((w, i) => { const s = document.createElement('span'); s.textContent = w; el.appendChild(s);
+    if (i < words.length - 1) el.appendChild(document.createTextNode(' ')); return s; });
+  const lines = [];
+  spans.forEach(s => { const L = lines[lines.length - 1]; if (!L || Math.abs(L.top - s.offsetTop) > 2) lines.push({ top: s.offsetTop, items: [s] }); else L.items.push(s); });
+  el.textContent = '';
+  return lines.map((L, i) => {
+    const ln = document.createElement('span'); ln.className = 'ln';
+    const li = document.createElement('span'); li.className = 'li'; li.style.setProperty('--i', i);
+    L.items.forEach((s, k) => { li.appendChild(s); if (k < L.items.length - 1) li.appendChild(document.createTextNode(' ')); });
+    ln.appendChild(li); el.appendChild(ln); return li;
+  });
+}
 window.vsSetup = async (vs) => {
   try { await document.fonts.ready; } catch (e) {}
   const t = document.querySelector('.title');
+  const maxW = t.parentElement.clientWidth - 2;
+  t.innerHTML = t.textContent.trim().split(/\s+/).map(w => `<span style="white-space:nowrap">${w.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</span>`).join(' ');
   let fs = parseFloat(getComputedStyle(t).fontSize);
-  for (let k = 0; k < 40 && (t.scrollWidth > t.clientWidth + 1 || t.offsetHeight > vs.meta.height * 0.4); k++) { fs *= 0.95; t.style.fontSize = fs + 'px'; }
+  for (let k = 0; k < 50; k++) {
+    const wide = Array.from(t.children).some(w => w.offsetWidth > maxW);
+    if (!wide && t.offsetHeight <= vs.meta.height * 0.42) break;
+    fs *= 0.95; t.style.fontSize = fs + 'px';
+  }
+  t.textContent = t.textContent;
+  const lines = vsSplitLines(t);
+  document.documentElement.style.setProperty('--lineAt', (1.0 + lines.length * 0.08) + 's');
 };
 </script>
 </body></html>

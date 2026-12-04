@@ -1,17 +1,83 @@
 {
   "title": "Product presentation with motion graphics",
-  "output": { "preset": "youtube", "path": "../out/product-launch.mp4" },
-  "canvas": { "background": "#0b1020" },
+  "output": {
+    "preset": "youtube",
+    "path": "../out/product-launch.mp4"
+  },
+  "canvas": {
+    "background": "#0b1020"
+  },
   "clips": [
-    { "template": "title-card", "duration": 3.5, "params": { "kicker": "Lançamento", "title": "Conheça o Fluxo", "highlight": "Fluxo", "subtitle": "Suas finanças no piloto automático" },
-      "transition": "push-left" },
-    { "template": "product-showcase", "duration": 5, "params": { "image": "../media/photo2.jpg" }, "transition": "push-left" },
-    { "src": "../media/screen.mp4", "in": 0, "out": 4, "fit": "contain",
-      "effects": [ { "id": "punch-zoom", "start": 1.5, "end": 3.5, "params": { "amount": 0.35 } } ], "transition": "push-left" },
-    { "template": "feature-grid", "duration": 4.5, "transition": "push-left" },
-    { "template": "stats-slide", "duration": 4, "transition": "push-left" },
-    { "template": "end-screen", "duration": 3.5 }
+    {
+      "template": "title-card",
+      "duration": 3.5,
+      "params": {
+        "kicker": "Lançamento",
+        "title": "Conheça o Fluxo",
+        "highlight": "Fluxo",
+        "subtitle": "Suas finanças no piloto automático"
+      },
+      "transition": "push-left"
+    },
+    {
+      "template": "product-showcase",
+      "duration": 5,
+      "params": {
+        "image": "../media/photo2.jpg"
+      },
+      "transition": "push-left"
+    },
+    {
+      "src": "../media/screen.mp4",
+      "in": 0,
+      "out": 4,
+      "fit": "contain",
+      "effects": [
+        {
+          "id": "punch-zoom",
+          "start": 1.5,
+          "end": 3.5,
+          "params": {
+            "amount": 0.35
+          }
+        }
+      ],
+      "transition": "push-left"
+    },
+    {
+      "template": "feature-grid",
+      "duration": 4.5,
+      "transition": "push-left"
+    },
+    {
+      "template": "stats-slide",
+      "duration": 4,
+      "transition": "push-left"
+    },
+    {
+      "template": "end-screen",
+      "duration": 3.5
+    }
   ],
-  "overlays": [ { "template": "arrow-callout", "start": 9.0, "duration": 3, "params": { "x": 50, "y": 45, "label": "Relatórios automáticos" } } ],
-  "audio": { "auto_transition_sfx": true, "music": { "src": "../media/music.wav", "volume": 0.3, "duck": false } }
+  "overlays": [
+    {
+      "template": "arrow-callout",
+      "start": 9.0,
+      "duration": 3,
+      "params": {
+        "x": 50,
+        "y": 45,
+        "label": "Relatórios automáticos"
+      }
+    }
+  ],
+  "audio": {
+    "auto_transition_sfx": true,
+    "music": {
+      "src": "../media/music.wav",
+      "volume": 0.3,
+      "duck": false
+    }
+  },
+  "style": "comercial"
 }

@@ -2,14 +2,14 @@
   "id": "chapter-title",
   "name": "Chapter title (documentary)",
   "kind": "scene",
-  "description": "Documentary chapter card: fades up from black, a small spaced 'Capítulo 2' label with thin rules drawing out from the center, a large serif title that tracks in from blur, a long hairline and an italic subtitle. Film look: warm vignette, moving grain, light flicker, faint gate weave, occasional scratch and a slow light leak. Fades back to black at the end.",
+  "description": "Documentary chapter card: fades up from the ground color, a small spaced chapter label in the accent, a large serif title revealed line by line through a mask, a short hairline drawn from the center and a quiet italic subtitle. Flat background, optional light grain, slow 3% push-in, fades out at the end.",
   "use_when": "Chapter or act breaks in documentaries, video essays, long YouTube videos, case studies, courses.",
   "default_duration": 5,
   "params": {
     "chapter": {
       "type": "text",
       "default": "Capítulo 2",
-      "description": "Small label above the title. Empty hides it (and its rules)."
+      "description": "Small spaced label above the title. Empty hides it."
     },
     "title": {
       "type": "text",
@@ -23,23 +23,23 @@
     },
     "background": {
       "type": "color",
-      "default": "#0b0a09",
+      "default": "#0F0F0E",
       "description": "Background color."
     },
     "accent": {
       "type": "color",
-      "default": "#c9a86a",
-      "description": "Chapter label and rule color."
+      "default": "#C49A6C",
+      "description": "Chapter label color."
     },
     "text_color": {
       "type": "color",
-      "default": "#efe8dc",
+      "default": "#F2EFE8",
       "description": "Title color."
     },
     "grain": {
       "type": "boolean",
-      "default": true,
-      "description": "Animated film grain texture."
+      "default": false,
+      "description": "Very light film grain (the documental and cinema styles turn it on). Costs render time."
     }
   },
   "aspects": [

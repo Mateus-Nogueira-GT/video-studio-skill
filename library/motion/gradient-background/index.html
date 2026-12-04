@@ -3,23 +3,26 @@
 <link rel="stylesheet" href="../_runtime/base.css">
 <script src="../_runtime/vs-runtime.js"></script>
 <style>
-  /* gradient-background (MIT): calm aurora / mesh gradient that loops seamlessly over the clip duration. */
-  :root { --background:#0b0a1a; --text_color:#ffffff;
-          --u: min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56)); }
+  /* gradient-background (MIT): a calm, almost flat backdrop. Two or three very large, very soft tonal areas
+     drift slowly over the background color; the motion completes whole cycles so the clip loops seamlessly. */
+  :root { --background:#0F0F0E; --text_color:#F2EFE8; --accent:#C49A6C;
+          --u: min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56));
+          --eo: var(--ease-out, cubic-bezier(.16,1,.3,1));
+          --eio: var(--ease-in-out, cubic-bezier(.65,0,.35,1)); }
+  body { font-synthesis: none; }
   .bg { position:absolute; inset:0; background: var(--background); overflow:hidden; }
-  .blob { position:absolute; left:50%; top:50%; border-radius:50%; will-change: transform; }
-  .grain { position:absolute; inset:0; opacity:.06; mix-blend-mode: overlay; background-size: 384px 384px; }
+  .tone { position:absolute; left:50%; top:50%; border-radius:50%; will-change: transform; }
+  .grain { position:absolute; inset:0; opacity:.05; mix-blend-mode: overlay; background-size: 384px 384px; }
   .title-wrap { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap: calc(var(--u) * 2.4);
-                padding: 0 9%; text-align:center; color: var(--text_color); }
-  .title { font: 700 calc(var(--u) * 9)/1.05 var(--font-display); letter-spacing:-.03em; text-wrap: balance;
-           opacity:0; animation: in 1.6s cubic-bezier(.16,1,.3,1) forwards .3s, out .8s ease-in forwards calc(var(--vs-duration) - .9s); }
-  .vs-landscape .title { font-size: calc(var(--u) * 7); }
-  .subtitle { font: 400 calc(var(--u) * 3.2)/1.4 var(--font-body); opacity:0;
-              animation: inSub 1.6s cubic-bezier(.16,1,.3,1) forwards .7s, out .8s ease-in forwards calc(var(--vs-duration) - .9s); }
-  .vs-landscape .subtitle { font-size: calc(var(--u) * 2.6); }
-  @keyframes in { from { opacity:0; transform: translateY(12%); filter: blur(8px); } to { opacity:1; transform:none; filter: blur(0); } }
-  @keyframes inSub { from { opacity:0; transform: translateY(20%); } to { opacity:.8; transform:none; } }
-  @keyframes out { to { opacity:0; } }
+                padding: 0 10%; text-align:center; color: var(--text_color); }
+  .title { font: 500 calc(var(--u) * 7)/1.05 var(--font-display); letter-spacing:-.02em; text-wrap: balance; max-width: 14em;
+           opacity:0; animation: in calc(1.4s * var(--sp, 1)) var(--eo) forwards .3s, out .7s var(--eio) forwards calc(var(--vs-duration) - .75s); }
+  .vs-portrait .title { font-size: calc(var(--u) * 10); }
+  .subtitle { font: 400 calc(var(--u) * 2.4)/1.4 var(--font-body); color: color-mix(in srgb, var(--text_color) 62%, transparent); opacity:0;
+              animation: in calc(1.4s * var(--sp, 1)) var(--eo) forwards .6s, out .7s var(--eio) forwards calc(var(--vs-duration) - .75s); }
+  .vs-portrait .subtitle { font-size: calc(var(--u) * 3.4); }
+  @keyframes in { from { opacity:0; transform: translateY(.3em); } to { opacity:1; transform:none; } }
+  @keyframes out { from { opacity:1; } to { opacity:0; } }
 </style></head>
 <body>
   <div class="bg"></div>
@@ -28,7 +31,6 @@
     <div class="subtitle" data-text="subtitle" data-show="subtitle"></div>
   </div>
 <script>
-// Film grain: a tiny seeded noise tile rendered once to PNG (much cheaper per frame than an SVG feTurbulence image).
 function vsNoiseTile(size, seed) {
   const c = document.createElement('canvas'); c.width = c.height = size;
   const g = c.getContext('2d'), d = g.createImageData(size, size);
@@ -39,39 +41,45 @@ function vsNoiseTile(size, seed) {
 }
 window.vsSetup = async (vs) => {
   const P = vs.params, D = vs.meta.duration, W = vs.meta.width, H = vs.meta.height;
+  // The `speed` param owns --speed here, so the style's speed token is read directly for the title timing.
+  const T = (vs.meta.style && vs.meta.style.tokens) || {};
+  document.documentElement.style.setProperty('--sp', String(parseFloat(T.speed) || 1));
   let colors = P.colors;
   if (typeof colors === 'string') colors = colors.split(/[\s,;|]+/);
-  colors = (colors || []).filter(Boolean).slice(0, 6);
-  if (!colors.length) colors = ['#3a1c71', '#d76d77', '#ffaf7b', '#2b86c5'];
+  colors = (colors || []).map(c => String(c).trim()).filter(Boolean).slice(0, 4);
+  // Empty = tones derived from the background, ink and accent: a near-flat field. Given colors are softened into the background.
+  const tones = colors.length
+    ? colors.map(c => `color-mix(in srgb, ${c} 55%, var(--background))`)
+    : ['color-mix(in srgb, var(--text_color) 5%, var(--background))',
+       'color-mix(in srgb, var(--accent) 8%, var(--background))',
+       'color-mix(in srgb, #000 9%, var(--background))'];
   const speed = Math.max(0.1, parseFloat(P.speed) || 1);
-  // Whole number of turns over the clip => the last frame flows into the first (seamless loop).
-  const turns = Math.max(1, Math.round(speed * D / 8));
+  // Whole number of slow cycles over the clip => the last frame flows into the first (seamless loop).
+  const turns = Math.max(1, Math.round(speed * D / 16));
   const bg = document.querySelector('.bg');
-  const size = Math.max(W, H) * 1.05;
-  // Deterministic pseudo-random layout per blob.
+  const size = Math.max(W, H) * 1.3;
   const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
-  const blobs = colors.map((c, i) => {
-    const el = document.createElement('div'); el.className = 'blob';
-    const s = size * (0.75 + rnd(i, 1) * 0.5);
+  const items = tones.map((c, i) => {
+    const el = document.createElement('div'); el.className = 'tone';
+    const s = size * (0.8 + rnd(i, 1) * 0.35);
     el.style.width = el.style.height = s + 'px';
     el.style.marginLeft = el.style.marginTop = (-s / 2) + 'px';
-    el.style.background = `radial-gradient(closest-side, ${c}, color-mix(in srgb, ${c} 45%, transparent) 45%, transparent)`;
-    el.style.opacity = 0.9;
+    el.style.background = `radial-gradient(closest-side, ${c}, color-mix(in srgb, ${c} 50%, transparent) 50%, transparent)`;
     bg.appendChild(el);
-    return { el, ax: W * (0.22 + rnd(i, 2) * 0.2), ay: H * (0.2 + rnd(i, 3) * 0.2), p: rnd(i, 4) * Math.PI * 2, q: rnd(i, 5) * Math.PI * 2,
-             kx: turns * (1 + (i % 2)), ky: turns * (1 + ((i + 1) % 2)), dir: i % 2 ? -1 : 1 };
+    const ox = (i % 2 ? 1 : -1) * W * (0.18 + rnd(i, 2) * 0.12), oy = (i % 3 - 1) * H * 0.18;
+    return { el, ox, oy, ax: W * (0.06 + rnd(i, 3) * 0.05), ay: H * (0.05 + rnd(i, 4) * 0.05), p: rnd(i, 5) * Math.PI * 2, dir: i % 2 ? -1 : 1 };
   });
-  if (P.grain === true || P.grain === 'true') {   // optional: adds texture but costs render time
+  if (P.grain === true || P.grain === 'true') {
     const grain = document.createElement('div'); grain.className = 'grain'; bg.appendChild(grain);
     grain.style.backgroundImage = vsNoiseTile(192, 7);
   }
   const TAU = Math.PI * 2;
   vs.onSeek(t => {
-    const ph = t / D;
-    for (const b of blobs) {
-      const x = b.ax * Math.sin(TAU * b.kx * ph * b.dir + b.p);
-      const y = b.ay * Math.cos(TAU * b.ky * ph + b.q);
-      const sc = 1 + 0.12 * Math.sin(TAU * turns * ph + b.p);
+    const ph = TAU * turns * (t / D);
+    for (const b of items) {
+      const x = b.ox + b.ax * Math.sin(ph * b.dir + b.p);
+      const y = b.oy + b.ay * Math.cos(ph + b.p);
+      const sc = 1 + 0.04 * Math.sin(ph + b.p * 2);
       b.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(4)})`;
     }
   });

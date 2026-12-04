@@ -1,30 +1,25 @@
 {
   "id": "gradient-background",
-  "name": "Animated gradient background (aurora)",
+  "name": "Animated tonal background",
   "kind": "scene",
-  "description": "Calm abstract background: soft color blobs drift on closed orbits and breathe over a dark base, with an optional light film grain, like an aurora or a mesh gradient. The motion completes a whole number of cycles over the clip, so the last frame flows into the first (loops seamlessly). No text by default; optional centered title and subtitle.",
+  "description": "Calm, almost flat backdrop: two or three very large, very soft tonal areas (derived from the background, text and accent colors) drift slowly over the background color, like light moving across paper. Motion completes whole cycles over the clip, so the last frame flows into the first (loops seamlessly). No text by default; optional centered title and subtitle.",
   "use_when": "Background for text, talking-head cutouts, quotes or slides; ambient loop; neutral bed between scenes; podcast/music visual.",
   "default_duration": 10,
   "params": {
     "colors": {
       "type": "list",
-      "default": [
-        "#5b2be0",
-        "#ff5f8f",
-        "#ffb36b",
-        "#1f8fff"
-      ],
-      "description": "2-6 blob colors."
+      "default": [],
+      "description": "Optional 1-4 tone colors (softened 55% into the background). Empty = tones derived from background, text_color and accent (recommended)."
     },
     "speed": {
       "type": "number",
       "default": 1,
-      "description": "Motion speed (1 = one slow orbit about every 8 s). Rounded to whole cycles over the clip so it loops."
+      "description": "Drift speed (1 = one slow cycle about every 16 s). Rounded to whole cycles over the clip so it loops."
     },
     "background": {
       "type": "color",
-      "default": "#0b0a1a",
-      "description": "Base color behind the blobs."
+      "default": "#0F0F0E",
+      "description": "Base color (the field is mostly this color)."
     },
     "title": {
       "type": "text",
@@ -38,13 +33,18 @@
     },
     "text_color": {
       "type": "color",
-      "default": "#ffffff",
-      "description": "Text color."
+      "default": "#F2EFE8",
+      "description": "Text color; also tints one tone area."
     },
     "grain": {
       "type": "boolean",
       "default": false,
-      "description": "Animated film grain texture. Off by default: grain makes every frame slower to capture/encode (~+30% render time)."
+      "description": "Very light film grain (also hides gradient banding on dark backgrounds). Costs render time (~+30%)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Tints one tone area very slightly."
     }
   },
   "aspects": [

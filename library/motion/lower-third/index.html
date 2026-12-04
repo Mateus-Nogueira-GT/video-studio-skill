@@ -3,24 +3,45 @@
 <link rel="stylesheet" href="../_runtime/base.css">
 <script src="../_runtime/vs-runtime.js"></script>
 <style>
-  :root { --accent:#ff4d2e; --text:#ffffff; --panel:rgba(12,12,14,.86); }
-  .wrap { position:absolute; left:6%; bottom:16%; display:flex; flex-direction:column; align-items:flex-start; gap:.25em;
-          font-size: calc(var(--vs-height) * .028); }
-  .vs-landscape .wrap { font-size: calc(var(--vs-height) * .042); bottom:12%; left:5%; }
-  .bar { width:.35em; position:absolute; left:0; top:0; bottom:0; background:var(--accent); transform-origin:bottom;
-         animation: grow .45s cubic-bezier(.2,.9,.2,1) both; }
-  .box { position:relative; padding:.35em .8em .35em 1.05em; background:var(--panel); clip-path: inset(0 100% 0 0);
-         animation: wipe .55s cubic-bezier(.2,.9,.2,1) .12s both; }
-  .name { font: 800 1.35em/1.1 var(--font-display); color:var(--text); letter-spacing:.01em; }
-  .role { font: 500 .8em/1.2 var(--font-body); color:var(--text); opacity:.8; margin-top:.15em; }
-  .wrap { animation: out .4s cubic-bezier(.7,0,.8,.2) forwards calc(var(--vs-duration) - .45s); }
-  @keyframes out { to { opacity:0; transform: translateX(-6%); filter: blur(4px); } }
-  @keyframes grow { from { transform:scaleY(0) } to { transform:scaleY(1) } }
-  @keyframes wipe { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
-</style></head>
+  /* Neutral defaults; a style (library/styles) overrides every token below. */
+  :root { --ink:#F5F3EE; --paper:#12110F; --accent:#C9A46A; --line:rgba(245,243,238,.32);
+          --ease-out:cubic-bezier(.22,.61,.36,1); --ease-in-out:cubic-bezier(.65,0,.35,1); --speed:1; --radius:4px;
+          --text_color:var(--ink); --panel:rgba(16,15,13,.78); }
+  html { font-synthesis: none; }
+  .wrap { position:absolute; left:6%; bottom:16%; font-size: calc(var(--vs-height) * .028);
+          animation: out calc(.35s * var(--speed)) var(--ease-in-out) calc(var(--vs-duration) - .4s * var(--speed)) forwards; }
+  .vs-landscape .wrap { font-size: calc(var(--vs-height) * .036); bottom:11%; left:5.5%; }
+  .lt { display:flex; align-items:stretch; max-width: calc(var(--vs-width) * .82); }
+  .rule { flex:none; width: max(2px, .1em); background: var(--accent); transform-origin: top;
+          animation: grow calc(.45s * var(--speed)) var(--ease-out) both; }
+  .box { min-width:0; padding: .6em 1em .66em .85em; background: var(--panel); border-radius: 0 var(--radius) var(--radius) 0;
+         animation: wipe calc(.65s * var(--speed)) var(--ease-out) calc(.12s * var(--speed)) both; }
+  .mask { display:block; overflow:hidden; padding: .1em .2em .12em 0; margin: -.1em -.2em -.12em 0; }
+  .mask > span { display:block; animation: rise calc(.6s * var(--speed)) var(--ease-out) both; }
+  .name { font: 600 1.45em/1.12 var(--font-display); color: var(--text_color); letter-spacing:-.005em; white-space:nowrap; }
+  .name > span { animation-delay: calc(.26s * var(--speed)); }
+  .role { margin-top:.3em; font: 500 .8em/1.25 var(--font-body); color: var(--text_color); opacity:.72; letter-spacing:.01em; }
+  .role > span { animation-delay: calc(.33s * var(--speed)); }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes rise { from { opacity:0; transform: translateY(110%); } to { opacity:1; transform:none; } }
+  @keyframes out { to { opacity:0; transform: translateX(-.5em); } }
+</style>
+<script>
+  window.vsSetup = async vs => {
+    // Clamp --speed so entrance + exit fit short clips.
+    const root = document.documentElement;
+    const S = parseFloat(getComputedStyle(root).getPropertyValue("--speed")) || 1;
+    root.style.setProperty("--speed", Math.min(S, Math.max(0.5, vs.meta.duration / 3)).toFixed(3));
+    // Long names: shrink to fit the width instead of overflowing.
+    await document.fonts.ready;
+    const n = document.querySelector(".name"), lt = document.querySelector(".lt"), max = vs.meta.width * 0.82;
+    if (lt.scrollWidth > max) n.style.fontSize = (1.45 * (max - (lt.scrollWidth - n.scrollWidth)) / n.scrollWidth) + "em";
+  };
+</script></head>
 <body>
-  <div class="wrap"><div class="box"><div class="bar"></div>
-    <div class="name" data-text="title">Maria Silva</div>
-    <div class="role" data-text="subtitle" data-show="subtitle">Diretora de Produto</div>
-  </div></div>
+  <div class="wrap"><div class="lt"><div class="rule"></div><div class="box">
+    <div class="name mask"><span data-text="title">Maria Silva</span></div>
+    <div class="role mask" data-show="subtitle"><span data-text="subtitle">Diretora de Produto</span></div>
+  </div></div></div>
 </body></html>

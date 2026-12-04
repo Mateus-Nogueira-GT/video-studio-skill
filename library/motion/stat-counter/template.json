@@ -2,22 +2,81 @@
   "id": "stat-counter",
   "name": "Stat counter",
   "kind": "overlay",
-  "description": "Big number that counts from `from` to `to` with expo easing, prefix/suffix (R$, %, +, mil), an accent bar and a label. Lands with a small bump; exits at the end.",
+  "description": "Large display number that rises out of a mask and counts from `from` to `to` with a soft ease-out (fixed width, so it never jitters), accent prefix/suffix (R$, %, +, mil), a short accent rule and a label. Quick fade-up exit. Dark style text sits on a paper plate.",
   "use_when": "Highlight a metric or result: revenue, students, percentage growth, followers, savings. Ads, case studies, YouTube intros.",
   "default_duration": 4,
   "params": {
-    "from": {"type": "number", "default": 0, "description": "Start value."},
-    "to": {"type": "number", "default": 12500, "description": "Final value (shown exactly at the end of the count)."},
-    "decimals": {"type": "number", "default": 0, "description": "Decimal places (0-3)."},
-    "prefix": {"type": "text", "default": "", "description": "Text before the number, e.g. 'R$' or '+'. Empty hides it."},
-    "suffix": {"type": "text", "default": "+", "description": "Text after the number, e.g. '%', '+', 'mil'. Empty hides it."},
-    "label": {"type": "text", "default": "alunos formados", "description": "Caption under the number. Empty hides it."},
-    "count_duration": {"type": "number", "default": 2.2, "description": "Seconds the count takes (capped to fit the duration)."},
-    "locale": {"type": "text", "default": "pt-BR", "description": "Number formatting locale (thousands/decimal separators)."},
-    "accent": {"type": "color", "default": "#ffd23f", "description": "Prefix/suffix and bar color."},
-    "text_color": {"type": "color", "default": "#ffffff", "description": "Number and label color."},
-    "position": {"type": "enum", "options": ["top", "center", "bottom"], "default": "center", "description": "Vertical placement."}
+    "from": {
+      "type": "number",
+      "default": 0,
+      "description": "Start value."
+    },
+    "to": {
+      "type": "number",
+      "default": 12500,
+      "description": "Final value (shown exactly at the end of the count)."
+    },
+    "decimals": {
+      "type": "number",
+      "default": 0,
+      "description": "Decimal places (0-3)."
+    },
+    "prefix": {
+      "type": "text",
+      "default": "",
+      "description": "Text before the number, e.g. 'R$' or '+'. Empty hides it."
+    },
+    "suffix": {
+      "type": "text",
+      "default": "+",
+      "description": "Text after the number, e.g. '%', '+', 'mil'. Empty hides it."
+    },
+    "label": {
+      "type": "text",
+      "default": "alunos formados",
+      "description": "Caption under the number. Empty hides it."
+    },
+    "count_duration": {
+      "type": "number",
+      "default": 2.2,
+      "description": "Seconds the count takes (capped to fit the duration)."
+    },
+    "locale": {
+      "type": "text",
+      "default": "pt-BR",
+      "description": "Number formatting locale (thousands/decimal separators)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C9A46A",
+      "description": "Prefix/suffix and rule color."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F5F3EE",
+      "description": "Number and label color."
+    },
+    "position": {
+      "type": "enum",
+      "options": [
+        "top",
+        "center",
+        "bottom"
+      ],
+      "default": "center",
+      "description": "Vertical placement."
+    },
+    "panel": {
+      "type": "color",
+      "default": "",
+      "description": "Plate behind the block when the text color is dark (e.g. editorial). Empty = the style paper color."
+    }
   },
-  "aspects": ["9:16", "16:9", "1:1", "4:5"],
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
   "license": "MIT"
 }

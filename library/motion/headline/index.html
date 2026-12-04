@@ -3,73 +3,128 @@
 <link rel="stylesheet" href="../_runtime/base.css">
 <script src="../_runtime/vs-runtime.js"></script>
 <style>
-  :root { --accent:#ffe14d; --text_color:#ffffff; --highlight_text:#111111;
+  /* Neutral defaults; a style (library/styles) overrides every token below. */
+  :root { --ink:#F5F3EE; --paper:#12110F; --accent:#C9A46A; --accent-ink:#12110F; --line:rgba(245,243,238,.32);
+          --ease-out:cubic-bezier(.22,.61,.36,1); --ease-in-out:cubic-bezier(.65,0,.35,1); --speed:1; --radius:4px;
+          --text_color:var(--ink); --highlight_text:var(--accent-ink); --plate:var(--paper);
           --u: calc(min(var(--vs-width), var(--vs-height)) / 100); }
-  .stage { position:absolute; left:7%; right:7%; top:50%; transform:translateY(-50%); display:flex; justify-content:center; }
+  html { font-synthesis: none; }
+  /* Vertical: the block lives between 14% and 65% of the height. */
+  .stage { position:absolute; left:8%; right:8%; top:40%; transform:translateY(-50%); display:flex; justify-content:center; }
   .pos-top .stage { top:14%; transform:none; }
-  .pos-bottom .stage { top:auto; bottom:21%; transform:none; }
-  .vs-landscape .stage { left:10%; right:10%; }
-  .vs-landscape.pos-top .stage { top:9%; }
-  .vs-landscape.pos-bottom .stage { bottom:11%; }
-  .exit { animation: out .4s cubic-bezier(.6,0,.9,.3) calc(var(--vs-duration) - .42s) forwards; }
-  .push { animation: push var(--vs-duration) cubic-bezier(.25,.6,.4,1) both; }
-  .h { text-align:center; color: var(--text_color); font: 400 calc(var(--u) * var(--fs, 13))/1.02 var(--font-impact);
-       letter-spacing:.005em; text-wrap: balance;
-       text-shadow: 0 calc(var(--u) * .5) 0 rgba(0,0,0,.35), 0 calc(var(--u) * 1) calc(var(--u) * 4) rgba(0,0,0,.55); }
-  .upper .h { text-transform: uppercase; }
-  .w { display:inline-block; margin: 0 .12em; will-change: transform, filter;
-       animation: slam .5s cubic-bezier(.16,1,.3,1) both; }
+  .pos-bottom .stage { top:auto; bottom:35%; transform:none; }
+  .vs-landscape .stage { left:12%; right:12%; top:50%; }
+  .vs-landscape.pos-top .stage { top:10%; }
+  .vs-landscape.pos-bottom .stage { top:auto; bottom:12%; }
+  .exit { animation: out calc(.4s * var(--speed)) var(--ease-in-out) calc(var(--vs-duration) - .42s * var(--speed)) forwards; }
+  .h { text-align:center; color: var(--text_color); font: 600 calc(var(--u) * var(--fs, 10))/1.06 var(--font-display);
+       letter-spacing:-.012em; text-shadow: 0 .04em .2em rgba(0,0,0,.45); }
+  .upper .h { text-transform: uppercase; letter-spacing:.01em; }
+  .w { display:inline-block; position:relative; }
+  /* Line mask: each line rises out of its own clip. Padding keeps accents and descenders inside the mask. */
+  .ln { display:block; overflow:hidden; white-space:nowrap; padding:.14em .4em .16em; margin:-.14em -.4em -.16em; }
+  .li { display:inline-block; animation: lineIn calc(.75s * var(--speed)) var(--ease-out) both; }
+  .plated .h { text-shadow:none; }
+  .plated .li { background: var(--plate); padding: .02em .22em .06em; }
   .w.hl { color: var(--accent); }
-  .marker .w.hl { color: var(--highlight_text); text-shadow:none; position:relative; z-index:0; padding: 0 .1em; }
-  .marker .w.hl::before { content:""; position:absolute; z-index:-1; left:-.02em; right:-.02em; top:.06em; bottom:.02em;
-       background: var(--accent); border-radius:.08em; transform-origin:left; transform: skewX(-6deg) scaleX(0);
-       box-shadow: 0 calc(var(--u) * .8) calc(var(--u) * 3) rgba(0,0,0,.35);
-       animation: mark .35s cubic-bezier(.2,.9,.25,1) both; animation-delay: inherit; }
-  @keyframes slam {
-    0% { opacity:0; transform: scale(2.6) translateY(-6%); filter: blur(14px); }
-    40% { opacity:1; }
-    70% { transform: scale(.94); filter: blur(0); }
-    100% { opacity:1; transform: scale(1); filter: blur(0); }
-  }
-  @keyframes mark { to { transform: skewX(-6deg) scaleX(1); } }
-  @keyframes push { from { transform: scale(1); } to { transform: scale(1.05); } }
-  @keyframes out { to { opacity:0; transform: scale(1.15); filter: blur(10px); } }
+  .hl-underline .w.hl { color: inherit; }
+  .hl-underline .w.hl::after { content:""; position:absolute; left:.02em; right:.02em; bottom:.02em; height:max(2px, .06em);
+       background: var(--accent); transform-origin:left; transform: scaleX(0);
+       animation: draw calc(.5s * var(--speed)) var(--ease-out) both; animation-delay: inherit; }
+  .hl-marker .w.hl { color: var(--highlight_text); text-shadow:none; z-index:0;
+       animation: hlText calc(.45s * var(--speed)) var(--ease-out) both; }
+  .hl-marker .w.hl::before { content:""; position:absolute; z-index:-1; left:-.08em; right:-.08em; top:.08em; bottom:.04em;
+       background: var(--accent); border-radius: calc(var(--radius) * .5); transform-origin:left; transform: scaleX(0);
+       animation: draw calc(.45s * var(--speed)) var(--ease-out) both; animation-delay: inherit; }
+  @keyframes lineIn { from { opacity:0; transform: translateY(115%); } 30% { opacity:1; } to { opacity:1; transform:none; } }
+  @keyframes hlText { from { color: var(--text_color); } to { color: var(--highlight_text); } }
+  @keyframes draw { to { transform: scaleX(1); } }
+  @keyframes out { to { opacity:0; transform: translateY(-1.5%); } }
 </style>
 <script>
+  // Shared taste helper (each template is self-contained, so it is repeated in each one):
+  // clamps --speed so entrance + exit fit short clips, and puts dark text on a light plate over footage.
+  function vsTaste(vs, probeVar) {
+    const root = document.documentElement, P = vs.params;
+    const S = parseFloat(getComputedStyle(root).getPropertyValue("--speed")) || 1;
+    const sp = Math.min(S, Math.max(0.5, vs.meta.duration / 3));
+    root.style.setProperty("--speed", sp.toFixed(3));
+    const probe = document.createElement("i"); probe.style.display = "none"; document.body.appendChild(probe);
+    const lum = css => {
+      probe.style.color = "#fff"; probe.style.color = css;
+      const [r, g, b] = (getComputedStyle(probe).color.match(/[\d.]+/g) || [255, 255, 255]).slice(0, 3)
+        .map(v => { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const dark = lum(`var(${probeVar || "--text_color"})`) < 0.3;
+    if (dark) {
+      const plate = [P.panel, "var(--paper)", "#F3F0E8"].find(c => c && lum(c) > 0.5);
+      root.style.setProperty("--plate", plate);
+      root.classList.add("plated");
+    }
+    probe.remove();
+    return { sp, dark };
+  }
+
   window.vsSetup = async vs => {
-    const P = vs.params, D = vs.meta.duration, root = document.documentElement;
+    const P = vs.params, root = document.documentElement, portrait = vs.meta.width < vs.meta.height;
+    const { sp } = vsTaste(vs);
     const pos = String(P.position || "center").toLowerCase();
     root.classList.add("pos-" + (["top", "center", "bottom"].includes(pos) ? pos : "center"));
-    if (P.uppercase !== false && P.uppercase !== "false") root.classList.add("upper");
-    if (String(P.highlight_style || "marker") === "marker") root.classList.add("marker");
+    if (P.uppercase === true || P.uppercase === "true") root.classList.add("upper");
+    const hs = String(P.highlight_style || "underline");
+    root.classList.add("hl-" + (["marker", "color", "underline"].includes(hs) ? hs : "underline"));
     const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\p{L}\p{N}]/gu, "");
     const hl = new Set(String(P.highlight || "").split(/[\s,]+/).map(norm).filter(Boolean));
     const words = String(P.text || "").split(/\s+/).filter(Boolean);
     const h = document.querySelector(".h");
-    // Words land within the first ~45% of the clip (max 1.6 s), like a hook.
-    const step = words.length > 1 ? Math.min(0.2, Math.min(1.6, D * 0.45) / (words.length - 1)) : 0;
-    words.forEach((w, i) => {
+    const spans = words.map(w => {
       const s = document.createElement("span");
       s.className = "w" + (hl.has(norm(w)) ? " hl" : "");
       s.textContent = w;
-      s.style.animationDelay = (0.08 + i * step) + "s";
-      h.appendChild(s);
-      h.appendChild(document.createTextNode(" "));
+      h.appendChild(s); h.appendChild(document.createTextNode(" "));
+      return s;
     });
-    // Fit: shrink until the block is no taller than the allowed share of the frame.
-    // (offset* sizes ignore transforms, so the words' entrance scale does not skew the measure.)
+    // Fit at the final state (no animation classes yet): shrink until the block fits its share of the frame.
     await document.fonts.ready;
-    const maxH = vs.meta.height * (vs.meta.width < vs.meta.height ? 0.36 : 0.5);
-    const maxW = h.parentElement.parentElement.parentElement.clientWidth;
-    let fs = Number(P.size) || (vs.meta.width < vs.meta.height ? 14 : 13);
-    root.style.setProperty("--fs", fs);
-    const spans = [...h.querySelectorAll(".w")];
-    const tooBig = () => h.offsetHeight > maxH || spans.some(s => s.offsetWidth > maxW);
-    while (fs > 4 && tooBig()) {
-      fs -= 0.5; root.style.setProperty("--fs", fs);
+    const maxH = vs.meta.height * (portrait ? 0.34 : 0.5);
+    const stageW = document.querySelector(".stage").clientWidth, plated = root.classList.contains("plated");
+    const maxW0 = () => stageW - (plated ? parseFloat(getComputedStyle(h).fontSize) * 0.5 : 0);
+    let fs = Number(P.size) || (portrait ? 12.5 : 9);
+    const set = () => root.style.setProperty("--fs", fs);
+    set();
+    const tooBig = () => { const mw = maxW0(); h.style.maxWidth = mw + "px"; return h.offsetHeight > maxH || h.scrollWidth > mw + 1 || spans.some(s => s.offsetWidth > mw); };
+    while (fs > 3 && tooBig()) { fs -= 0.25; set(); }
+    // Balance: narrow the block while the line count stays the same (avoids a lonely last word).
+    const lines0 = new Set(spans.map(s => s.offsetTop)).size;
+    if (lines0 > 1) {
+      const maxW = maxW0();
+      let w = maxW;
+      h.style.maxWidth = w + "px";
+      while (w > maxW * 0.5) {
+        h.style.maxWidth = (w - 8) + "px";
+        if (new Set(spans.map(s => s.offsetTop)).size > lines0) { h.style.maxWidth = w + "px"; break; }
+        w -= 8;
+      }
     }
+    // Group words into masked lines.
+    const lines = [];
+    spans.forEach(s => {
+      const last = lines[lines.length - 1];
+      if (last && Math.abs(last.top - s.offsetTop) < 2) last.words.push(s); else lines.push({ top: s.offsetTop, words: [s] });
+    });
+    h.textContent = "";
+    lines.forEach((l, i) => {
+      const ln = document.createElement("span"), li = document.createElement("span");
+      ln.className = "ln"; li.className = "li";
+      const d = (0.1 + i * 0.07) * sp;
+      li.style.animationDelay = d + "s";
+      l.words.forEach((s, j) => { if (j) li.appendChild(document.createTextNode(" ")); li.appendChild(s);
+        if (s.classList.contains("hl")) s.style.animationDelay = (d + 0.38 * sp) + "s"; });
+      ln.appendChild(li); h.appendChild(ln);
+    });
   };
 </script></head>
 <body>
-  <div class="stage"><div class="exit"><div class="push"><div class="h"></div></div></div></div>
+  <div class="stage"><div class="exit"><div class="h"></div></div></div>
 </body></html>

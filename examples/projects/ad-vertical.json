@@ -41,7 +41,6 @@
       "fit": "cover"
     }
   ],
-  "look": "clean-commercial",
   "overlays": [
     {
       "template": "headline",
@@ -50,7 +49,6 @@
       "params": {
         "text": "Pare de perder vendas",
         "highlight": "vendas",
-        "accent": "#ffd400",
         "position": "top"
       }
     },
@@ -89,11 +87,7 @@
     }
   ],
   "captions": {
-    "style": "highlight-box",
-    "source": "../media/talk.words.json",
-    "params": {
-      "box_color": "#ff3d6e"
-    }
+    "source": "../media/talk.words.json"
   },
   "audio": {
     "auto_transition_sfx": true,
@@ -115,5 +109,9 @@
         "at": 9.7
       }
     ]
+  },
+  "style": {
+    "id": "comercial",
+    "accent": "#FF3D6E"
   }
 }

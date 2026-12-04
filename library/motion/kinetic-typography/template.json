@@ -2,9 +2,9 @@
   "id": "kinetic-typography",
   "name": "Kinetic typography (phrase sequence)",
   "kind": "scene",
-  "description": "A sequence of short, heavy uppercase phrases spread evenly across the duration. Each phrase gets its own full-frame color panel that wipes over the previous one, and enters with a different but coherent move (slam, skewed slide, spin-up, letter drop, zoom-out). Wrap a word in *asterisks* to highlight it with an underline.",
-  "use_when": "Brand manifesto, ad hook, opening of a Reels/TikTok, launch teaser, list of promises. 2-6 phrases of 1-5 words work best (~1 s per phrase minimum).",
-  "default_duration": 6,
+  "description": "A sequence of short phrases spread evenly across the duration on one flat background. Each phrase rises word by word through a mask, holds with a slow 3% push-in, and leaves upward through the same mask just before the next one; the last one fades out. Wrap a word in *asterisks* to set it in the accent color. Set as typed (sentence case) unless uppercase is on.",
+  "use_when": "Brand manifesto, ad hook, opening of a Reels/TikTok, launch teaser, list of promises. 2-6 phrases of 1-5 words work best (about 1.6-2 s per phrase so each one can hold).",
+  "default_duration": 9,
   "params": {
     "lines": {
       "type": "list",
@@ -19,28 +19,33 @@
     },
     "background": {
       "type": "color",
-      "default": "#111114",
-      "description": "Color of the 1st, 4th... panels (and text on accent panels)."
+      "default": "#0F0F0E",
+      "description": "Background color."
     },
     "accent": {
       "type": "color",
-      "default": "#ffd60a",
-      "description": "Color of the 2nd, 5th... panels and of highlights on dark panels."
+      "default": "#C49A6C",
+      "description": "Color of *highlighted* words."
     },
     "accent2": {
       "type": "color",
-      "default": "#ff3b30",
-      "description": "Color of the 3rd, 6th... panels."
+      "default": "#6E5A3A",
+      "description": "Not used by the current design (kept so older projects still validate)."
     },
     "text_color": {
       "type": "color",
-      "default": "#ffffff",
-      "description": "Text color on dark/red panels."
+      "default": "#F2EFE8",
+      "description": "Text color."
     },
     "show_counter": {
       "type": "boolean",
       "default": false,
-      "description": "Show the '01 / 03' counter and progress ticks (presentation style)."
+      "description": "Show a small 01 / 05 counter and a thin progress line."
+    },
+    "uppercase": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set the phrases in capitals (off by default)."
     }
   },
   "aspects": [

@@ -3,58 +3,61 @@
 <link rel="stylesheet" href="../_runtime/base.css">
 <script src="../_runtime/vs-runtime.js"></script>
 <style>
-  /* quote-slide (MIT): editorial full-screen quote, word-by-word reveal, highlighted word, slow push-in. */
-  :root { --background:#14110d; --accent:#e2a64a; --text_color:#f3ebdd;
-          --u: min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56)); }
-  .bg { position:absolute; inset:0; background:
-          radial-gradient(ellipse 80% 60% at 50% 45%, color-mix(in srgb, var(--background) 82%, #fff), var(--background) 70%),
-          var(--background); }
-  .vignette { position:absolute; inset:0; background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.55)); }
-  .grain { position:absolute; inset:-40%; opacity:.07; mix-blend-mode: overlay;
-           animation: grain .7s steps(5) infinite; background-size: 384px 384px; }
-  @keyframes grain { 0% { transform: translate(0,0) } 25% { transform: translate(-6%,3%) } 50% { transform: translate(4%,-5%) } 75% { transform: translate(-2%,6%) } 100% { transform: translate(0,0) } }
+  /* quote-slide (MIT): editorial pull-quote. A small accent quotation mark, the quote revealed line by line
+     through a mask, the highlighted words in the accent, then a thin rule and the attribution. Slow push-in. */
+  :root { --background:#0F0F0E; --accent:#C49A6C; --text_color:#F2EFE8;
+          --u: min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56));
+          --sp: var(--speed, 1);
+          --eo: var(--ease-out, cubic-bezier(.16,1,.3,1));
+          --eio: var(--ease-in-out, cubic-bezier(.65,0,.35,1));
+          --rule: color-mix(in srgb, var(--text_color) 28%, transparent);
+          --mute: color-mix(in srgb, var(--text_color) 62%, transparent); }
+  .vs-portrait { --u: calc(var(--vs-width) / 72); }
+  body { font-synthesis: none; }
+  .bg { position:absolute; inset:0; background: var(--background); overflow:hidden; }
+  .grain { position:absolute; inset:-50%; opacity:.055; mix-blend-mode: overlay; background-size: 384px 384px;
+           animation: grain .6s steps(4) infinite; }
+  @keyframes grain { 0% { transform: translate(0,0) } 25% { transform: translate(-6%,4%) } 50% { transform: translate(5%,-5%) } 75% { transform: translate(-3%,7%) } }
 
-  .push { position:absolute; inset:0; animation: push var(--vs-duration) linear forwards; }
-  @keyframes push { from { transform: scale(1); } to { transform: scale(1.07); } }
-  .fade { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-          animation: out .9s ease-in forwards calc(var(--vs-duration) - 1s); }
+  .exit { position:absolute; inset:0; animation: out calc(.7s * var(--sp)) var(--eio) forwards;
+          animation-delay: calc(var(--vs-duration) - .7s * var(--sp) - .05s); }
   @keyframes out { to { opacity:0; } }
-  .block { position:relative; width: 82%; color: var(--text_color); display:flex; flex-direction:column; gap: calc(var(--u) * 5); }
-  .vs-landscape .block { width: 72%; }
-  .mark { position:absolute; left: -.06em; top: -.52em; font: 400 calc(var(--u) * 30)/1 var(--font-serif); color: var(--accent); opacity:0;
-          animation: markIn 1.6s cubic-bezier(.16,1,.3,1) forwards .1s; pointer-events:none; }
-  .vs-landscape .mark { font-size: calc(var(--u) * 22); left: -.42em; top: -.4em; }
-  @keyframes markIn { from { opacity:0; transform: translateY(-10%); } to { opacity:.22; transform:none; } }
-  .quote { position:relative; font: 400 calc(var(--u) * 7.4)/1.22 var(--font-serif); letter-spacing:-.01em; text-wrap: pretty; }
-  .vs-landscape .quote { font-size: calc(var(--u) * 5.4); }
-  .vs-portrait .quote { font-size: calc(var(--u) * 11); }
-  .vs-square .quote { font-size: calc(var(--u) * 8.6); }
-  .vs-portrait .author { font-size: calc(var(--u) * 3.6); } .vs-portrait .role { font-size: calc(var(--u) * 3.8); }
-  .vs-portrait .mark { font-size: calc(var(--u) * 40); }
-  .w { display:inline-block; opacity:0; animation: wIn 1s cubic-bezier(.16,1,.3,1) forwards; animation-delay: var(--d); }
-  @keyframes wIn { from { opacity:0; transform: translateY(.25em); filter: blur(4px); } to { opacity:1; transform:none; filter: blur(0); } }
-  .hl { position:relative; font-style: italic; color: var(--accent); }
-  .hl::after { content:""; position:absolute; left:-.04em; right:-.04em; bottom:-.04em; height:.07em; background: var(--accent);
-               transform: scaleX(0); transform-origin:left; animation: line .8s cubic-bezier(.65,0,.35,1) forwards; animation-delay: var(--hd); }
-  @keyframes line { to { transform: scaleX(1); } }
-  .by { display:flex; align-items:center; gap: calc(var(--u) * 2.4); opacity:0; animation: byIn 1.2s cubic-bezier(.16,1,.3,1) forwards; animation-delay: var(--byd, 2.4s); }
-  @keyframes byIn { from { opacity:0; transform: translateY(30%); } to { opacity:1; transform:none; } }
-  .by i { display:block; width: calc(var(--u) * 7); height: max(1.5px, calc(var(--u) * .2)); background: var(--accent); }
-  .by .who { display:flex; flex-direction:column; gap:.3em; }
-  .author { font: 600 calc(var(--u) * 2.8)/1.1 var(--font-body); letter-spacing:.24em; text-transform: uppercase; }
-  .role { font: italic 400 calc(var(--u) * 2.8)/1.2 var(--font-serif); opacity:.65; }
-  .vs-landscape .author { font-size: calc(var(--u) * 2.1); } .vs-landscape .role { font-size: calc(var(--u) * 2.2); }
+  .push { position:absolute; inset:0; display:flex; align-items:center; padding: 0 12%;
+          transform-origin: 40% 50%; animation: push var(--vs-duration) linear forwards; }
+  .vs-portrait .push { padding: 0 10%; }
+  @keyframes push { from { transform: scale(1); } to { transform: scale(1.03); } }
+  .block { width:100%; color: var(--text_color); display:flex; flex-direction:column; align-items:flex-start; }
+  .mark { font: 400 calc(var(--u) * 10)/.7 var(--font-serif); color: var(--accent); height: .42em; margin-bottom: calc(var(--u) * 2.2);
+          opacity:0; animation: fade calc(1s * var(--sp)) var(--eo) forwards calc(.15s * var(--sp)); }
+  @keyframes fade { to { opacity:1; } }
+  .quote { font: 400 calc(var(--u) * 6)/1.16 var(--font-serif); letter-spacing:-.012em; text-wrap: pretty; max-width: 22em; }
+  .vs-portrait .quote { font-size: calc(var(--u) * 8); }
+  .vs-portrait .mark { font-size: calc(var(--u) * 13); }
+  .quote .hl { color: var(--accent); font-style: italic; }
+  .ln { display:block; overflow:hidden; padding: .1em 0 .16em; margin: -.1em 0 -.16em; }
+  .li { display:block; transform: translateY(130%);
+        animation: rise calc(1.2s * var(--sp)) var(--eo) forwards; animation-delay: calc((.4s + var(--i) * var(--step, 90ms)) * var(--sp)); }
+  @keyframes rise { to { transform:none; } }
+  .by { display:flex; flex-direction:column; gap: calc(var(--u) * 1.6); margin-top: calc(var(--u) * 5); }
+  .by i { display:block; width: calc(var(--u) * 5); height:1px; background: var(--rule); transform-origin:left; transform: scaleX(0);
+          animation: draw calc(.9s * var(--sp)) var(--eio) forwards; animation-delay: calc(var(--byd, 2s) * var(--sp)); }
+  @keyframes draw { to { transform: scaleX(1); } }
+  .who { display:flex; flex-direction:column; gap: .35em; opacity:0;
+         animation: up calc(1s * var(--sp)) var(--eo) forwards; animation-delay: calc((var(--byd, 2s) + .2s) * var(--sp)); }
+  @keyframes up { from { opacity:0; transform: translateY(.4em); } to { opacity:1; transform:none; } }
+  .author { font: 500 calc(var(--u) * 2.1)/1.2 var(--font-body); letter-spacing:.01em; }
+  .role { font: 400 calc(var(--u) * 2)/1.2 var(--font-body); color: var(--mute); }
+  .vs-portrait .author { font-size: calc(var(--u) * 2.9); } .vs-portrait .role { font-size: calc(var(--u) * 2.7); }
 </style></head>
 <body>
-  <div class="bg"></div>
-  <div class="push"><div class="fade"><div class="block">
+  <div class="bg"><div class="grain"></div></div>
+  <div class="exit"><div class="push"><div class="block">
     <div class="mark">“</div>
     <div class="quote" data-text="quote">A simplicidade é o último grau de sofisticação.</div>
     <div class="by"><i></i><div class="who"><span class="author" data-text="author" data-show="author">Autor Desconhecido</span><span class="role" data-text="role" data-show="role">Ensaísta</span></div></div>
   </div></div></div>
-  <div class="vignette"></div><div class="grain"></div>
 <script>
-// Film grain: a tiny seeded noise tile rendered once to PNG (much cheaper per frame than an SVG feTurbulence image).
+// Optional film grain: a small seeded noise tile rendered once (cheap per frame). Only when grain = true.
 function vsNoiseTile(size, seed) {
   const c = document.createElement('canvas'); c.width = c.height = size;
   const g = c.getContext('2d'), d = g.createImageData(size, size);
@@ -63,31 +66,40 @@ function vsNoiseTile(size, seed) {
   g.putImageData(d, 0, 0);
   return `url(${c.toDataURL('image/png')})`;
 }
-{ const g = (window.VS_PARAMS || {}).grain; const on = g === undefined ? false : (g === true || g === 'true');
+{ const g = (window.VS_PARAMS || {}).grain; const on = g === true || g === 'true';
   document.querySelectorAll('.grain').forEach(el => { if (on) el.style.backgroundImage = vsNoiseTile(192, 7); else el.remove(); }); }
+
 window.vsSetup = async (vs) => {
   const q = document.querySelector('.quote');
   const D = vs.meta.duration;
   const hl = String(vs.params.highlight || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
   const norm = s => s.toLowerCase().replace(/[“”"'.,!?;:…()«»*]/g, '');
-  const words = q.textContent.trim().split(/\s+/);
+  const raw = q.textContent.trim().split(/\s+/);
   q.textContent = '';
-  // Words appear over ~45% of the clip (between 0.12 s and 0.2 s apart).
-  const gap = Math.min(0.2, Math.max(0.07, (D * 0.45) / Math.max(1, words.length)));
-  let last = 0, hlEnd = 0;
-  words.forEach((raw, i) => {
-    const marked = /^\*.*\*[.,!?;:…]*$/.test(raw);
-    const txt = raw.replace(/\*/g, '');
-    const s = document.createElement('span'); s.className = 'w'; s.textContent = txt;
-    const d = 0.5 + i * gap; s.style.setProperty('--d', d + 's'); last = d;
-    if (marked || (hl.length && hl.includes(norm(txt)))) { s.classList.add('hl'); s.style.setProperty('--hd', (d + 0.5) + 's'); hlEnd = d + 0.5; }
-    q.appendChild(s);
-    if (i < words.length - 1) q.appendChild(document.createTextNode(' '));
+  const spans = raw.map((w, i) => {
+    const marked = /^\*.*\*[.,!?;:…]*$/.test(w);
+    const s = document.createElement('span'); s.textContent = w.replace(/\*/g, '');
+    if (marked || (hl.length && hl.includes(norm(s.textContent)))) s.className = 'hl';
+    q.appendChild(s); if (i < raw.length - 1) q.appendChild(document.createTextNode(' '));
+    return s;
   });
-  document.documentElement.style.setProperty('--byd', Math.min(D - 1.6, last + 0.5) + 's');
   try { await document.fonts.ready; } catch (e) {}
+  // Fit within ~55% of the height before splitting into lines.
   let fs = parseFloat(getComputedStyle(q).fontSize);
-  for (let k = 0; k < 40 && q.offsetHeight > vs.meta.height * 0.58; k++) { fs *= 0.95; q.style.fontSize = fs + 'px'; }
+  for (let k = 0; k < 50 && q.offsetHeight > vs.meta.height * 0.55; k++) { fs *= 0.95; q.style.fontSize = fs + 'px'; }
+  const lines = [];
+  spans.forEach(s => { const L = lines[lines.length - 1]; if (!L || Math.abs(L.top - s.offsetTop) > 2) lines.push({ top: s.offsetTop, items: [s] }); else L.items.push(s); });
+  q.textContent = '';
+  const step = Math.min(0.12, Math.max(0.06, (D * 0.25) / Math.max(1, lines.length)));
+  lines.forEach((L, i) => {
+    const ln = document.createElement('span'); ln.className = 'ln';
+    const li = document.createElement('span'); li.className = 'li'; li.style.setProperty('--i', i);
+    L.items.forEach((s, k) => { li.appendChild(s); if (k < L.items.length - 1) li.appendChild(document.createTextNode(' ')); });
+    ln.appendChild(li); q.appendChild(ln);
+  });
+  const root = document.documentElement.style;
+  root.setProperty('--step', Math.round(step * 1000) + 'ms');
+  root.setProperty('--byd', Math.min(D * 0.55, 1.1 + lines.length * step) + 's');
 };
 </script>
 </body></html>

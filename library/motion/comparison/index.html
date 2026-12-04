@@ -3,98 +3,108 @@
 <link rel="stylesheet" href="../_runtime/base.css">
 <script src="../_runtime/vs-runtime.js"></script>
 <style>
-  /* comparison (MIT): split screen "them vs us" / before-after with drawn crosses and checks. */
-  :root { --background:#0e0f13; --left_color:#1c1e25; --right_color:#10291e; --bad:#ff5a5f; --good:#2ee59d; --text_color:#ffffff;
-          --u: min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56)); }
+  /* comparison (MIT): editorial two-column comparison. A hairline divider draws, each side gets a small label,
+     a title revealed through a mask and rows separated by hairlines: thin crosses on the left, checks in the accent
+     on the right. At the end the left side quietly recedes. Left/right in 16:9 and 1:1, top/bottom in 9:16. */
+  :root { --background:#0F0F0E; --accent:#C49A6C; --text_color:#F2EFE8;
+          --u: calc(min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56)) * var(--k, 1));
+          --sp: var(--speed, 1);
+          --eo: var(--ease-out, cubic-bezier(.16,1,.3,1));
+          --eio: var(--ease-in-out, cubic-bezier(.65,0,.35,1));
+          --rule: color-mix(in srgb, var(--text_color) 18%, transparent);
+          --mute: color-mix(in srgb, var(--text_color) 58%, transparent); }
+  .vs-portrait { --u: calc(var(--vs-width) / 72 * var(--k, 1)); }
+  body { font-synthesis: none; }
   .bg { position:absolute; inset:0; background: var(--background); }
-  .split { position:absolute; inset:0; display:flex; flex-direction:column;
-           animation: out .6s cubic-bezier(.7,0,.84,0) forwards calc(var(--vs-duration) - .65s); }
-  .vs-landscape .split, .vs-square .split { flex-direction:row; }
+
+  .exit { position:absolute; inset:0; animation: out calc(.5s * var(--sp)) var(--eio) forwards;
+          animation-delay: calc(var(--vs-duration) - .5s * var(--sp) - .05s); }
   @keyframes out { to { opacity:0; } }
-  .side { position:relative; flex:1 1 0; display:flex; flex-direction:column; justify-content:center; gap: calc(var(--u) * 4);
-          padding: 6% 9%; color: var(--text_color); overflow:hidden; }
-  .vs-landscape .side { padding: 5% 6%; }
-  .vs-square .side { padding: 6% 5.5%; }
-  .vs-portrait .side.l { padding-bottom: calc(var(--u) * 10); } .vs-portrait .side.r { padding-top: calc(var(--u) * 10); }
-  .vs-landscape .side.l, .vs-square .side.l { padding-right: calc(var(--u) * 9); }
-  .vs-landscape .side.r, .vs-square .side.r { padding-left: calc(var(--u) * 9); }
-  .side.l { background: var(--left_color); clip-path: inset(0 0 100% 0); animation: wipeDown .8s cubic-bezier(.76,0,.24,1) forwards .1s; }
-  .side.r { background: radial-gradient(ellipse 90% 70% at 50% 40%, color-mix(in srgb, var(--good) 18%, transparent), transparent 70%), var(--right_color);
-            clip-path: inset(100% 0 0 0); animation: wipeUp .8s cubic-bezier(.76,0,.24,1) forwards .1s; }
-  .vs-landscape .side.l, .vs-square .side.l { clip-path: inset(0 100% 0 0); animation-name: wipeRight; }
-  .vs-landscape .side.r, .vs-square .side.r { clip-path: inset(0 0 0 100%); animation-name: wipeLeft; }
-  @keyframes wipeDown { to { clip-path: inset(0 0 0 0); } } @keyframes wipeUp { to { clip-path: inset(0 0 0 0); } }
-  @keyframes wipeRight { to { clip-path: inset(0 0 0 0); } } @keyframes wipeLeft { to { clip-path: inset(0 0 0 0); } }
+  .split { position:absolute; inset:0; display:grid; grid-template-columns: 1fr 1fr; color: var(--text_color); }
+  .vs-portrait .split { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .side { position:relative; display:flex; flex-direction:column; justify-content:center; gap: calc(var(--u) * 3); padding: 0 12% 0 16%; min-width:0; }
+  .side.r { padding: 0 16% 0 12%; }
+  .side.l { background: var(--left_color, transparent); }
+  .side.r { background: var(--right_color, transparent); }
+  .vs-portrait .side, .vs-portrait .side.r { padding: 0 9%; }
+  .vs-portrait .side.l { justify-content:flex-end; padding-bottom: calc(var(--u) * 6); }
+  .vs-portrait .side.r { justify-content:flex-start; padding-top: calc(var(--u) * 6); }
 
-  .tag { align-self:flex-start; font: 800 calc(var(--u) * 2)/1 var(--font-body); letter-spacing:.25em; text-transform:uppercase;
-         padding: .6em 1em; border-radius: 99px; opacity:0; animation: up .6s cubic-bezier(.16,1,.3,1) forwards .55s; }
-  .l .tag { color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, transparent); }
-  .r .tag { color: var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); }
-  .side h2 { font: 800 calc(var(--u) * 6.4)/1.05 var(--font-display); letter-spacing:-.02em; text-wrap: balance;
-             opacity:0; animation: up .8s cubic-bezier(.16,1,.3,1) forwards .65s; }
-  .vs-portrait .side h2 { font-size: calc(var(--u) * 9); }
-  .vs-portrait li { font-size: calc(var(--u) * 5); }
-  .vs-portrait .tag { font-size: calc(var(--u) * 2.8); }
-  .vs-landscape .side h2 { font-size: calc(var(--u) * 4.6); }
-  .l h2 { opacity:0; }
-  @keyframes up { from { opacity:0; transform: translateY(40%); } to { opacity:1; transform:none; } }
-  ul { list-style:none; display:flex; flex-direction:column; gap: calc(var(--u) * 2.2); }
-  li { display:flex; align-items:center; gap: .7em; font: 500 calc(var(--u) * 3.8)/1.25 var(--font-body);
-       opacity:0; animation: itemIn .6s cubic-bezier(.16,1,.3,1) forwards; animation-delay: var(--d); }
-  .vs-landscape li { font-size: calc(var(--u) * 2.7); }
-  .vs-square li { font-size: calc(var(--u) * 2.9); }
-  @keyframes itemIn { from { opacity:0; transform: translateX(-10%); } to { opacity:1; transform:none; } }
-  li svg { flex:none; width: 1.25em; height: 1.25em; border-radius:50%; padding:.22em; overflow:visible; }
-  .l li svg { background: color-mix(in srgb, var(--bad) 18%, transparent); stroke: var(--bad); }
-  .r li svg { background: var(--good); stroke: var(--right_color); }
-  li svg path { fill:none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1;
-                animation: draw .45s cubic-bezier(.65,0,.35,1) forwards; animation-delay: calc(var(--d) + .15s); }
-  li svg path + path { animation-delay: calc(var(--d) + .3s); }
+  .tag { font: 500 calc(var(--u) * 1.7)/1 var(--font-body); letter-spacing:.16em; text-transform:uppercase; color: var(--mute);
+         opacity:0; animation: up calc(.8s * var(--sp)) var(--eo) forwards calc(.35s * var(--sp)); }
+  .r .tag { color: var(--accent); animation-delay: calc(.43s * var(--sp)); }
+  .vs-portrait .tag { font-size: calc(var(--u) * 2.3); }
+  h2 { font: 500 calc(var(--u) * 4.6)/1.06 var(--font-display); letter-spacing:-.02em; text-wrap: balance; }
+  .vs-portrait h2 { font-size: calc(var(--u) * 6.2); }
+  .ln { display:block; overflow:hidden; padding: .1em 0 .16em; margin: -.1em 0 -.16em; }
+  .li { display:block; transform: translateY(130%); animation: rise calc(1s * var(--sp)) var(--eo) forwards; animation-delay: calc(var(--d) * var(--sp)); }
+  @keyframes rise { to { transform:none; } }
+  @keyframes up { from { opacity:0; transform: translateY(.5em); } to { opacity:1; transform:none; } }
+
+  ul { list-style:none; display:flex; flex-direction:column; margin-top: calc(var(--u) * 1); }
+  li { display:flex; align-items:center; gap: .8em; padding: .75em 0; border-top: 1px solid var(--rule);
+       font: 400 calc(var(--u) * 2.3)/1.3 var(--font-body);
+       opacity:0; animation: up calc(.7s * var(--sp)) var(--eo) forwards; animation-delay: calc(var(--d) * var(--sp)); }
+  li:last-child { border-bottom: 1px solid var(--rule); }
+  .vs-portrait li { font-size: calc(var(--u) * 3); }
+  .l li { color: var(--mute); }
+  li svg { flex:none; width: 1em; height: 1em; overflow:visible; }
+  li svg path { fill:none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1;
+                animation: draw calc(.45s * var(--sp)) var(--eio) forwards; animation-delay: calc((var(--d) + .12s) * var(--sp)); }
+  .l li svg { stroke: var(--bad, var(--mute)); }
+  .r li svg { stroke: var(--good, var(--accent)); }
   @keyframes draw { to { stroke-dashoffset: 0; } }
-  /* the losing side dims, the winning side gets a soft lift */
-  .l .dim { animation: dim .8s ease forwards var(--dimAt, 3s); }
-  @keyframes dim { to { opacity:.45; filter: saturate(.3); } }
-  .r .lift { animation: lift 1s cubic-bezier(.16,1,.3,1) forwards var(--dimAt, 3s); transform-origin: left center; }
-  @keyframes lift { to { transform: scale(1.04); } }
+  .l .dim { animation: dim calc(.9s * var(--sp)) var(--eio) forwards; animation-delay: calc(var(--dimAt, 3s) * var(--sp)); }
+  @keyframes dim { to { opacity:.6; } }
+  .dim { display:flex; flex-direction:column; gap: inherit; }
 
-  .divider { position:absolute; left:0; right:0; top:50%; height: max(3px, calc(var(--u) * .45)); margin-top: calc(var(--u) * -.22);
-             background: var(--text_color); transform: scaleX(0); animation: grow .7s cubic-bezier(.76,0,.24,1) forwards .55s; }
-  .vs-landscape .divider, .vs-square .divider { left:50%; right:auto; top:0; bottom:0; height:auto; margin:0; width: max(3px, calc(var(--u) * .45));
-             margin-left: calc(var(--u) * -.22); transform: scaleY(0); animation-name: growY; }
-  @keyframes grow { to { transform: scaleX(1); } } @keyframes growY { to { transform: scaleY(1); } }
-  .vs { position:absolute; left:50%; top:50%; width: calc(var(--u) * 13); aspect-ratio:1; margin: calc(var(--u) * -6.5) 0 0 calc(var(--u) * -6.5);
-        border-radius:50%; background: var(--text_color); color: var(--background); display:grid; place-items:center;
-        font: 900 calc(var(--u) * 4.6)/1 var(--font-impact); letter-spacing:.02em; transform: scale(0) rotate(-120deg);
-        box-shadow: 0 0 0 calc(var(--u) * 1.2) var(--background); animation: vsIn .7s cubic-bezier(.34,1.56,.64,1) forwards 1s; }
-  .vs-landscape .vs { width: calc(var(--u) * 10); margin: calc(var(--u) * -5) 0 0 calc(var(--u) * -5); font-size: calc(var(--u) * 3.6); }
-  @keyframes vsIn { to { transform: none; } }
+  .divider { position:absolute; left:50%; top:14%; bottom:14%; width:1px; background: var(--rule); transform-origin: top; transform: scaleY(0);
+             animation: grow calc(1s * var(--sp)) var(--eio) forwards calc(.1s * var(--sp)); }
+  .vs-portrait .divider { left:9%; right:9%; top:50%; bottom:auto; width:auto; height:1px; transform-origin:left; transform: scaleX(0); animation-name: growX; }
+  @keyframes grow { to { transform: scaleY(1); } } @keyframes growX { to { transform: scaleX(1); } }
+  .badge { position:absolute; left:50%; top:50%; transform: translate(-50%, -50%); padding: .5em .3em; background: var(--background);
+           font: italic 400 calc(var(--u) * 2.4)/1 var(--font-serif); color: var(--mute);
+           opacity:0; animation: fade calc(.8s * var(--sp)) var(--eo) forwards calc(.7s * var(--sp)); }
+  .vs-portrait .badge { padding: .3em .6em; font-size: calc(var(--u) * 3); }
+  @keyframes fade { to { opacity:1; } }
 </style></head>
 <body>
   <div class="bg"></div>
-  <div class="split">
-    <div class="side l"><div class="dim" style="display:flex;flex-direction:column;gap:inherit">
+  <div class="exit"><div class="split">
+    <div class="side l"><div class="dim">
       <div class="tag" data-text="left_tag" data-show="left_tag">Antes</div>
       <h2 data-text="left_title">Do jeito antigo</h2>
       <ul></ul></div>
     </div>
-    <div class="side r"><div class="lift" style="display:flex;flex-direction:column;gap:inherit">
+    <div class="side r"><div class="dim">
       <div class="tag" data-text="right_tag" data-show="right_tag">Depois</div>
       <h2 data-text="right_title">Com a gente</h2>
       <ul></ul></div>
     </div>
     <div class="divider"></div>
-    <div class="vs" data-text="badge" data-show="badge">VS</div>
-  </div>
+    <div class="badge" data-text="badge" data-show="badge"></div>
+  </div></div>
 <script>
-const CROSS = '<path pathLength="1" d="M7 7l10 10"/><path pathLength="1" d="M17 7L7 17"/>';
-const CHECK = '<path pathLength="1" d="M5.5 12.5l4 4 9-9.5"/>';
+const CROSS = '<path pathLength="1" d="M6 6l12 12"/><path pathLength="1" d="M18 6L6 18"/>';
+const CHECK = '<path pathLength="1" d="M4.5 12.5l4.5 4.5 10.5-11"/>';
+function splitLines(el, d0) {
+  const words = el.textContent.trim().split(/\s+/).filter(Boolean); el.textContent = '';
+  const spans = words.map((w, i) => { const s = document.createElement('span'); s.textContent = w; el.appendChild(s); if (i < words.length - 1) el.appendChild(document.createTextNode(' ')); return s; });
+  const lines = [];
+  spans.forEach(s => { const L = lines[lines.length - 1]; if (!L || Math.abs(L.top - s.offsetTop) > 2) lines.push({ top: s.offsetTop, items: [s] }); else L.items.push(s); });
+  el.textContent = '';
+  lines.forEach((L, i) => { const ln = document.createElement('span'); ln.className = 'ln'; const li = document.createElement('span'); li.className = 'li'; li.style.setProperty('--d', (d0 + i * 0.07) + 's');
+    L.items.forEach((s, k) => { li.appendChild(s); if (k < L.items.length - 1) li.appendChild(document.createTextNode(' ')); }); ln.appendChild(li); el.appendChild(ln); });
+}
 window.vsSetup = async (vs) => {
   const P = vs.params, D = vs.meta.duration;
+  const T = (vs.meta.style && vs.meta.style.tokens) || {};
+  const SP = parseFloat(T.speed) || 1;
   const list = v => (typeof v === 'string' ? v.split(/\n|\|/) : (v || [])).map(s => String(s).trim()).filter(Boolean).slice(0, 5);
   const L = list(P.left_items), R = list(P.right_items);
   const rows = Math.max(L.length, R.length, 1);
-  // Items alternate left/right, row by row, filling ~55% of the clip.
-  const t0 = 1.2, step = Math.min(0.45, Math.max(0.22, (D * 0.55 - t0) / rows));
+  // Rows alternate left/right; everything has landed by ~55% of the clip.
+  const t0 = 0.9, step = Math.min(0.28, Math.max(0.1, ((D / SP) * 0.5 - t0) / rows));
   const fill = (ul, items, svg, off) => items.forEach((txt, i) => {
     const li = document.createElement('li'); li.style.setProperty('--d', (t0 + i * step + off) + 's');
     li.innerHTML = `<svg viewBox="0 0 24 24">${svg}</svg>`;
@@ -102,14 +112,13 @@ window.vsSetup = async (vs) => {
   });
   const uls = document.querySelectorAll('ul');
   fill(uls[0], L, CROSS, 0); fill(uls[1], R, CHECK, step * 0.5);
-  document.documentElement.style.setProperty('--dimAt', Math.min(D - 1.2, t0 + rows * step + 0.5) + 's');
-  // Keep both halves inside their box.
+  document.documentElement.style.setProperty('--dimAt', Math.min(D / SP - 1.4, Math.max(t0 + rows * step + 0.8, (D / SP) * 0.62)) + 's');
   try { await document.fonts.ready; } catch (e) {}
-  const base = 'min(calc(var(--vs-width) / 100), calc(var(--vs-height) / 56))';
+  // Keep both halves inside their box.
   const sides = document.querySelectorAll('.side');
-  const over = () => Array.from(sides).some(s => s.firstElementChild.offsetHeight > s.clientHeight * 0.8);
-  let k = 1;
-  for (let n = 0; n < 20 && over(); n++) { k *= 0.94; document.documentElement.style.setProperty('--u', `calc(${base} * ${k})`); }
+  const over = () => Array.from(sides).some(s => s.firstElementChild.offsetHeight > s.clientHeight * 0.82 || s.firstElementChild.scrollWidth > s.firstElementChild.clientWidth + 1);
+  for (let k = 1, n = 0; n < 20 && over(); n++) { k *= 0.94; document.documentElement.style.setProperty('--k', k); }
+  document.querySelectorAll('h2').forEach((h, i) => splitLines(h, 0.45 + i * 0.08));
 };
 </script>
 </body></html>

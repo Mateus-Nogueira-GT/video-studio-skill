@@ -2,14 +2,14 @@
   "id": "product-showcase",
   "name": "Product showcase with callouts",
   "kind": "scene",
-  "description": "The product image floats and slowly tilts in 3D in front of a dashed ring and soft spotlight. Three feature callouts appear one by one: a pulsing dot on the product, a connector line drawing out and a card with the feature text. Optional product name and price pill. Without an image a stylized bottle placeholder is drawn.",
+  "description": "The product is revealed through a mask on a flat background and held with a slow 3% push-in. Up to three callouts appear one by one: a small accent dot on the product, a hairline drawn out and a short numbered note (no cards, no pulses). Name and price are set quietly at the bottom. Without an image a flat placeholder bottle is drawn.",
   "use_when": "Product ads, e-commerce videos, launches, unboxing intros, feature highlights of a physical product.",
   "default_duration": 6,
   "params": {
     "image": {
       "type": "image",
       "default": "",
-      "description": "Product image (file URL; cut-out PNG with transparency looks best). Empty = placeholder bottle."
+      "description": "Product image (file URL; cut-out PNG with transparency looks best). Empty = flat placeholder bottle."
     },
     "features": {
       "type": "list",
@@ -28,22 +28,22 @@
     "price": {
       "type": "text",
       "default": "R$ 149,90",
-      "description": "Price pill. Empty hides it."
+      "description": "Price, set after the name. Empty hides it."
     },
     "background": {
       "type": "color",
-      "default": "#101114",
+      "default": "#0F0F0E",
       "description": "Background color."
     },
     "accent": {
       "type": "color",
-      "default": "#ff7a45",
-      "description": "Accent (ring, dots, price, placeholder product)."
+      "default": "#C49A6C",
+      "description": "Accent (callout dots and numbers)."
     },
     "text_color": {
       "type": "color",
-      "default": "#ffffff",
-      "description": "Text and line color."
+      "default": "#F2EFE8",
+      "description": "Text and hairline color."
     }
   },
   "aspects": [
