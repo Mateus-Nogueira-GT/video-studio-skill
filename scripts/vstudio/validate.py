@@ -11,7 +11,7 @@ CAPTION_STYLE_KEYS = {"font", "weight", "size", "color", "active_color", "active
                       "box_color", "box_bg", "y", "y_landscape", "uppercase", "pop", "active_scale", "dim_future", "glow",
                       "letter_spacing", "italic", "max_width"}
 TOP_KEYS = {"output", "canvas", "clips", "look", "effects", "overlays", "captions", "audio", "default_transition",
-            "auto_transition_sfx", "note", "title", "$schema"}
+            "auto_transition_sfx", "note", "title", "$schema", "style"}
 
 
 def validate_project(path: str | Path) -> tuple[list[str], dict]:
@@ -85,10 +85,12 @@ def validate_project(path: str | Path) -> tuple[list[str], dict]:
             check_effect(where, ef)
         tr = c.get("transition")
         tid = tr if isinstance(tr, str) else (tr or {}).get("id")
-        if tid and tid not in lib["transitions"]:
+        if tid in ("soft", "chapter", "default") and not p.get("style"):
+            problems.append(f"{where}: transition '{tid}' only works with a project `style`.")
+        elif tid and tid not in lib["transitions"] and tid not in ("soft", "chapter", "default"):
             problems.append(f"{where}: unknown transition '{tid}'.")
     look = p.get("look")
-    lid = look if isinstance(look, str) else (look or {}).get("id")
+    lid = look if isinstance(look, str) else (None if (look or {}).get("grade") else (look or {}).get("id"))
     if lid and lid not in lib["looks"] and not str(lid).endswith((".cube", ".3dl")):
         problems.append(f"look '{lid}' unknown.")
     for ef in p.get("effects", []):
@@ -103,7 +105,14 @@ def validate_project(path: str | Path) -> tuple[list[str], dict]:
         for k in ("image", "video"):
             if k in o:
                 exists(o[k], f"overlays[{i}]")
+    st = p.get("style")
+    if st:
+        sid = st if isinstance(st, str) else (st.get("id") if isinstance(st, dict) else None)
+        if sid not in library_items("styles"):
+            problems.append(f"style '{sid}' unknown. Options: {', '.join(library_items('styles'))}")
     cap = p.get("captions")
+    if cap is True:
+        cap = None
     if cap:
         sid = cap if isinstance(cap, str) else cap.get("style", "bold-pop")
         if sid not in lib["captions"]:

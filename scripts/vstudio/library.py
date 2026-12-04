@@ -129,8 +129,10 @@ def _grade_fn(g: dict, strength: float):
     return f
 
 
-def look_lut(look_id: str, strength: float = 1.0, size: int = 33) -> Path:
-    d = get_item("looks", look_id)
+def look_lut(look_id, strength: float = 1.0, size: int = 33) -> Path:
+    """LUT for a library look id, or for an inline grade dict ({"exposure": .., "saturation": .., ...})."""
+    d = {"id": "custom", "name": "Custom grade", "grade": look_id} if isinstance(look_id, dict) else get_item("looks", look_id)
+    look_id = d["id"]
     key = hashlib.sha1(json.dumps([d["grade"], strength, size], sort_keys=True).encode()).hexdigest()[:10]
     out = CACHE / "luts" / f"{look_id}-{key}.cube"
     if out.exists():
@@ -151,13 +153,15 @@ def look_lut(look_id: str, strength: float = 1.0, size: int = 33) -> Path:
 LUT_DIR = CACHE / "luts"
 
 
-def look_filter(look_id: str, strength: float = 1.0) -> str:
+def look_filter(look_id, strength: float = 1.0) -> str:
     """lut3d filter for a library look or a user .cube file.
 
     The LUT is referenced by file name only and ffmpeg must run with cwd=LUT_DIR: this avoids
     Windows drive-letter escaping problems inside filtergraphs (C\\:/...).
     """
     import shutil
+    if isinstance(look_id, dict):
+        return f"lut3d=file={look_lut(look_id, strength).name}:interp=tetrahedral"
     if look_id.lower().endswith((".cube", ".3dl")):
         src = Path(look_id).expanduser()
         if not src.exists():

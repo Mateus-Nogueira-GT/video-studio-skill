@@ -1,5 +1,7 @@
 # Workflow: tutorial / screen recording
 
+**Style:** comercial or editorial. Start from the user's reference if they gave one (`briefing.md`).
+
 1. Inspect resolution (screen recordings are often 2560×1600 or 16:10). Output `youtube` (16:9) with
    `"fit": "contain"` and a dark `canvas.background`, or vertical `reels` with `"fit": "cover"` + `focus_x/focus_y`
    following the action (split into clips per area of the screen).

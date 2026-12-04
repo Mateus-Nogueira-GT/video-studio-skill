@@ -1,5 +1,7 @@
 # Workflow: color correction and looks
 
+**Style:** any — the style's grade is a starting point; `vstudio reference ref --match in.mp4` builds a grade from a reference. Start from the user's reference if they gave one (`briefing.md`).
+
 1. Look at the footage: `vstudio sheet in.mp4`. Diagnose in plain words: too dark? orange/blue cast? flat?
 2. Correction first (subtle): effects `contrast-pop`, `warm`/`cool` (white balance), `denoise` for dark
    footage, `sharpen` for soft footage. Try on a short part: `vstudio apply in.mp4 --look natural-pop --preview`.

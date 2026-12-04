@@ -1,5 +1,7 @@
 # Workflow: high-conversion ad / sales video
 
+**Style:** comercial (with the brand accent: `{"id": "comercial", "accent": "#hex"}`) · criador for UGC-style ads. Start from the user's reference if they gave one (`briefing.md`).
+
 **Goal:** a short ad (15–45 s) that stops the scroll, explains the offer fast and ends with a clear call to
 action. Deliver 9:16 + 1:1 (or 4:5) versions.
 

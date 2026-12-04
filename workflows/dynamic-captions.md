@@ -1,5 +1,7 @@
 # Workflow: dynamic captions ("legendas dinâmicas", creator-style subtitles)
 
+**Style:** criador (vertical) or editorial/documental (horizontal); the style designs the captions — only pick a caption `style` explicitly if the user asks for a specific look. Start from the user's reference if they gave one (`briefing.md`).
+
 **Goal:** word-synced animated captions that look like top creators' videos, plus an `.srt` file.
 
 ## Defaults (don't ask unless unclear)

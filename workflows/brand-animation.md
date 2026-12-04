@@ -1,5 +1,7 @@
 # Workflow: brand / logo animation, intros, outros (no footage needed)
 
+**Style:** editorial, comercial or cinema depending on the brand's tone; pass brand colors as style overrides. Start from the user's reference if they gave one (`briefing.md`).
+
 **Goal:** a polished motion-design piece (logo reveal, brand manifesto, intro/outro) built from HTML motion
 templates rendered frame-by-frame by the browser engine.
 

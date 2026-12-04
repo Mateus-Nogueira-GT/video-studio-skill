@@ -1,5 +1,7 @@
 # Workflow: documentary / cinematic storytelling
 
+**Style:** documental (or cinema for emotional/brand films) — it already sets the grade, grain, serif titles, captions and dip-to-black chapters described below. Start from the user's reference if they gave one (`briefing.md`).
+
 **Goal:** calm, credible, cinematic edit: graded image, elegant titles, lower thirds, serif subtitles,
 crossfades/dips used sparingly, room tone and music beds.
 

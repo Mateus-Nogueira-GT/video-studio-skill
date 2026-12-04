@@ -1,5 +1,7 @@
 # Workflow: other formats, sizes, compression
 
+**Style:** keep the project's style; re-render with `--preset`. Start from the user's reference if they gave one (`briefing.md`).
+
 | Need | Command |
 |---|---|
 | Vertical version of a horizontal video | `vstudio reframe in.mp4 --preset reels --fit blur` (keeps everything) or `--fit cover --focus-x 0.5` (fills, crops sides) |

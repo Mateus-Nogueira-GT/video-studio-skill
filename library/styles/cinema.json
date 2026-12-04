@@ -1,0 +1,100 @@
+{
+  "id": "cinema",
+  "name": "Cinema",
+  "description": "Filme: cor quente-e-fria suave, granulação, barras de cinema no horizontal, títulos em caixa alta com espaçamento largo, fusões lentas. Música e silêncio contam a história.",
+  "use_when": "Filmes de viagem, casamento, marca 'brand film', trailers, aberturas, vídeos emocionais.",
+  "feels_like": "trailers e filmes de marca: lento, atmosférico, com cor de cinema.",
+  "fonts": {
+    "display": "EB Garamond",
+    "body": "Inter",
+    "serif": "EB Garamond",
+    "impact": "EB Garamond",
+    "mono": "JetBrains Mono"
+  },
+  "tokens": {
+    "ink": "#EEE7DA",
+    "paper": "#0A0A0A",
+    "accent": "#B8935A",
+    "accent_ink": "#0A0A0A",
+    "muted": "rgba(238,231,218,.6)",
+    "line": "rgba(238,231,218,.3)",
+    "ease_out": "cubic-bezier(.25,.46,.45,.94)",
+    "ease_in_out": "cubic-bezier(.45,0,.55,1)",
+    "speed": "1.4",
+    "radius": "0px"
+  },
+  "template_params": {
+    "accent": "#B8935A",
+    "text_color": "#EEE7DA",
+    "background": "#0A0A0A",
+    "panel": "rgba(10,10,10,.6)",
+    "card_color": "#141414",
+    "accent2": "#6E5A3A",
+    "grain": true
+  },
+  "look": {
+    "id": "teal-orange",
+    "strength": 0.5
+  },
+  "effects": [
+    {
+      "id": "film-grain",
+      "params": {
+        "strength": 7
+      }
+    },
+    {
+      "id": "vignette",
+      "params": {
+        "angle": 0.45
+      }
+    }
+  ],
+  "effects_landscape": [
+    {
+      "id": "letterbox",
+      "params": {
+        "ratio": 2.39
+      }
+    }
+  ],
+  "transitions": {
+    "default": "crossfade",
+    "soft": "crossfade",
+    "chapter": "dip-to-black",
+    "duration": 1.0
+  },
+  "captions": {
+    "style": "documentary",
+    "max_words": 8,
+    "params": {
+      "font": "\"EB Garamond\", serif",
+      "weight": 500,
+      "size": 0.045,
+      "color": "#EEE7DA",
+      "letter_spacing": "0.01em"
+    }
+  },
+  "templates": {
+    "title": "title-card",
+    "place": "location-tag",
+    "chapter": "chapter-title",
+    "quote": "quote-slide",
+    "end": "end-screen"
+  },
+  "audio": {
+    "music_volume": 0.35,
+    "sfx_volume": 0.4,
+    "auto_transition_sfx": false,
+    "enhance_voice": true,
+    "loudness": -16
+  },
+  "pacing": {
+    "max_pause": 0.5,
+    "zooms": "slow-zoom 0.05 everywhere, no punch zooms",
+    "shot_length": "3–7 s, cut on music"
+  },
+  "license": "MIT",
+  "order": 5,
+  "sample_title": "VERÃO DE 1994"
+}

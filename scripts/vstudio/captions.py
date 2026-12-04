@@ -91,13 +91,17 @@ def render_captions_overlay(cap: dict, base: Path, media: Path, total: float, ca
         return None, words_path
     groups = group_words(words, int(cap.get("max_words", style.get("max_words", 3))),
                          int(cap.get("max_chars", style.get("max_chars", 22))))
+    hide = [tuple(map(float, r)) for r in cap.get("hide", [])]
+    if hide:   # captions step aside while bottom overlays (CTA, offer, lower third) are on screen
+        groups = [g for g in groups if not any(g["start"] < b and g["end"] > a for a, b in hide)]
     if not find_browser():
         raise VSError("Animated captions need Chrome, Edge or Chromium installed.",
                       hint="Install a Chromium browser, or export plain subtitles with `vstudio captions srt`.")
     params = caption_params(style_id, cap.get("params"), groups)
     step(f"rendering captions ({len(words)} words, style {style_id})")
     out = render_html(LIBRARY / "motion" / "captions" / "index.html", tmp / "captions", width=canvas["width"],
-                      height=canvas["height"], fps=canvas["fps"], duration=total, params=params, alpha=True)
+                      height=canvas["height"], fps=canvas["fps"], duration=total, params=params, alpha=True,
+                      style=canvas.get("style"))
     return out, words_path
 
 

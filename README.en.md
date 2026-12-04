@@ -1,40 +1,32 @@
-# 🎬 Video Studio Skill
+# Video Studio Skill
 
-**A video editing and motion design studio for your AI agent.**
-Ask in plain language ("add dynamic captions", "turn this into an ad") and your agent (Claude Code, Codex,
-Gemini CLI, Cursor, Copilot, OpenCode…) edits, renders, checks and delivers the finished video.
+Video editing and motion design for your AI agent (Claude Code, Codex, Gemini CLI, Cursor, Copilot, OpenCode).
+Send a video, show a reference you like, and the agent delivers the edit. Runs locally and free on Windows,
+macOS and Linux; your files never leave your computer. Original code, MIT license.
 
-[Português](README.md) · [Automatic install prompt](INSTALL_PROMPT.md) · [Effects library](catalog/LIBRARY.md) · [Catalog of 284 tools](catalog/TOOLS.md)
+[Português](README.md) · [Automatic install prompt](INSTALL_PROMPT.md) · [Styles](references/styles.md) · [Library](catalog/LIBRARY.md) · [Researched tools](catalog/TOOLS.md)
 
-- ✅ **Free and local** — everything runs on your computer; your videos are never uploaded.
-- ✅ **No coding needed** — you talk, the agent handles the technical side.
-- ✅ **Windows, macOS and Linux.**
-- ✅ **100% original code, MIT license** — effects, transitions, color looks, sounds and animations were written
-  for this project. Commercial use is fine.
+## What using it feels like
+1. You send a video: "edit this for me".
+2. The agent analyzes it silently and replies with one question plus an image of **your own footage in 5
+   styles**: where will it be posted, and what should it look like — pick a number, send a reference video or
+   screenshot, or name a creator you like.
+3. You answer in one line.
+4. The agent edits in that style — cuts pauses, matches the reference's color and pace, adds captions, titles and
+   name tags in the style's typography, mixes music and sound — and shows a preview before finishing.
+5. Tweaks in plain words: "bigger captions", "faster at the start", "no music".
 
-## What it does
-
-| You ask… | The agent… |
-|---|---|
-| "Add dynamic captions like top creators" | Transcribes speech, renders word-by-word animated captions (10 styles) + an `.srt` |
-| "Edit this like a documentary" | Cinematic grade, film grain, chapter titles, lower thirds, elegant subtitles, music under the voice |
-| "Turn this into a high-converting ad" | Hook in the first 3 s, fast cuts, captions, offer badge, call to action, 9:16 and 4:5 versions |
-| "Create a professional animation for my brand" | Logo reveal, kinetic typography, outro — no footage needed |
-| "Make a product presentation with motion graphics" | Product scenes with callouts, feature cards, animated numbers, comparison, price and CTA |
-| "Add cinematic transitions and sound effects" | Motivated transitions (whip, zoom, flash, glitch…) each with the right sound |
-| "Remove the pauses and fix the audio" | Silence cutting, noise reduction, voice enhancement, platform loudness |
-| "Make a vertical / square / WhatsApp version" | Reframes, compresses to size limits, makes GIFs |
-
-**Library:** 38 effects · 29 transitions · 18 color looks · 10 caption styles · 20 sound effects · 30 motion
-graphics templates · 12 export presets → [catalog/LIBRARY.md](catalog/LIBRARY.md).
+## The 5 styles
+Each style is a complete art direction (fonts, colors, grade, captions, titles, transitions, sound, pacing), so
+every piece matches: **Criador** (creator talking-head for Reels/TikTok/Shorts), **Comercial limpo** (ads,
+products), **Editorial** (premium brands, design, opinion), **Documental** (interviews, stories), **Cinema**
+(travel, weddings, brand films). Details: [references/styles.md](references/styles.md).
 
 ## How it works
-
-`SKILL.md` (short entry point) routes the request to one workflow in `workflows/`; the agent writes a project
-file (a JSON edit list) and renders it with `scripts/vstudio.py`, a dependency-free Python engine that drives
-**ffmpeg** (cuts, color, effects, audio, export) and an invisible **Chrome/Edge/Chromium** (frame-by-frame HTML
-motion graphics and captions via the DevTools protocol). The agent then looks at a contact sheet of the result,
-fixes issues and delivers. References and the library load on demand, so the agent's context stays small.
+`SKILL.md` routes each request to a workflow; the agent writes a project file (a JSON edit list) and renders it
+with `scripts/vstudio.py`, a dependency-free Python engine that drives **ffmpeg** and the **Chrome/Edge** you
+already have (headless, for frame-accurate captions and motion graphics). It checks a contact sheet of the
+result before delivering.
 
 ## Install
 

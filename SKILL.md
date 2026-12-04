@@ -35,10 +35,18 @@ All paths below are relative to this skill's folder (the folder containing this 
 
 ## How to work (every request)
 
+**The user just sent a video (with little or no direction)? Start with `workflows/briefing.md`:** do the homework
+silently, then send ONE message with the style board (their own footage in 5 numbered styles) asking where it
+will be posted and for a reference (a number, a reference video/print, or a creator's name).
+
+**Always edit with a style.** A style (`"style": "criador"` in the project) is a complete art direction —
+fonts, colors, color grade, captions, transitions, sound levels, pacing — so every piece matches. Don't mix
+random effects and templates; that is what makes edits look generic. Styles: `vstudio styles list`,
+details in `references/styles.md`. Override only what the user asked (brand color, a specific caption color).
+
 1. **Understand.** Map the request to a workflow below and read only that file. If the request spans several
-   (e.g. "captions + remove pauses + music"), read each relevant workflow but build **one** project file. If the request is vague, pick
-   sensible defaults and state them in one line instead of asking many questions. Ask only what you can't
-   infer: platform/format (vertical or horizontal?) and, for brand work, colors/logo.
+   (e.g. "captions + remove pauses + music"), read each relevant workflow but build **one** project file. If the
+   request is clear, don't interrogate: pick sensible defaults and state them in one line.
 2. **Inspect the material.** `vstudio info <file>` for each input; `vstudio sheet <file>` to see it;
    `vstudio transcribe <file> --language pt` when speech matters (gives words.json + .srt).
 3. **Plan in 3–6 bullets** for the user (what you'll do, length, format). Proceed unless they object.
@@ -55,6 +63,7 @@ All paths below are relative to this skill's folder (the folder containing this 
 
 | The user wants… | Read |
 |---|---|
+| Sent a video, "edita pra mim", no clear direction yet / wants it to look like a reference | `workflows/briefing.md` |
 | Captions / subtitles, "legendas dinâmicas", creator-style words | `workflows/dynamic-captions.md` |
 | Remove pauses, clean a talking-head video, better audio | `workflows/talking-head.md` |
 | Documentary / cinematic / storytelling edit | `workflows/documentary.md` |
@@ -75,6 +84,8 @@ All paths below are relative to this skill's folder (the folder containing this 
 | Task | Command |
 |---|---|
 | Check setup | `vstudio doctor` · full test: `vstudio selftest` |
+| Show the user their video in every style | `vstudio styles board in.mp4 -o estilos.png` |
+| Read a reference ("quero assim") | `vstudio reference ref.mp4 --match in.mp4 -o look.json` (pace, color, suggested style, matching grade) |
 | See a video | `vstudio sheet in.mp4` · `vstudio frame in.mp4 12.5` · `vstudio info in.mp4` |
 | Animated captions | `vstudio captions in.mp4 --style bold-pop --language pt` |
 | Remove pauses | `vstudio cut-silence in.mp4 --tight` (word-accurate; writes an editable `.project.json` and the cut's `.words.json` for captions) |

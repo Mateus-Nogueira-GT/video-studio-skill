@@ -1,5 +1,7 @@
 # Workflow: talking-head cleanup (jump cuts, better audio, zooms)
 
+**Style:** criador (vertical) · documental or editorial (horizontal). Start from the user's reference if they gave one (`briefing.md`).
+
 **Goal:** a tight, professional talking-head video: no dead air, clean voice, subtle zoom variety, captions.
 
 ## Steps

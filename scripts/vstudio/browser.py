@@ -254,21 +254,33 @@ class Browser:
 # --------------------------------------------------------------------------- rendering
 
 def font_faces() -> list[dict]:
-    """Fonts downloaded with `vstudio fonts install` (see fonts.py)."""
-    folder = CACHE / "fonts"
-    faces = []
-    if folder.exists():
-        for f in sorted(folder.glob("*.[ot]tf")):
-            family = f.stem.split("-")[0].replace("_", " ")
-            weight = 700 if any(k in f.stem.lower() for k in ("bold", "black", "heavy")) else 400
-            if "variable" in f.stem.lower() or "[" in f.name:
-                weight = "100 900"
-            faces.append({"family": family, "url": f.resolve().as_uri(), "weight": weight})
-    return faces
+    from .fonts import faces
+    return faces()
+
+
+def style_meta(style: dict | None) -> dict | None:
+    """The part of a style the page needs: font stacks and design tokens (become CSS variables)."""
+    if not style:
+        return None
+    f = style.get("fonts", {})
+
+    def stack(name, fallback):
+        return f'"{name}", {fallback}' if name else fallback
+    return {
+        "id": style.get("id"),
+        "fonts": {
+            "display": stack(f.get("display"), '"Helvetica Neue", "Segoe UI", Arial, sans-serif'),
+            "body": stack(f.get("body"), '"Helvetica Neue", "Segoe UI", Arial, sans-serif'),
+            "serif": stack(f.get("serif"), 'Georgia, "Times New Roman", serif'),
+            "impact": stack(f.get("impact") or f.get("display"), 'Impact, "Arial Black", sans-serif'),
+            "mono": stack(f.get("mono"), 'ui-monospace, Consolas, monospace'),
+        },
+        "tokens": style.get("tokens", {}),
+    }
 
 
 def render_html(html_path: str | Path, out_path: str | Path, *, width: int, height: int, fps: float,
-                duration: float, params: dict | None = None, alpha: bool = True) -> Path:
+                duration: float, params: dict | None = None, alpha: bool = True, style: dict | None = None) -> Path:
     """Render a seekable HTML page to a video file.
 
     alpha=True  -> .mov with transparency (ProRes 4444 or PNG), to be composited over footage.
@@ -278,7 +290,7 @@ def render_html(html_path: str | Path, out_path: str | Path, *, width: int, heig
     out_path = Path(out_path)
     frames = max(1, round(duration * fps))
     meta = {"width": width, "height": height, "fps": fps, "duration": duration, "fonts": font_faces(),
-            "library": LIBRARY.resolve().as_uri()}
+            "library": LIBRARY.resolve().as_uri(), "style": style_meta(style)}
     step(f"rendering motion graphic {html_path.parent.name} ({frames} frames at {width}x{height})")
     b = Browser(width, height)
     enc = None
@@ -341,15 +353,16 @@ def render_html(html_path: str | Path, out_path: str | Path, *, width: int, heig
 
 
 def screenshot_html(html_path: str | Path, png_out: str | Path, *, width: int, height: int, t: float = 0.0,
-                    params: dict | None = None, duration: float = 5.0, alpha: bool = False) -> Path:
+                    params: dict | None = None, duration: float = 5.0, alpha: bool = False,
+                    style: dict | None = None, background: dict | None = None) -> Path:
     """Single still of a template at time t (used for previews and docs)."""
     b = Browser(width, height)
     try:
         meta = {"width": width, "height": height, "fps": 30, "duration": duration, "fonts": font_faces(),
-                "library": LIBRARY.resolve().as_uri()}
+                "library": LIBRARY.resolve().as_uri(), "style": style_meta(style)}
         b.call("Emulation.setDeviceMetricsOverride", width=width, height=height, deviceScaleFactor=1, mobile=False)
-        if alpha:
-            b.call("Emulation.setDefaultBackgroundColorOverride", color={"r": 0, "g": 0, "b": 0, "a": 0})
+        if alpha or background:
+            b.call("Emulation.setDefaultBackgroundColorOverride", color=background or {"r": 0, "g": 0, "b": 0, "a": 0})
         b.call("Page.addScriptToEvaluateOnNewDocument",
                source=f"window.VS_PARAMS = {json.dumps(params or {})}; window.VS_META = {json.dumps(meta)};")
         b.call("Page.navigate", url=Path(html_path).resolve().as_uri())

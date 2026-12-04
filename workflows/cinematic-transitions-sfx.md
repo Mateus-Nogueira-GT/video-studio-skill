@@ -1,5 +1,7 @@
 # Workflow: cinematic transitions, effects and sound design
 
+**Style:** cinema (elegant family) or criador (energetic family); use `"transition": "soft"/"chapter"` to get the style's own choices. Start from the user's reference if they gave one (`briefing.md`).
+
 **Goal:** make an edit feel dynamic and expensive without looking cheap. Transitions + matching sounds +
 accents on the right moments.
 

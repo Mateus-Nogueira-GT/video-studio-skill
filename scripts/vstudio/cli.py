@@ -134,6 +134,11 @@ def cmd_motion(a):
     if not meta:
         raise VSError(f"Unknown motion template '{a.template}'.", hint="Run `vstudio list motion`.")
     canvas = resolve_canvas({"output": {"preset": a.preset or "reels"}})
+    if a.style:
+        from .styles import resolve
+        from .fonts import ensure
+        canvas["style"] = resolve(a.style)
+        ensure([f for f in canvas["style"]["fonts"].values() if f])
     if a.over and not a.size and not a.preset:   # match the video's own size
         from . import ffmpeg as ff
         v = ff.probe(a.over)["video"]
@@ -147,10 +152,13 @@ def cmd_motion(a):
         from .browser import screenshot_html
         from .render import _to_url as to_url
         full = {k: v.get("default") for k, v in (meta.get("params") or {}).items()}
+        if canvas.get("style"):
+            full.update({k: v for k, v in canvas["style"].get("template_params", {}).items() if k in full})
         full.update(to_url(_json_arg(a.params), Path.cwd()))
         png = Path(a.output or f"{a.template}_{a.still:g}s.png").with_suffix(".png")
         print(screenshot_html(LIBRARY / "motion" / a.template / "index.html", png, width=canvas["width"],
-                              height=canvas["height"], t=a.still, params=full, duration=dur, alpha=alpha))
+                              height=canvas["height"], t=a.still, params=full, duration=dur, alpha=alpha,
+                              style=canvas.get("style")))
         return
     if not a.over:
         res = render_template_clip(a.template, _json_arg(a.params), dur, canvas, out.with_suffix(""), alpha=alpha,
@@ -161,6 +169,7 @@ def cmd_motion(a):
         proj = {"canvas": {"width": canvas["width"], "height": canvas["height"], "fps": canvas["fps"]},
                 "output": {"preset": a.preset or ("reels" if canvas["height"] > canvas["width"] else "youtube"),
                            "path": str(Path(a.output or "with_overlay.mp4").resolve())},
+                **({"style": a.style} if a.style else {}),
                 "clips": [{"src": str(Path(a.over).resolve())}],
                 "overlays": [{"template": a.template, "params": _to_url(_json_arg(a.params), Path.cwd()),
                               "start": a.start, "duration": dur}]}
@@ -239,6 +248,37 @@ def cmd_scenes(a):
 def cmd_silences(a):
     from .ops import speech_segments
     print(json.dumps([[round(x, 3), round(y, 3)] for x, y in speech_segments(a.file, a.threshold, a.min_silence)]))
+
+
+def cmd_styles(a):
+    from .util import get_item
+    if a.action == "list":
+        for i, d in library_items("styles").items():
+            print(f"  {i:<12} {d['name']} — {d['use_when']}")
+            print(f"  {'':<12} {d['description']}")
+        return
+    if a.action == "show":
+        if not a.target:
+            raise VSError("Which style?", hint="vstudio styles show documental")
+        d = {k: v for k, v in get_item("styles", a.target).items() if not k.startswith("_")}
+        print(json.dumps(d, indent=2, ensure_ascii=False))
+        return
+    if not a.target:
+        raise VSError("Which video?", hint="vstudio styles board meu-video.mp4")
+    from .board import board
+    print(board(a.target, a.output, a.at, a.only.split(",") if a.only else None, a.words))
+
+
+def cmd_reference(a):
+    from .reference import analyze, match_grade
+    res = {"reference": analyze(a.file)}
+    if a.match:
+        res["match_look"] = match_grade(a.file, a.match)
+        if a.output:
+            Path(a.output).write_text(json.dumps({"grade": res["match_look"]["grade"], "strength": 0.8}, indent=2),
+                                      encoding="utf-8")
+            res["look_file"] = a.output
+    print(json.dumps(res, indent=1, ensure_ascii=False))
 
 
 def cmd_models(a):
@@ -323,6 +363,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--start", type=float, default=0)
     sp.add_argument("--opaque", action="store_true")
     sp.add_argument("--still", type=float, help="only save a PNG of the frame at this time (instant layout check)")
+    sp.add_argument("--style", help="apply a style's fonts and colors (vstudio styles list)")
     sp.add_argument("-o", "--output")
     sp = sub("reframe", cmd_reframe, "convert to another aspect ratio (vertical, square...)")
     sp.add_argument("file")
@@ -400,6 +441,17 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("file")
     sp.add_argument("--threshold", type=float, default=-32)
     sp.add_argument("--min-silence", type=float, default=0.45)
+    sp = sub("styles", cmd_styles, "art-direction styles: list, show, or board (user's video in every style)")
+    sp.add_argument("action", choices=["list", "show", "board"])
+    sp.add_argument("target", nargs="?", help="style id (show) or video file (board)")
+    sp.add_argument("--at", type=float, help="board: which second of the video to show")
+    sp.add_argument("--only", help="board: comma-separated style ids")
+    sp.add_argument("--words", help="board: words.json to use real speech in the caption sample")
+    sp.add_argument("-o", "--output")
+    sp = sub("reference", cmd_reference, "analyze a reference video/image (pace, color) and suggest a style")
+    sp.add_argument("file")
+    sp.add_argument("--match", help="the user's footage: also compute a color grade that matches the reference")
+    sp.add_argument("-o", "--output", help="with --match: save the look as JSON (use as project \"look\")")
     sp = sub("models", cmd_models, "download a whisper.cpp speech model")
     sp.add_argument("action", choices=["get"])
     sp.add_argument("size", nargs="?", default="small")

@@ -1,0 +1,87 @@
+{
+  "id": "criador",
+  "name": "Criador",
+  "description": "Talking head refinado: cortes justos, legendas grandes e limpas (sem contorno grosso), uma palavra de destaque por frase, zooms curtos só na ênfase. Energia sem cara de template.",
+  "use_when": "Reels, TikTok e Shorts com alguém falando: dicas, educação, opinião, negócios, bastidores.",
+  "feels_like": "criadores com edição autoral: rápido, legível, com respiro — não o 'amarelo com contorno preto' padrão.",
+  "fonts": {
+    "display": "Archivo",
+    "body": "Inter",
+    "serif": "Instrument Serif",
+    "impact": "Archivo",
+    "mono": "JetBrains Mono"
+  },
+  "tokens": {
+    "ink": "#FFFFFF",
+    "paper": "#0B0B0B",
+    "accent": "#FFD23F",
+    "accent_ink": "#0B0B0B",
+    "muted": "rgba(255,255,255,.7)",
+    "line": "rgba(255,255,255,.3)",
+    "ease_out": "cubic-bezier(.2,1,.3,1)",
+    "ease_in_out": "cubic-bezier(.7,0,.3,1)",
+    "speed": "0.85",
+    "radius": "10px"
+  },
+  "template_params": {
+    "accent": "#FFD23F",
+    "text_color": "#FFFFFF",
+    "background": "#0B0B0B",
+    "panel": "rgba(11,11,11,.78)",
+    "card_color": "#161616",
+    "accent2": "#FFFFFF",
+    "highlight_text": "#0B0B0B",
+    "button_text": "#0B0B0B",
+    "grain": false
+  },
+  "look": {
+    "id": "natural-pop",
+    "strength": 0.7
+  },
+  "effects": [],
+  "effects_landscape": [],
+  "transitions": {
+    "default": "cut",
+    "soft": "cut",
+    "chapter": "flash-white",
+    "duration": 0.3
+  },
+  "captions": {
+    "style": "bold-pop",
+    "max_words": 3,
+    "params": {
+      "font": "\"Archivo\", sans-serif",
+      "weight": 800,
+      "size": 0.075,
+      "uppercase": false,
+      "color": "#FFFFFF",
+      "active_color": "#FFD23F",
+      "stroke": 0.0,
+      "shadow": "0 .04em .22em rgba(0,0,0,.6)",
+      "pop": 0.06,
+      "active_scale": 0.03
+    }
+  },
+  "templates": {
+    "hook": "headline",
+    "name": "social-handle",
+    "list": "bullet-list",
+    "cta": "cta-end",
+    "progress": "progress-bar"
+  },
+  "audio": {
+    "music_volume": 0.12,
+    "sfx_volume": 0.45,
+    "auto_transition_sfx": false,
+    "enhance_voice": true,
+    "loudness": -14
+  },
+  "pacing": {
+    "max_pause": 0.12,
+    "zooms": "punch-zoom 0.12 on 1 word every 6–10 s; alternate framing 100%/108% between cuts",
+    "shot_length": "1.5–4 s"
+  },
+  "license": "MIT",
+  "order": 1,
+  "sample_title": "3 erros que todo mundo comete"
+}

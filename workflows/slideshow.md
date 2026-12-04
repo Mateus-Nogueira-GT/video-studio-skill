@@ -1,5 +1,7 @@
 # Workflow: photo slideshow / montage / memories video
 
+**Style:** cinema (memories, weddings, travel) or editorial (portfolio, products). Start from the user's reference if they gave one (`briefing.md`).
+
 **Goal:** a moving, music-synced montage from photos (and optional clips).
 
 ## Steps

@@ -1,0 +1,87 @@
+{
+  "id": "comercial",
+  "name": "Comercial limpo",
+  "description": "Produto em primeiro plano: imagem clara e fiel, sans geométrica firme, cards brancos com cantos suaves, cor da marca como único acento. Transições de deslize consistentes e sons leves de interface.",
+  "use_when": "Anúncios, apresentação de produto, SaaS, e-commerce, lançamentos, vídeos de vendas.",
+  "feels_like": "vídeos de lançamento de produtos de tecnologia: limpo, confiante, direto.",
+  "fonts": {
+    "display": "Manrope",
+    "body": "Inter",
+    "serif": "Instrument Serif",
+    "impact": "Manrope",
+    "mono": "JetBrains Mono"
+  },
+  "tokens": {
+    "ink": "#0C0D10",
+    "paper": "#F7F7F5",
+    "accent": "#2F5BFF",
+    "accent_ink": "#FFFFFF",
+    "muted": "rgba(12,13,16,.58)",
+    "line": "rgba(12,13,16,.12)",
+    "ease_out": "cubic-bezier(.2,.9,.25,1)",
+    "ease_in_out": "cubic-bezier(.65,0,.35,1)",
+    "speed": "0.9",
+    "radius": "18px"
+  },
+  "template_params": {
+    "accent": "#2F5BFF",
+    "text_color": "#0C0D10",
+    "background": "#F7F7F5",
+    "panel": "rgba(255,255,255,.94)",
+    "card_color": "#FFFFFF",
+    "accent2": "#0C0D10",
+    "button_text": "#FFFFFF",
+    "highlight_text": "#FFFFFF",
+    "grain": false
+  },
+  "look": {
+    "id": "clean-commercial",
+    "strength": 0.6
+  },
+  "effects": [],
+  "effects_landscape": [],
+  "transitions": {
+    "default": "cut",
+    "soft": "push-left",
+    "chapter": "slide-cover",
+    "duration": 0.45
+  },
+  "captions": {
+    "style": "highlight-box",
+    "max_words": 4,
+    "params": {
+      "font": "\"Manrope\", sans-serif",
+      "weight": 800,
+      "size": 0.058,
+      "color": "#FFFFFF",
+      "box_color": "#2F5BFF",
+      "stroke": 0.0,
+      "shadow": "0 .05em .2em rgba(0,0,0,.45)",
+      "uppercase": false
+    }
+  },
+  "templates": {
+    "hook": "headline",
+    "name": "lower-third",
+    "feature": "feature-grid",
+    "stat": "stat-counter",
+    "offer": "offer-badge",
+    "cta": "cta-end",
+    "end": "end-screen"
+  },
+  "audio": {
+    "music_volume": 0.18,
+    "sfx_volume": 0.5,
+    "auto_transition_sfx": true,
+    "enhance_voice": true,
+    "loudness": -14
+  },
+  "pacing": {
+    "max_pause": 0.2,
+    "zooms": "punch-zoom 0.12 with fx/fy on product details",
+    "shot_length": "1.5–3 s"
+  },
+  "license": "MIT",
+  "order": 2,
+  "sample_title": "Conheça o novo Fluxo"
+}

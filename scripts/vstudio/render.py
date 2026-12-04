@@ -101,12 +101,17 @@ def render_template_clip(template: str, params: dict, duration: float, canvas: d
     if not (tdir / "index.html").exists():
         raise VSError(f"Unknown motion template '{template}'.", hint="Run `vstudio list motion`.")
     meta = load_json(tdir / "template.json")
-    full = merged_params(meta, params)
+    style = canvas.get("style")
+    styled = {}
+    if style:   # style colors/options fill the template's own params (the user's params still win)
+        tparams = meta.get("params") or {}
+        styled = {k: v for k, v in (style.get("template_params") or {}).items() if k in tparams}
+    full = merged_params(meta, {**styled, **(params or {})})
     for k, v in list(full.items()):   # local media paths (images, logos) -> file:// URLs
         if v:
             full[k] = _to_url(v, base or Path.cwd())
     return render_html(tdir / "index.html", out, width=canvas["width"], height=canvas["height"], fps=canvas["fps"],
-                       duration=duration, params=full, alpha=alpha)
+                       duration=duration, params=full, alpha=alpha, style=style)
 
 
 def _to_url(v, base: Path):
@@ -164,7 +169,7 @@ def normalize_clip(i: int, clip: dict, canvas: dict, base: Path, tmp: Path, tail
     last = "vfit"
     if clip.get("look"):
         lk = {"id": clip["look"]} if isinstance(clip["look"], str) else clip["look"]
-        parts.append(f"[{last}]{look_filter(lk['id'], float(lk.get('strength', 1.0)))}[vlook]")
+        parts.append(f"[{last}]{look_filter(lk.get('grade') or lk['id'], float(lk.get('strength', 1.0)))}[vlook]")
         last = "vlook"
     if "image" in clip and clip.get("motion", "slow-zoom") != "none":
         clip.setdefault("effects", []).insert(0, {"id": clip.get("motion", "slow-zoom")})
@@ -261,6 +266,10 @@ def render_project(project_path: str | Path, output: str | None = None, preset: 
     base = project_path.parent
     canvas = resolve_canvas(project, preset, preview)
     W, H, fps = canvas["width"], canvas["height"], canvas["fps"]
+    if project.get("style"):
+        from .styles import apply_style
+        project, canvas["style"] = apply_style(project, W, H)
+        step(f"style: {canvas['style']['name']}")
     out_path = Path(output or project.get("output", {}).get("path") or project_path.with_suffix(".mp4"))
     if not out_path.is_absolute():
         out_path = (base / out_path)
@@ -285,6 +294,10 @@ def render_project(project_path: str | Path, output: str | None = None, preset: 
             tr = c.get("transition") or project.get("default_transition")
             if isinstance(tr, str):
                 tr = {"id": tr}
+            if tr and canvas.get("style") and tr.get("id") in ("soft", "chapter", "default"):
+                st = canvas["style"]["transitions"]
+                tr = {**tr, "id": st[tr["id"]]}
+                tr.setdefault("duration", st.get("duration", 0.6))
             if tr and tr.get("id", "cut") != "cut":
                 d = transition_def(tr["id"])
                 dur = float(tr.get("duration", d["duration"]))
@@ -338,7 +351,7 @@ def final_pass(project: dict, base: Path, canvas: dict, joined: Path, total: flo
     look = project.get("look")
     if look:
         look = {"id": look} if isinstance(look, str) else look
-        add_chain(look_filter(look["id"], float(look.get("strength", 1.0))))
+        add_chain(look_filter(look.get("grade") or look["id"], float(look.get("strength", 1.0))))
     for k, ef in enumerate(project.get("effects", [])):
         ef = {"id": ef} if isinstance(ef, str) else ef
         lbl = f"g{k}"
@@ -385,7 +398,9 @@ def final_pass(project: dict, base: Path, canvas: dict, joined: Path, total: flo
     cap = project.get("captions")
     words_out = None
     if cap:
-        cap = {"style": cap} if isinstance(cap, str) else cap
+        cap = dict({"style": cap} if isinstance(cap, str) else cap)
+        if cap.get("avoid_overlays", True):
+            cap["hide"] = list(cap.get("hide", [])) + _bottom_overlay_ranges(project)
         cap_video, words_out = render_captions_overlay(cap, base, joined, total, canvas, tmp)
         if cap_video:
             inputs += ["-i", str(cap_video)]
@@ -478,6 +493,23 @@ def final_pass(project: dict, base: Path, canvas: dict, joined: Path, total: flo
         shutil.copy(words_out, dst)
         from .captions import words_to_srt
         words_to_srt(json.loads(Path(dst).read_text(encoding="utf-8")), out_path.with_suffix(".srt"))
+
+
+def _bottom_overlay_ranges(project: dict) -> list[list[float]]:
+    """Time ranges of overlays that sit in the lower part of the frame, where captions live."""
+    out = []
+    for ov in project.get("overlays", []):
+        if "template" not in ov:
+            continue
+        meta = load_json(LIBRARY / "motion" / ov["template"] / "template.json")
+        spec = (meta.get("params") or {}).get("position") or (meta.get("params") or {}).get("corner")
+        pos = (ov.get("params") or {}).get("position") or (spec.get("default") if isinstance(spec, dict) else None)
+        lower = meta.get("zone") == "bottom" or (meta.get("zone") != "edge" and isinstance(pos, str) and "bottom" in pos)
+        if lower:
+            start = parse_time(ov.get("start", 0))
+            dur = parse_time(ov["duration"]) if ov.get("duration") is not None else get_item_default_duration(ov["template"])
+            out.append([start, start + dur])
+    return out
 
 
 def _position(pos, margin: float, W: int, H: int) -> str:

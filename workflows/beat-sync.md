@@ -1,5 +1,7 @@
 # Workflow: cut on the beat (music videos, hype edits, montages)
 
+**Style:** criador or cinema. Start from the user's reference if they gave one (`briefing.md`).
+
 1. `vstudio beats music.mp3` → `onsets` (seconds) and `bpm_estimate`. Onsets are strong hits; for a steady
    grid use 60/bpm × N.
 2. Choose cut points: every hit for hype (fast), every 2nd/4th beat for calmer pacing. Clip lengths =

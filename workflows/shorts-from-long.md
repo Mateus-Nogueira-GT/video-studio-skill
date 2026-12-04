@@ -1,5 +1,7 @@
 # Workflow: long video / podcast → short vertical clips
 
+**Style:** criador. Start from the user's reference if they gave one (`briefing.md`).
+
 **Goal:** 3–10 standalone vertical clips (20–60 s) with hooks, captions and a CTA.
 
 ## Steps

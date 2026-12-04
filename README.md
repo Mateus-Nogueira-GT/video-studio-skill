@@ -1,53 +1,51 @@
-# 🎬 Video Studio Skill
+# Video Studio Skill
 
-**Um estúdio de edição de vídeo e motion design para o seu agente de IA.**
-Você pede em português normal ("coloca legendas dinâmicas", "transforma isso num anúncio") e o agente
-(Claude Code, Codex, Gemini CLI, Cursor, Copilot, OpenCode…) edita, renderiza, confere e entrega o vídeo pronto.
+Edição de vídeo e motion design para o seu agente de IA (Claude Code, Codex, Gemini CLI, Cursor, Copilot,
+OpenCode). Você manda o vídeo, mostra uma referência do que gosta, e o agente entrega o vídeo editado.
 
-[English version](README.en.md) · [Instalação automática](INSTALL_PROMPT.md) · [Biblioteca de efeitos](catalog/LIBRARY.md) · [Catálogo de 284 ferramentas](catalog/TOOLS.md)
+Roda no seu computador, de graça, sem enviar seus arquivos para lugar nenhum. Funciona no Windows, macOS e
+Linux. Código original sob licença MIT.
 
-- ✅ **Gratuito e local**: tudo roda no seu computador. Seus vídeos não são enviados para nenhum servidor.
-- ✅ **Sem saber programar**: você conversa; a parte técnica fica com o agente.
-- ✅ **Windows, macOS e Linux**.
-- ✅ **Código 100% original e licença MIT**: efeitos, transições, cores, sons e animações foram escritos para
-  este projeto. Pode usar em trabalhos comerciais.
+[English](README.en.md) · [Instalação automática](INSTALL_PROMPT.md) · [Estilos](references/styles.md) · [Biblioteca](catalog/LIBRARY.md) · [Ferramentas pesquisadas](catalog/TOOLS.md)
 
----
+## Como é usar
 
-## O que ela faz
+1. **Você manda o vídeo** e escreve algo simples, como "edita esse vídeo pra mim".
+2. **O agente analisa sozinho** (duração, formato, o que é falado) e responde com uma única pergunta, junto de
+   uma imagem com **o seu próprio vídeo em 5 estilos**:
 
-| Você pede… | O agente faz |
-|---|---|
-| "Adicione legendas dinâmicas no estilo dos grandes criadores" | Transcreve a fala, cria legendas palavra por palavra animadas (10 estilos) e um arquivo `.srt` |
-| "Edite este vídeo no estilo de um documentário" | Cor cinematográfica, granulação, títulos de capítulo, nomes na tela (lower thirds), legendas elegantes, música por baixo da voz |
-| "Transforme este vídeo em um anúncio de alta conversão" | Gancho nos 3 primeiros segundos, cortes rápidos, legendas, selo de oferta, chamada para ação, versões 9:16 e 4:5 |
-| "Crie uma animação profissional para minha marca" | Revelação de logo, tipografia cinética, encerramento — sem precisar de filmagem |
-| "Crie uma apresentação de produto com motion graphics" | Cenas de produto com destaques, cards de recursos, números animados, comparação, preço e CTA |
-| "Adicione transições cinematográficas e efeitos sonoros" | Transições com intenção (whip, zoom, flash, glitch…) com o som certo em cada uma |
-| "Tira as pausas e melhora o áudio" | Corte de silêncios, redução de ruído, voz mais presente, volume no padrão das redes |
-| "Faz uma versão vertical / quadrada / menor para o WhatsApp" | Reenquadra, comprime para caber no limite, gera GIF |
+   > Onde vai postar? E qual a cara que você quer? Escolha um número da imagem, me mande um vídeo ou print
+   > de uma edição que você gosta, ou me diga o nome de um criador que é referência pra você.
 
-**Na biblioteca:** 38 efeitos · 29 transições · 18 looks de cor · 10 estilos de legenda · 20 efeitos sonoros
-· 30 animações de motion graphics (16 sobreposições + 14 cenas) · 12 formatos de exportação. Veja tudo em [catalog/LIBRARY.md](catalog/LIBRARY.md).
+3. **Você responde em uma linha** ("o 3", ou manda um print, ou "igual ao canal X").
+4. **O agente edita com aquele estilo**: corta pausas, ajusta a cor (se você mandou referência, ele mede a cor
+   e o ritmo dela e aproxima o seu vídeo), coloca legendas, títulos e nomes na tela com a tipografia do estilo,
+   mistura música e sons, e mostra uma prévia antes de finalizar.
+5. **Ajustes em palavras normais**: "legenda maior", "mais rápido no começo", "tira a música".
 
-## Como funciona (em 30 segundos)
+## Os 5 estilos
 
-```
-Você: "coloca legendas e uma música calma"
-  │
-  ▼
-Agente lê o SKILL.md → escolhe o roteiro certo (workflows/) → monta um "projeto" (lista de cortes em JSON)
-  │
-  ▼
-Motor da skill (scripts/vstudio.py):  ffmpeg (corta, cor, efeitos, áudio)  +  navegador Chrome/Edge
-                                      invisível (desenha legendas e animações quadro a quadro)
-  │
-  ▼
-O agente olha uma "folha de contato" do resultado, corrige se preciso e te entrega o arquivo final.
-```
-O agente só carrega o que precisa para cada pedido (arquitetura modular), então ele continua rápido.
+Cada estilo é uma direção de arte completa: fontes, cores, cor da imagem, legenda, títulos, transições,
+sons e ritmo. As peças combinam entre si porque saem do mesmo estilo.
 
----
+| | Estilo | Para quê |
+|---|---|---|
+| 1 | Criador | Reels, TikTok e Shorts com alguém falando: cortes justos, legendas grandes e limpas, zoom só na ênfase |
+| 2 | Comercial limpo | Anúncios, produto, lançamentos: imagem clara, tipografia firme, cor da marca como acento |
+| 3 | Editorial | Marcas premium, design, opinião: tipografia em serifa, papel off-white, um acento vermelho, muito respiro |
+| 4 | Documental | Entrevistas e histórias: imagem natural com granulação, títulos em serifa, legendas discretas |
+| 5 | Cinema | Viagem, casamento, filmes de marca: cor de cinema, barras, títulos espaçados, fusões lentas |
+
+Também dá para pedir coisas pontuais sem estilo nenhum: "coloca legendas", "tira as pausas", "faz uma versão
+vertical", "comprime para o WhatsApp".
+
+## Como funciona por dentro
+
+O `SKILL.md` é curto e manda o agente para um roteiro (`workflows/`) conforme o pedido. O agente monta um
+projeto (uma lista de cortes em JSON) e renderiza com `scripts/vstudio.py`, um motor em Python sem dependências
+que usa o **ffmpeg** (cortes, cor, áudio, exportação) e o **Chrome ou Edge** que você já tem, em modo
+invisível, para desenhar legendas e animações quadro a quadro. Antes de entregar, o agente olha os quadros do
+resultado e corrige o que estiver errado.
 
 ## Instalação
 
@@ -119,7 +117,7 @@ Fedora: `sudo dnf install ffmpeg-free python3 git chromium` · Arch: `sudo pacma
 | ffmpeg | Corta, aplica cor/efeitos, mistura áudio, exporta | Sim | Grátis |
 | Chrome, Edge ou Chromium | Desenha motion graphics e legendas animadas | Para animações e legendas | Grátis |
 | Transcrição (Whisper) | Entende a fala para criar legendas e achar trechos | Para legendas automáticas | Grátis, local |
-| Fontes OFL | Tipografia mais bonita (Montserrat, Anton, Inter…) | Não | Grátis (`vstudio fonts install`) |
+| Fontes (licença OFL) | A tipografia de cada estilo; baixadas sozinhas no primeiro uso | Automático | Grátis |
 
 **Transcrição (legendas automáticas)** — escolha uma (o agente pode instalar para você):
 - Mais simples em qualquer sistema: instale o [uv](https://docs.astral.sh/uv/getting-started/installation/) e rode
@@ -135,7 +133,12 @@ Confira tudo a qualquer momento com **`python3 scripts/vstudio.py doctor`** e fa
 ## Como usar
 
 Converse normalmente com seu agente e diga **onde está o vídeo** (arraste o arquivo para a conversa ou cole o
-caminho). Exemplos para copiar e colar:
+caminho). O mais simples de todos:
+
+- `Edita esse vídeo pra mim: ~/Desktop/video.mp4` — o agente faz as perguntas certas e mostra os estilos.
+- `Edita esse vídeo no estilo deste aqui: ~/Desktop/video.mp4, referência ~/Desktop/referencia.mp4`
+
+Pedidos mais específicos, para copiar e colar:
 
 **Legendas**
 - `Adicione legendas dinâmicas no estilo dos grandes criadores no vídeo ~/Desktop/video.mp4. Destaque as palavras em amarelo.`
@@ -173,8 +176,9 @@ caminho). Exemplos para copiar e colar:
 
 ```
 SKILL.md                ← ponto de entrada que o agente lê primeiro (curto, aponta para o resto)
-workflows/              ← 13 roteiros de edição (documentário, anúncio, legendas, marca, produto, shorts…)
+workflows/              ← 14 roteiros (briefing com referência, documentário, anúncio, legendas, marca, produto…)
 library/
+  styles/               ← 5 estilos completos (criador, comercial, editorial, documental, cinema)
   effects/              ← 38 efeitos (zoom, tremor, glitch, granulação, luz, VHS, censura…)
   transitions/          ← 29 transições (whip, zoom, flash, glitch, íris, cortina…)
   looks/                ← 18 looks de cor (LUTs geradas: teal & orange, filme quente, noir…)

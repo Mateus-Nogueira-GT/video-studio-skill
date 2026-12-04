@@ -1,5 +1,7 @@
 # Workflow: product presentation / demo / launch video with motion graphics
 
+**Style:** comercial (brand accent) · editorial for premium/design products. Start from the user's reference if they gave one (`briefing.md`).
+
 **Goal:** a clear, premium product video: hook → product hero → features → proof/numbers → price/CTA.
 Works with product photos, screenshots, screen recordings, or footage.
 

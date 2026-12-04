@@ -142,7 +142,8 @@ render a motion-graphics template (optionally over a video).
 ```
 vstudio motion [-h] [--params PARAMS] [--duration DURATION]
                       [--preset PRESET] [--size SIZE] [--over OVER]
-                      [--start START] [--opaque] [--still STILL] [-o OUTPUT]
+                      [--start START] [--opaque] [--still STILL]
+                      [--style STYLE] [-o OUTPUT]
                       template
 ```
 
@@ -154,6 +155,7 @@ vstudio motion [-h] [--params PARAMS] [--duration DURATION]
 - `--start` 
 - `--opaque` 
 - `--still` only save a PNG of the frame at this time (instant layout check)
+- `--style` apply a style's fonts and colors (vstudio styles list)
 - `-o, --output` 
 
 ## `reframe`
@@ -342,6 +344,31 @@ vstudio silences [-h] [--threshold THRESHOLD]
 
 - `--threshold`  (default: -32)
 - `--min-silence`  (default: 0.45)
+
+## `styles`
+
+art-direction styles: list, show, or board (user's video in every style).
+
+```
+vstudio styles [-h] [--at AT] [--only ONLY] [--words WORDS] [-o OUTPUT]
+                      {list,show,board} [target]
+```
+
+- `--at` board: which second of the video to show
+- `--only` board: comma-separated style ids
+- `--words` board: words.json to use real speech in the caption sample
+- `-o, --output` 
+
+## `reference`
+
+analyze a reference video/image (pace, color) and suggest a style.
+
+```
+vstudio reference [-h] [--match MATCH] [-o OUTPUT] file
+```
+
+- `--match` the user's footage: also compute a color grade that matches the reference
+- `-o, --output` with --match: save the look as JSON (use as project "look")
 
 ## `models`
 

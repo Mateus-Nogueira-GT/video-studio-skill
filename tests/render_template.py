@@ -23,17 +23,34 @@ def main():
     ap.add_argument("--duration", type=float)
     ap.add_argument("--fps", type=float, default=30)
     ap.add_argument("--params", default="{}")
+    ap.add_argument("--style", help="apply a style (library/styles): fonts, colors, tokens")
+    ap.add_argument("--still", type=float, help="only a PNG at this time (fast)")
     ap.add_argument("--out", default=str(Path.home() / ".video-studio-skill" / "dev"))
     a = ap.parse_args()
     tdir = LIBRARY / "motion" / a.id
     meta = load_json(tdir / "template.json")
     params = {k: v.get("default") for k, v in meta.get("params", {}).items()}
+    style = None
+    if a.style:
+        from vstudio.styles import resolve
+        from vstudio.fonts import ensure
+        style = resolve(a.style)
+        ensure([f for f in style["fonts"].values() if f])
+        params.update({k: v for k, v in style.get("template_params", {}).items() if k in params})
     params.update(json.loads(a.params))
     w, h = map(int, a.size.lower().split("x"))
     dur = a.duration or meta.get("default_duration", 5)
     alpha = meta.get("kind") == "overlay"
-    out = Path(a.out) / f"{a.id}-{w}x{h}"
-    video = render_html(tdir / "index.html", out, width=w, height=h, fps=a.fps, duration=dur, params=params, alpha=alpha)
+    out = Path(a.out) / f"{a.id}-{w}x{h}" if not a.style else Path(a.out) / f"{a.id}-{w}x{h}-{a.style}"
+    if a.still is not None:
+        from vstudio.browser import screenshot_html
+        png = screenshot_html(tdir / "index.html", str(out) + f"-{a.still:g}s.png", width=w, height=h, t=a.still,
+                              params=params, duration=dur, alpha=False, style=style,
+                              background={"r": 92, "g": 98, "b": 106, "a": 1} if alpha else None)
+        print(json.dumps({"still": str(png)}))
+        return
+    video = render_html(tdir / "index.html", out, width=w, height=h, fps=a.fps, duration=dur, params=params, alpha=alpha,
+                        style=style)
     n = round(dur * a.fps)
     picks = [int(n * k / 6) for k in range(6)]
     sel = "+".join(f"eq(n\\,{p})" for p in picks)

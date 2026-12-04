@@ -108,6 +108,8 @@ def shortcuts():
         ("compress", ["compress", str(talk), "0.5", "-o", str(out / "small.mp4")], out / "small.mp4"),
         ("concat", ["concat", m["h"], m["v"], "-o", str(out / "cat.mp4"), "--preset", "preview"], out / "cat.mp4"),
         ("beats", ["beats", m["music"]], None),
+        ("reference", ["reference", m["h"], "--match", m["v"], "-o", str(out / "look.json")], out / "look.json"),
+        ("styles list", ["styles", "list"], None),
         ("scenes", ["scenes", str(out / "cat.mp4")], None),
         ("sfx", ["sfx", "whoosh", "-o", str(out / "w.wav")], out / "w.wav"),
         ("list", ["list", "all", "--json"], None),
@@ -117,6 +119,8 @@ def shortcuts():
         jobs += [
             ("motion standalone", ["motion", "lower-third", "--size", "640x360", "--duration", "2", "-o", str(out / "lt.mov")], out / "lt.mov"),
             ("motion --over (keeps 16:9)", ["motion", "headline", "--over", m["h"], "--duration", "2", "-o", str(out / "over.mp4")], out / "over.mp4"),
+            ("styles board", ["styles", "board", m["v"], "-o", str(out / "board.png")], out / "board.png"),
+            ("motion --style --still", ["motion", "lower-third", "--style", "documental", "--still", "2", "-o", str(out / "lt.png")], out / "lt.png"),
             ("captions", ["captions", m["v"], "--words", str(MEDIA / "words.json"), "--style", "karaoke", "-o", str(out / "cap.mp4")], out / "cap.mp4"),
         ]
         if available_engines():
@@ -134,6 +138,20 @@ def shortcuts():
         check("tight cut removes word gaps", ff.probe(out / "tight.mp4")["duration"] < 5.5)
     if (out / "small.mp4").exists():
         check("compress respects size", (out / "small.mp4").stat().st_size < 0.6 * 1024 * 1024)
+    from vstudio.render import render_project
+    # every style renders a full project (captions + overlay + transitions + grade)
+    if find_browser():
+        for sid in library_items("styles"):
+            proj = out / f"style_{sid}.json"
+            proj.write_text(json.dumps({"style": sid, "output": {"preset": "preview", "path": str(out / f"style_{sid}.mp4")},
+                                        "clips": [{"src": m["h"], "out": 2, "transition": "soft"}, {"src": m["v"], "out": 2}],
+                                        "overlays": [{"template": "lower-third", "start": 0.3, "duration": 2}],
+                                        "captions": {"source": str(MEDIA / "words.json")}}), encoding="utf-8")
+            try:
+                res = render_project(proj)
+                check(f"style {sid} renders a full project", Path(res).exists())
+            except Exception as e:  # noqa: BLE001
+                check(f"style {sid}", False, str(e))
     # presets with special containers
     from vstudio.render import render_project
     for preset, ext in (("master", ".mov"), ("gif", ".gif")):
