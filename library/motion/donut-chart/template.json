@@ -1,0 +1,75 @@
+{
+  "id": "donut-chart",
+  "name": "Donut chart",
+  "kind": "scene",
+  "family": "data",
+  "description": "Segments sweep in one after another around a ring; the first segment is in the accent, others in quiet tones of the text color; the center shows the highlighted share; legend with percentages.",
+  "use_when": "Shares of a whole: budget split, market share, time split, survey answers (2–6 parts).",
+  "default_duration": 5,
+  "params": {
+    "kicker": {
+      "type": "text",
+      "default": "",
+      "description": "Small label above the title. Empty hides it."
+    },
+    "title": {
+      "type": "text",
+      "default": "Para onde vai o orçamento",
+      "description": "Chart title. Empty hides it."
+    },
+    "data": {
+      "type": "list",
+      "default": [
+        {
+          "label": "Anúncios",
+          "value": 45
+        },
+        {
+          "label": "Produção",
+          "value": 30
+        },
+        {
+          "label": "Ferramentas",
+          "value": 15
+        },
+        {
+          "label": "Outros",
+          "value": 10
+        }
+      ],
+      "description": "List of {label, value}. Also accepts 'Jan: 120' strings or [label, value] pairs. Values may be written 1.234,5 or 1,234.5."
+    },
+    "center_label": {
+      "type": "text",
+      "default": "",
+      "description": "Small text under the center number. Empty = the first label."
+    },
+    "source": {
+      "type": "text",
+      "default": "",
+      "description": "Small source note at the bottom (e.g. 'Fonte: IBGE 2025'). Empty hides it."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color (the style sets it)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text color (the style sets it)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

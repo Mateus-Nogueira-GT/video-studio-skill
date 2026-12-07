@@ -1,0 +1,70 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<link rel="stylesheet" href="../_runtime/kit.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* timeline (MIT): a line draws across (16:9) or down (9:16); milestones appear as it passes them. */
+  .track { position: absolute; background: var(--rule); }
+  .prog { position: absolute; background: var(--accent); }
+  .ms { position: absolute; display: flex; flex-direction: column; gap: calc(var(--u) * 1); }
+  .ms .dot { position: absolute; width: calc(var(--u) * 1.6); height: calc(var(--u) * 1.6); border-radius: 50%;
+             background: var(--background); border: calc(var(--u) * .35) solid var(--accent); }
+  .ms .date { font: 600 calc(var(--u) * 3.2)/1 var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .ms .lab { color: var(--text_color); max-width: 11em; }
+  .vs-portrait .ms .date { font-size: calc(var(--u) * 4.6); }
+  /* horizontal */
+  .h .track, .h .prog { left: 0; right: 0; top: 50%; height: 2px; }
+  .h .ms { transform: translateX(-50%); align-items: center; text-align: center; }
+  .h .ms.up { bottom: calc(50% + var(--u) * 3); }
+  .h .ms.down { top: calc(50% + var(--u) * 3); }
+  .h .ms .dot { left: 50%; transform: translate(-50%, -50%); }
+  .h .ms.up .dot { bottom: calc(var(--u) * -3); transform: translate(-50%, 50%); }
+  .h .ms.down .dot { top: calc(var(--u) * -3); }
+  /* vertical */
+  .v .track, .v .prog { top: 0; bottom: 0; left: calc(var(--u) * 1); width: 2px; }
+  .v .ms { left: calc(var(--u) * 6); transform: translateY(-50%); }
+  .v .ms .dot { left: calc(var(--u) * -5.8); top: 50%; transform: translateY(-50%); }
+</style></head>
+<body>
+  <div class="bg"></div>
+  <div class="exit"><div class="chart">
+    <div class="head"><div class="kicker" data-text="kicker"></div><div class="title" data-text="title"></div></div>
+    <div class="plot"><div class="track"></div><div class="prog"></div></div>
+  </div></div>
+<script>
+window.vsSetup = async (vs) => {
+  const vert = vs.meta.width / vs.meta.height < 0.8;
+  document.documentElement.classList.add(vert ? "v" : "h");
+  const items = vs.list("items").slice(0, 6).map(it => {
+    if (it && typeof it === "object") return { date: String(it.date ?? it.label ?? ""), label: String(it.label && it.date ? it.label : it.text ?? "") };
+    const m = String(it).match(/^(.*?)[:–—-]\s*(.+)$/);
+    return m ? { date: m[1].trim(), label: m[2].trim() } : { date: String(it), label: "" };
+  });
+  const plot = document.querySelector(".plot"), n = items.length;
+  const pos = i => n === 1 ? 0.5 : 0.06 + 0.88 * i / (n - 1);
+  const els = items.map((it, i) => {
+    const el = document.createElement("div"); el.className = "ms" + (vert ? "" : i % 2 ? " down" : " up");
+    el.innerHTML = `<span class="dot"></span><div class="date"></div><div class="lab"></div>`;
+    el.querySelector(".date").textContent = it.date; el.querySelector(".lab").textContent = it.label;
+    if (vert) el.style.top = pos(i) * 100 + "%"; else el.style.left = pos(i) * 100 + "%";
+    plot.appendChild(el); return el;
+  });
+  const prog = document.querySelector(".prog"), head = document.querySelector(".head");
+  const D = vs.meta.duration / vs.speed, run = Math.max(1.2, D - 2.2);
+  vs.onSeek(t => {
+    const kh = vs.at(t, 0, 0.6, "outExpo");
+    head.style.opacity = kh; head.style.transform = `translateY(${(1 - kh) * 12}px)`;
+    const k = vs.at(t, 0.5, run, "inOutCubic");
+    prog.style[vert ? "bottom" : "right"] = (1 - k) * 100 + "%";
+    els.forEach((el, i) => {
+      // appear as the line reaches the milestone
+      const reach = vs.clamp((k - pos(i) + 0.02) / 0.1);
+      el.style.opacity = reach;
+      const off = (1 - vs.ease.outCubic(reach)) * 14;
+      el.style.translate = vert ? `${off}px 0` : `0 ${el.classList.contains("down") ? off : -off}px`;
+    });
+  });
+};
+</script>
+</body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<link rel="stylesheet" href="../_runtime/kit.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* progress-ring (MIT): the ring fills while the number counts up. */
+  .frame { align-items: center; text-align: center; gap: calc(var(--u) * 4); }
+  .ring { position: relative; width: calc(var(--u) * 34); height: calc(var(--u) * 34); }
+  .vs-portrait .ring { width: calc(var(--u) * 52); height: calc(var(--u) * 52); }
+  svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  circle { fill: none; stroke-width: 7; }
+  .bgc { stroke: var(--soft); }
+  .fg { stroke: var(--accent); stroke-linecap: round; }
+  .num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+         font: 600 calc(var(--u) * 9)/1 var(--font-display); letter-spacing: -.03em; }
+  .vs-portrait .num { font-size: calc(var(--u) * 13); }
+  .num small { font-size: .45em; color: var(--mute); margin-left: .05em; align-self: center; }
+  .label { font: 400 calc(var(--u) * 2.8)/1.3 var(--font-body); max-width: 16em; text-wrap: balance; }
+  .vs-portrait .label { font-size: calc(var(--u) * 4); }
+  .kicker:empty, .label:empty { display: none; }
+</style></head>
+<body>
+  <div class="bg"></div>
+  <div class="exit"><div class="frame">
+    <div class="kicker" data-text="kicker"></div>
+    <div class="ring"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44"/></svg>
+      <div class="num"><span class="v"></span><small>%</small></div></div>
+    <div class="label" data-text="label"></div>
+  </div></div>
+<script>
+window.vsSetup = async (vs) => {
+  const target = vs.clamp(Number(String(vs.params.value).replace(",", ".")) || 0, 0, 100);
+  const dec = Number(vs.params.decimals) || 0;
+  const fg = document.querySelector(".fg"), v = document.querySelector(".v"), C = 2 * Math.PI * 44;
+  fg.style.strokeDasharray = C + " " + C;
+  const ring = document.querySelector(".ring"), label = document.querySelector(".label"), kick = document.querySelector(".kicker");
+  vs.onSeek(t => {
+    const kr = vs.at(t, 0, 0.6, "outExpo");
+    ring.style.opacity = kr; ring.style.transform = `scale(${0.94 + 0.06 * kr})`;
+    kick.style.opacity = kr;
+    const k = vs.at(t, 0.3, 1.6, "outCubic");
+    fg.style.strokeDashoffset = C * (1 - target / 100 * k);
+    fg.style.opacity = k > 0 ? 1 : 0;
+    v.textContent = vs.fmt(target * k, dec);
+    const kl = vs.at(t, 0.9, 0.7, "outExpo");
+    label.style.opacity = kl; label.style.transform = `translateY(${(1 - kl) * 0.5}em)`;
+  });
+};
+</script>
+</body></html>

@@ -1,0 +1,65 @@
+{
+  "id": "timeline",
+  "name": "Timeline",
+  "kind": "scene",
+  "family": "data",
+  "description": "A line draws across (16:9) or down (9:16) while milestones appear in order: date in the accent, short label under it.",
+  "use_when": "Company/brand history, project roadmap, 'how I got here', steps over time, launches.",
+  "default_duration": 6,
+  "params": {
+    "kicker": {
+      "type": "text",
+      "default": "",
+      "description": "Small label above the title. Empty hides it."
+    },
+    "title": {
+      "type": "text",
+      "default": "Nossa história",
+      "description": "Chart title. Empty hides it."
+    },
+    "items": {
+      "type": "list",
+      "default": [
+        {
+          "date": "2019",
+          "label": "Primeiro vídeo"
+        },
+        {
+          "date": "2021",
+          "label": "10 mil seguidores"
+        },
+        {
+          "date": "2023",
+          "label": "Curso lançado"
+        },
+        {
+          "date": "2026",
+          "label": "Estúdio próprio"
+        }
+      ],
+      "description": "List of {date, label} (2–6). Also accepts '2019: Primeiro vídeo' strings."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color (the style sets it)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text color (the style sets it)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

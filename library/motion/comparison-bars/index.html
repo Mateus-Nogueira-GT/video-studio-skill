@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<link rel="stylesheet" href="../_runtime/kit.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* comparison-bars (MIT): each metric has two bars growing side by side; the second series is the accent. */
+  .legend { display: flex; gap: calc(var(--u) * 3); }
+  .key { display: flex; align-items: center; gap: .6em; font: 500 calc(var(--u) * 1.9)/1 var(--font-body); }
+  .vs-portrait .key { font-size: calc(var(--u) * 2.8); }
+  .key::before { content: ""; width: 1em; height: 1em; border-radius: 2px; background: var(--c); }
+  .rows { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 4.5); }
+  .row { display: flex; flex-direction: column; gap: calc(var(--u) * 1.2); }
+  .row .lab { color: var(--text_color); font-weight: 500; }
+  .pair { display: flex; flex-direction: column; gap: calc(var(--u) * .8); }
+  .b { display: flex; align-items: center; gap: calc(var(--u) * 1.4); }
+  .f { height: calc(var(--u) * 3.2); border-radius: 0 var(--radius, 2px) var(--radius, 2px) 0; }
+  .vs-portrait .f { height: calc(var(--u) * 4.2); }
+  .b.l .f { background: color-mix(in srgb, var(--text_color) 24%, transparent); }
+  .b.r .f { background: var(--accent); }
+  .b .val { font-size: calc(var(--u) * 2); }
+  .vs-portrait .b .val { font-size: calc(var(--u) * 3); }
+  .b.l .val { color: var(--mute); }
+  .b.r .val { color: var(--accent); }
+</style></head>
+<body>
+  <div class="bg"></div>
+  <div class="exit"><div class="chart">
+    <div class="head"><div class="kicker" data-text="kicker"></div><div class="title" data-text="title"></div>
+      <div class="legend"><span class="key kl" style="--c: color-mix(in srgb, var(--text_color) 24%, transparent)" data-text="left_label"></span>
+        <span class="key kr" style="--c: var(--accent)" data-text="right_label"></span></div></div>
+    <div class="plot"><div class="rows"></div></div>
+    <div class="source" data-text="source"></div>
+  </div></div>
+<script>
+window.vsSetup = async (vs) => {
+  const P = vs.params;
+  const toN = v => { const n = Number(String(v ?? 0).replace(/\./g, "").replace(",", ".")); return isFinite(n) ? n : 0; };
+  const rows = vs.list("rows").slice(0, 5).map(r => ({ label: String(r.label ?? ""), l: typeof r.left === "number" ? r.left : toN(r.left), r: typeof r.right === "number" ? r.right : toN(r.right) }));
+  const max = Math.max(1e-9, ...rows.flatMap(r => [r.l, r.r]));
+  const dec = Number(P.decimals) || 0, show = v => `${P.prefix || ""}${vs.fmt(v, dec)}${P.suffix || ""}`;
+  const box = document.querySelector(".rows");
+  const els = rows.map(r => {
+    const el = document.createElement("div"); el.className = "row";
+    el.innerHTML = `<div class="lab"></div><div class="pair"><div class="b l"><div class="f"></div><div class="val"></div></div>
+                    <div class="b r"><div class="f"></div><div class="val"></div></div></div>`;
+    el.querySelector(".lab").textContent = r.label; box.appendChild(el);
+    return { el, fl: el.querySelector(".l .f"), fr: el.querySelector(".r .f"), vl: el.querySelector(".l .val"), vr: el.querySelector(".r .val"), r };
+  });
+  try { await document.fonts.ready; } catch (e) {}
+  els.forEach(e => { e.vl.textContent = show(e.r.l); e.vr.textContent = show(e.r.r); });
+  // Fit all rows in the plot height.
+  const plotH = document.querySelector(".plot").getBoundingClientRect().height, rowsH = box.scrollHeight;
+  const z = Math.min(1, plotH / Math.max(1, rowsH));
+  box.style.zoom = z;
+  const W = document.querySelector(".plot").getBoundingClientRect().width / z - Math.max(...els.map(e => e.vr.getBoundingClientRect().width)) - 30;
+  const head = document.querySelector(".head"), src = document.querySelector(".source");
+  vs.onSeek(t => {
+    const kh = vs.at(t, 0, 0.6, "outExpo");
+    head.style.opacity = kh; head.style.transform = `translateY(${(1 - kh) * 12}px)`;
+    src.style.opacity = vs.at(t, 1.4, 0.6);
+    els.forEach((e, i) => {
+      e.el.style.opacity = vs.at(t, 0.3 + i * 0.15, 0.5);
+      const kl = vs.at(t, 0.4 + i * 0.15, 1.0, "outExpo"), kr = vs.at(t, 0.75 + i * 0.15, 1.1, "outExpo");
+      e.fl.style.width = Math.max(2, W * Math.max(0, e.r.l) / max * kl) + "px";
+      e.fr.style.width = Math.max(2, W * Math.max(0, e.r.r) / max * kr) + "px";
+      e.vl.textContent = show(e.r.l * kl); e.vr.textContent = show(e.r.r * kr);
+    });
+  });
+};
+</script>
+</body></html>

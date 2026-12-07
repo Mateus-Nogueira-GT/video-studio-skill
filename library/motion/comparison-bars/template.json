@@ -1,0 +1,94 @@
+{
+  "id": "comparison-bars",
+  "name": "Comparison bars (before/after)",
+  "kind": "scene",
+  "family": "data",
+  "description": "Rows of metrics, each with two bars (e.g. Antes / Depois or Nós / Eles) growing side by side; the right-hand series is in the accent, values count up.",
+  "use_when": "Before/after results, us vs competitors, plan A vs plan B, case studies.",
+  "default_duration": 5,
+  "params": {
+    "kicker": {
+      "type": "text",
+      "default": "",
+      "description": "Small label above the title. Empty hides it."
+    },
+    "title": {
+      "type": "text",
+      "default": "Antes e depois da edição",
+      "description": "Chart title. Empty hides it."
+    },
+    "left_label": {
+      "type": "text",
+      "default": "Antes",
+      "description": "Name of the first series (quiet color)."
+    },
+    "right_label": {
+      "type": "text",
+      "default": "Depois",
+      "description": "Name of the second series (accent)."
+    },
+    "rows": {
+      "type": "list",
+      "default": [
+        {
+          "label": "Retenção",
+          "left": 31,
+          "right": 58
+        },
+        {
+          "label": "Compartilhamentos",
+          "left": 12,
+          "right": 40
+        },
+        {
+          "label": "Comentários",
+          "left": 18,
+          "right": 27
+        }
+      ],
+      "description": "List of {label, left, right} (1–5)."
+    },
+    "prefix": {
+      "type": "text",
+      "default": "",
+      "description": "Before each value (e.g. 'R$ ')."
+    },
+    "suffix": {
+      "type": "text",
+      "default": "%",
+      "description": "After each value."
+    },
+    "decimals": {
+      "type": "number",
+      "default": 0,
+      "description": "Decimal places shown."
+    },
+    "source": {
+      "type": "text",
+      "default": "",
+      "description": "Small source note at the bottom (e.g. 'Fonte: IBGE 2025'). Empty hides it."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color (the style sets it)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text color (the style sets it)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

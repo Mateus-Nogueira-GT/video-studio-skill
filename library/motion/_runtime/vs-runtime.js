@@ -49,6 +49,23 @@
       }
       return Array.isArray(v) ? v : v ? [v] : [];
     },
+    // Data series: [{label, value}] from objects, [label, value] pairs, "label: 12,5" strings or bare numbers.
+    // Numbers accept Brazilian (1.234,5) or English (1,234.5) writing. Missing/invalid values become 0.
+    data(name) {
+      const num = v => {
+        if (typeof v === "number") return isFinite(v) ? v : 0;
+        let s = String(v ?? "").replace(/[^\d,.\-]/g, "");
+        if (/,\d{1,2}$/.test(s) || (s.includes(",") && s.includes(".") && s.lastIndexOf(",") > s.lastIndexOf("."))) s = s.replace(/\./g, "").replace(",", ".");
+        else s = s.replace(/,/g, "");
+        const n = parseFloat(s); return isFinite(n) ? n : 0;
+      };
+      return this.list(name).map((it, i) => {
+        if (it && typeof it === "object" && !Array.isArray(it)) return { ...it, label: String(it.label ?? it.name ?? ""), value: num(it.value) };
+        if (Array.isArray(it)) return { label: String(it[0] ?? ""), value: num(it[1]) };
+        const m = String(it).match(/^(.*?)[:=]\s*([-\d.,]+)\s*$/);
+        return m ? { label: m[1].trim(), value: num(m[2]) } : { label: String(i + 1), value: num(it) };
+      });
+    },
     // Replace the text of el by spans (".vs-w" words, ".vs-c" chars inside words). Returns the spans.
     split(el, mode = "words") {
       const text = el.textContent.trim().replace(/\s+/g, " ");

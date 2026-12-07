@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<link rel="stylesheet" href="../_runtime/kit.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* bar-chart (MIT): bars grow in turn, values count up, one bar in the accent. */
+  .bars { position: absolute; inset: 0; display: flex; gap: calc(var(--u) * 2.4); }
+  /* columns (landscape / square) */
+  .cols .bars { align-items: stretch; border-bottom: 1px solid var(--rule); }
+  .cols .bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: calc(var(--u) * 1); min-width: 0; }
+  .cols .bf { width: 100%; max-width: calc(var(--u) * 16); border-radius: var(--radius, 2px) var(--radius, 2px) 0 0; }
+  .cols .lab { position: absolute; bottom: calc(var(--u) * -3.4); width: 100%; text-align: center; }
+  .cols .bar { position: relative; }
+  /* rows (portrait) */
+  .rows .bars { flex-direction: column; justify-content: center; gap: calc(var(--u) * 4.2); }
+  .rows .bar { display: grid; grid-template-columns: 1fr; gap: calc(var(--u) * 1.2); }
+  .rows .track { display: flex; align-items: center; gap: calc(var(--u) * 1.6); }
+  .rows .bf { height: calc(var(--u) * 5); border-radius: 0 var(--radius, 2px) var(--radius, 2px) 0; flex: none; }
+  .bf { background: color-mix(in srgb, var(--text_color) 22%, transparent); }
+  .bar.hi .bf { background: var(--accent); }
+  .bar.hi .val { color: var(--accent); }
+</style></head>
+<body>
+  <div class="bg"></div>
+  <div class="exit"><div class="chart">
+    <div class="head"><div class="kicker" data-text="kicker"></div><div class="title" data-text="title"></div></div>
+    <div class="plot"><div class="bars"></div></div>
+    <div class="source" data-text="source"></div>
+  </div></div>
+<script>
+window.vsSetup = async (vs) => {
+  const P = vs.params, root = document.documentElement;
+  const rows = vs.meta.width / vs.meta.height < 0.8;
+  root.classList.add(rows ? "rows" : "cols");
+  const data = vs.data("data").slice(0, rows ? 7 : 10);
+  const max = Math.max(1e-9, ...data.map(d => Math.max(0, d.value)));
+  const hiKey = String(P.highlight || "").trim().toLowerCase();
+  const hiIdx = hiKey === "none" ? -1 : hiKey ? data.findIndex(d => d.label.toLowerCase() === hiKey)
+              : data.reduce((b, d, i) => (d.value > data[b].value ? i : b), 0);
+  const dec = Number(P.decimals) || 0, show = v => `${P.prefix || ""}${vs.fmt(v, dec)}${P.suffix || ""}`;
+  const box = document.querySelector(".bars");
+  const els = data.map((d, i) => {
+    const b = document.createElement("div"); b.className = "bar" + (i === hiIdx ? " hi" : "");
+    b.innerHTML = rows ? `<div class="lab"></div><div class="track"><div class="bf"></div><div class="val"></div></div>`
+                       : `<div class="val"></div><div class="bf"></div><div class="lab"></div>`;
+    b.querySelector(".lab").textContent = d.label;
+    box.appendChild(b);
+    return { b, fill: b.querySelector(".bf"), val: b.querySelector(".val"), lab: b.querySelector(".lab"), d };
+  });
+  try { await document.fonts.ready; } catch (e) {}
+  const plot = document.querySelector(".plot").getBoundingClientRect();
+  // room for the value label next to / above the bar
+  els.forEach(e => e.val.textContent = show(e.d.value));
+  const valRoom = Math.max(...els.map(e => rows ? e.val.getBoundingClientRect().width : e.val.getBoundingClientRect().height)) + 24;
+  const full = rows ? plot.width - valRoom : plot.height - valRoom - 10;
+  const head = document.querySelector(".head"), src = document.querySelector(".source");
+  vs.onSeek(t => {
+    const kh = vs.at(t, 0, 0.6, "outExpo");
+    head.style.opacity = kh; head.style.transform = `translateY(${(1 - kh) * 12}px)`;
+    src.style.opacity = vs.at(t, 1.2, 0.6);
+    els.forEach((e, i) => {
+      const k = vs.at(t, 0.35 + i * 0.12, 1.1, "outExpo");
+      const size = Math.max(rows ? 2 : 2, full * Math.max(0, e.d.value) / max * k);
+      if (rows) e.fill.style.width = size + "px"; else e.fill.style.height = size + "px";
+      e.val.textContent = show(e.d.value * k);
+      e.val.style.opacity = vs.at(t, 0.45 + i * 0.12, 0.4);
+      e.lab.style.opacity = vs.at(t, 0.25 + i * 0.12, 0.5);
+    });
+  });
+};
+</script>
+</body></html>

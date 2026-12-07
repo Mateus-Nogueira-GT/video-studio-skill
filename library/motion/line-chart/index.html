@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<link rel="stylesheet" href="../_runtime/kit.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<script src="../_vendor/d3.min.js"></script>
+<style>
+  /* line-chart (MIT, uses d3 ISC): the line draws across the period; the last point gets its value. */
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .line { fill: none; stroke: var(--accent); stroke-width: calc(var(--u) * .5); stroke-linecap: round; stroke-linejoin: round; }
+  .area { fill: color-mix(in srgb, var(--accent) 10%, transparent); stroke: none; }
+  .base { stroke: var(--rule); stroke-width: 1; }
+  .dot { fill: var(--background); stroke: var(--accent); stroke-width: calc(var(--u) * .4); }
+  .end { position: absolute; display: flex; flex-direction: column; gap: calc(var(--u) * .6); transform: translate(-100%, -130%); text-align: right; }
+  .end .val { font-size: calc(var(--u) * 4.4); color: var(--accent); }
+  .vs-portrait .end .val { font-size: calc(var(--u) * 6); }
+  .xl { position: absolute; bottom: calc(var(--u) * -3.6); }
+  .xl.last { transform: translateX(-100%); }
+</style></head>
+<body>
+  <div class="bg"></div>
+  <div class="exit"><div class="chart">
+    <div class="head"><div class="kicker" data-text="kicker"></div><div class="title" data-text="title"></div></div>
+    <div class="plot"><svg></svg><div class="end"><div class="val"></div><div class="lab"></div></div>
+      <div class="xl lab first"></div><div class="xl lab last"></div></div>
+    <div class="source" data-text="source"></div>
+  </div></div>
+<script>
+window.vsSetup = async (vs) => {
+  const P = vs.params;
+  let data = vs.data("data");
+  if (data.length < 2) data = data.length ? [data[0], data[0]] : [{ label: "", value: 0 }, { label: "", value: 0 }];
+  const plot = document.querySelector(".plot"), R = plot.getBoundingClientRect();
+  const W = R.width, H = R.height, top = H * 0.22;
+  const vals = data.map(d => d.value), lo = Math.min(0, ...vals), hi = Math.max(...vals);
+  const x = d3.scalePoint().domain(d3.range(data.length)).range([0, W]);
+  const y = d3.scaleLinear().domain([lo, hi === lo ? lo + 1 : hi]).range([H, top]);
+  const curve = P.curve === "straight" ? d3.curveLinear : d3.curveMonotoneX;
+  const svg = d3.select("svg");
+  svg.append("line").attr("class", "base").attr("x1", 0).attr("x2", W).attr("y1", H).attr("y2", H);
+  const area = svg.append("path").attr("class", "area");
+  const line = svg.append("path").attr("class", "line").attr("d", d3.line().x((d, i) => x(i)).y(d => y(d.value)).curve(curve)(data)).node();
+  const dots = data.map((d, i) => svg.append("circle").attr("class", "dot").attr("cx", x(i)).attr("cy", y(d.value)).attr("r", 0).node());
+  const L = line.getTotalLength();
+  // x position along the path -> length (for dots and area)
+  const lenAt = data.map((d, i) => { let lo2 = 0, hi2 = L; for (let k = 0; k < 30; k++) { const m = (lo2 + hi2) / 2; line.getPointAtLength(m).x < x(i) ? lo2 = m : hi2 = m; } return hi2; });
+  const dec = Number(P.decimals) || 0, show = v => `${P.prefix || ""}${vs.fmt(v, dec)}${P.suffix || ""}`;
+  const end = document.querySelector(".end"), last = data[data.length - 1];
+  end.querySelector(".lab").textContent = last.label;
+  end.style.left = Math.min(W, x(data.length - 1)) + "px"; end.style.top = y(last.value) + "px";
+  document.querySelector(".xl.first").textContent = data[0].label;
+  const xl = document.querySelector(".xl.last"); xl.textContent = last.label; xl.style.left = W + "px";
+  const head = document.querySelector(".head"), src = document.querySelector(".source");
+  const areaGen = d3.area().x((d, i) => x(i)).y0(H).y1(d => y(d.value)).curve(curve);
+  vs.onSeek(t => {
+    const kh = vs.at(t, 0, 0.6, "outExpo");
+    head.style.opacity = kh; head.style.transform = `translateY(${(1 - kh) * 12}px)`;
+    const k = vs.at(t, 0.4, 2.0, "inOutCubic");
+    vs.draw([line], k);
+    const xr = line.getPointAtLength(L * k).x;
+    area.attr("d", areaGen(data)).attr("clip-path", null).style("clip-path", `inset(0 ${Math.max(0, W - xr)}px 0 0)`);
+    const rBase = Math.min(vs.meta.width, vs.meta.height) / 100 * 1.1;
+    dots.forEach((c, i) => c.setAttribute("r", rBase * vs.ease.outBack(vs.clamp((L * k - lenAt[i] + 1) / (L * 0.05)))));
+    const ke = vs.at(t, 2.2, 0.7, "outExpo");
+    end.style.opacity = ke; end.querySelector(".val").textContent = show(last.value * (0.6 + 0.4 * ke));
+    document.querySelectorAll(".xl").forEach(e => e.style.opacity = vs.at(t, 0.5, 0.5));
+    src.style.opacity = vs.at(t, 1.5, 0.6);
+  });
+};
+</script>
+</body></html>

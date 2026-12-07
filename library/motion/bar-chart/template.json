@@ -1,0 +1,90 @@
+{
+  "id": "bar-chart",
+  "name": "Bar chart",
+  "kind": "scene",
+  "family": "data",
+  "description": "Bars grow in turn while their values count up; one bar is highlighted in the accent, the rest are quiet. Horizontal bars in 9:16 (labels stay readable), columns in 16:9. Hairline baseline, no gridlines.",
+  "use_when": "Rankings, comparisons between categories, survey results, 'X vs Y vs Z', data stories.",
+  "default_duration": 5,
+  "params": {
+    "kicker": {
+      "type": "text",
+      "default": "Pesquisa 2026",
+      "description": "Small label above the title. Empty hides it."
+    },
+    "title": {
+      "type": "text",
+      "default": "Onde o tempo vai",
+      "description": "Chart title. Empty hides it."
+    },
+    "data": {
+      "type": "list",
+      "default": [
+        {
+          "label": "Edição",
+          "value": 42
+        },
+        {
+          "label": "Gravação",
+          "value": 23
+        },
+        {
+          "label": "Roteiro",
+          "value": 18
+        },
+        {
+          "label": "Publicação",
+          "value": 9
+        }
+      ],
+      "description": "List of {label, value}. Also accepts 'Jan: 120' strings or [label, value] pairs. Values may be written 1.234,5 or 1,234.5."
+    },
+    "highlight": {
+      "type": "text",
+      "default": "",
+      "description": "Label of the bar in the accent. Empty = the largest value. 'none' = no highlight."
+    },
+    "prefix": {
+      "type": "text",
+      "default": "",
+      "description": "Before each value (e.g. 'R$ ')."
+    },
+    "suffix": {
+      "type": "text",
+      "default": "%",
+      "description": "After each value."
+    },
+    "decimals": {
+      "type": "number",
+      "default": 0,
+      "description": "Decimal places shown."
+    },
+    "source": {
+      "type": "text",
+      "default": "",
+      "description": "Small source note at the bottom (e.g. 'Fonte: IBGE 2025'). Empty hides it."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color (the style sets it)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text color (the style sets it)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

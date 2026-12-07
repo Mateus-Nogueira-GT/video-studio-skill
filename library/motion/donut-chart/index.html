@@ -1,0 +1,76 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<link rel="stylesheet" href="../_runtime/kit.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<script src="../_vendor/d3.min.js"></script>
+<style>
+  /* donut-chart (MIT, uses d3 ISC): segments sweep in turn; first in the accent, others in quiet tones. */
+  .body { position: absolute; inset: 0; display: flex; align-items: center; gap: calc(var(--u) * 6); }
+  .vs-portrait .body { flex-direction: column; justify-content: center; gap: calc(var(--u) * 6); }
+  .ring { position: relative; flex: none; }
+  .ring svg { display: block; }
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .3em; }
+  .center .big { font: 600 calc(var(--u) * 7)/1 var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .vs-portrait .center .big { font-size: calc(var(--u) * 10); }
+  .center .lab { max-width: 9em; }
+  .legend { display: flex; flex-direction: column; gap: calc(var(--u) * 2); min-width: 0; }
+  .vs-portrait .legend { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 2.6) calc(var(--u) * 4); width: 100%; }
+  .item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: calc(var(--u) * 1.4); }
+  .sw { width: calc(var(--u) * 1.6); height: calc(var(--u) * 1.6); border-radius: 50%; }
+  .item .lab { color: var(--text_color); }
+  .item .val { font-size: calc(var(--u) * 2); color: var(--mute); }
+  .vs-portrait .item .val { font-size: calc(var(--u) * 3); }
+  .vs-portrait .item .lab { font-size: calc(var(--u) * 3.3); }
+</style></head>
+<body>
+  <div class="bg"></div>
+  <div class="exit"><div class="chart">
+    <div class="head"><div class="kicker" data-text="kicker"></div><div class="title" data-text="title"></div></div>
+    <div class="plot"><div class="body"><div class="ring"><svg></svg><div class="center"><div class="big"></div><div class="lab"></div></div></div>
+      <div class="legend"></div></div></div>
+    <div class="source" data-text="source"></div>
+  </div></div>
+<script>
+window.vsSetup = async (vs) => {
+  const P = vs.params;
+  const data = vs.data("data").filter(d => d.value > 0).slice(0, 6);
+  const total = data.reduce((s, d) => s + d.value, 0) || 1;
+  const plot = document.querySelector(".plot").getBoundingClientRect();
+  const portrait = vs.meta.width / vs.meta.height < 0.8;
+  const size = Math.min(portrait ? plot.width * 0.82 : plot.height, portrait ? plot.height * 0.6 : plot.width * 0.5);
+  const ring = document.querySelector(".ring"); ring.style.width = ring.style.height = size + "px";
+  const accent = vs.token("accent", "#C49A6C"), ink = vs.token("text_color", "#F2EFE8");
+  const tones = [accent, ...[0.55, 0.36, 0.22, 0.13, 0.08].map(a => `color-mix(in srgb, ${ink} ${a * 100}%, transparent)`)];
+  const pie = d3.pie().value(d => d.value).sort(null).padAngle(0.012)(data);
+  const arc = d3.arc().innerRadius(size * 0.34).outerRadius(size * 0.5);
+  const g = d3.select("svg").attr("width", size).attr("height", size).append("g").attr("transform", `translate(${size / 2},${size / 2})`);
+  const paths = pie.map((p, i) => g.append("path").attr("fill", tones[i]).node());
+  const legend = document.querySelector(".legend");
+  const items = data.map((d, i) => {
+    const el = document.createElement("div"); el.className = "item";
+    el.innerHTML = `<span class="sw"></span><span class="lab"></span><span class="val"></span>`;
+    el.querySelector(".sw").style.background = tones[i];
+    el.querySelector(".lab").textContent = d.label;
+    el.querySelector(".val").textContent = Math.round(d.value / total * 100) + "%";
+    legend.appendChild(el); return el;
+  });
+  const big = document.querySelector(".center .big");
+  document.querySelector(".center .lab").textContent = P.center_label || (data[0] ? data[0].label : "");
+  const pct0 = data[0] ? data[0].value / total * 100 : 0;
+  const head = document.querySelector(".head"), src = document.querySelector(".source");
+  vs.onSeek(t => {
+    const kh = vs.at(t, 0, 0.6, "outExpo");
+    head.style.opacity = kh; head.style.transform = `translateY(${(1 - kh) * 12}px)`;
+    pie.forEach((p, i) => {
+      const k = vs.at(t, 0.4 + i * 0.22, 0.8, "inOutCubic");
+      paths[i].setAttribute("d", k > 0 ? arc({ ...p, endAngle: p.startAngle + (p.endAngle - p.startAngle) * k }) : "");
+      items[i].style.opacity = vs.at(t, 0.5 + i * 0.22, 0.5);
+    });
+    big.textContent = Math.round(pct0 * vs.at(t, 0.4, 1.1, "outCubic")) + "%";
+    document.querySelector(".center").style.opacity = vs.at(t, 0.4, 0.5);
+    src.style.opacity = vs.at(t, 1.5, 0.6);
+  });
+};
+</script>
+</body></html>

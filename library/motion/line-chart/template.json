@@ -1,0 +1,106 @@
+{
+  "id": "line-chart",
+  "name": "Line chart",
+  "kind": "scene",
+  "family": "data",
+  "description": "A line draws itself across the period with a light area under it; the last point gets a dot and its value in the accent. First and last labels on the axis, no clutter.",
+  "use_when": "Growth over time, trends, before/after a change, revenue/followers/price evolution.",
+  "default_duration": 5,
+  "params": {
+    "kicker": {
+      "type": "text",
+      "default": "Crescimento",
+      "description": "Small label above the title. Empty hides it."
+    },
+    "title": {
+      "type": "text",
+      "default": "Seguidores em 2026",
+      "description": "Chart title. Empty hides it."
+    },
+    "data": {
+      "type": "list",
+      "default": [
+        {
+          "label": "Jan",
+          "value": 1200
+        },
+        {
+          "label": "Fev",
+          "value": 1350
+        },
+        {
+          "label": "Mar",
+          "value": 1900
+        },
+        {
+          "label": "Abr",
+          "value": 2400
+        },
+        {
+          "label": "Mai",
+          "value": 2300
+        },
+        {
+          "label": "Jun",
+          "value": 3600
+        },
+        {
+          "label": "Jul",
+          "value": 5200
+        }
+      ],
+      "description": "List of {label, value}. Also accepts 'Jan: 120' strings or [label, value] pairs. Values may be written 1.234,5 or 1,234.5."
+    },
+    "curve": {
+      "type": "enum",
+      "options": [
+        "smooth",
+        "straight"
+      ],
+      "default": "smooth",
+      "description": "Line shape."
+    },
+    "prefix": {
+      "type": "text",
+      "default": "",
+      "description": "Before each value (e.g. 'R$ ')."
+    },
+    "suffix": {
+      "type": "text",
+      "default": "",
+      "description": "After each value (e.g. '%', ' mil')."
+    },
+    "decimals": {
+      "type": "number",
+      "default": 0,
+      "description": "Decimal places shown."
+    },
+    "source": {
+      "type": "text",
+      "default": "",
+      "description": "Small source note at the bottom (e.g. 'Fonte: IBGE 2025'). Empty hides it."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color (the style sets it)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text color (the style sets it)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}
