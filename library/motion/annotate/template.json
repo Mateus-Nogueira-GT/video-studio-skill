@@ -1,0 +1,77 @@
+{
+  "id": "annotate",
+  "name": "Hand-drawn annotation",
+  "kind": "overlay",
+  "family": "handdrawn",
+  "zone": "center",
+  "description": "A marker-style circle, box, underline, arrow, cross or highlight is drawn by hand (rough.js) over a region of the footage, with an optional handwritten-feel note. Same seed = same strokes every render.",
+  "use_when": "Pointing at something in a screen recording, product shot or photo; tutorials, reactions, 'olha isso aqui'.",
+  "default_duration": 3,
+  "params": {
+    "shape": {
+      "type": "enum",
+      "options": [
+        "circle",
+        "box",
+        "underline",
+        "arrow",
+        "cross",
+        "highlight"
+      ],
+      "default": "circle",
+      "description": "What to draw."
+    },
+    "x": {
+      "type": "number",
+      "default": 0.3,
+      "description": "Left of the region (0–1 of the width)."
+    },
+    "y": {
+      "type": "number",
+      "default": 0.35,
+      "description": "Top of the region (0–1 of the height)."
+    },
+    "w": {
+      "type": "number",
+      "default": 0.4,
+      "description": "Width of the region (0–1). For arrow: horizontal travel (negative = leftwards)."
+    },
+    "h": {
+      "type": "number",
+      "default": 0.2,
+      "description": "Height of the region (0–1). For arrow: vertical travel."
+    },
+    "note": {
+      "type": "text",
+      "default": "",
+      "description": "Short note next to the shape. Empty hides it."
+    },
+    "color": {
+      "type": "color",
+      "default": "",
+      "description": "Marker color (empty = style accent)."
+    },
+    "thickness": {
+      "type": "number",
+      "default": 1,
+      "description": "Stroke thickness multiplier."
+    },
+    "seed": {
+      "type": "number",
+      "default": 7,
+      "description": "Changes the hand-drawn wobble."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

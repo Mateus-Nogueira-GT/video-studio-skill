@@ -1,0 +1,53 @@
+{
+  "id": "formula",
+  "name": "Formula (KaTeX)",
+  "kind": "scene",
+  "family": "handdrawn",
+  "description": "A math formula typeset with KaTeX writes itself on from left to right, then a caption explains it; an optional hand-drawn underline marks the key term.",
+  "use_when": "Math/finance/physics explainers, 'a fórmula do…', compound interest, conversion rates, study content.",
+  "default_duration": 5,
+  "params": {
+    "tex": {
+      "type": "text",
+      "default": "M = C \\cdot (1 + i)^{t}",
+      "description": "Formula in LaTeX (KaTeX subset)."
+    },
+    "caption": {
+      "type": "text",
+      "default": "Juros compostos: o tempo trabalha a seu favor.",
+      "description": "Explanation under the formula. Empty hides it."
+    },
+    "kicker": {
+      "type": "text",
+      "default": "",
+      "description": "Small label above. Empty hides it."
+    },
+    "underline": {
+      "type": "boolean",
+      "default": true,
+      "description": "Hand-drawn accent underline under the formula."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color (the style sets it)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text / line color (the style sets it)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

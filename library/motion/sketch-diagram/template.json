@@ -1,0 +1,57 @@
+{
+  "id": "sketch-diagram",
+  "name": "Sketch diagram",
+  "kind": "scene",
+  "family": "handdrawn",
+  "description": "Boxes with labels are sketched one after another (rough.js) and connected by hand-drawn arrows: a simple flow from left to right (16:9) or top to bottom (9:16).",
+  "use_when": "Explaining a process, a funnel, 'how it works', cause → effect, system overviews in faceless explainers.",
+  "default_duration": 6,
+  "params": {
+    "title": {
+      "type": "text",
+      "default": "Como funciona",
+      "description": "Title. Empty hides it."
+    },
+    "nodes": {
+      "type": "list",
+      "default": [
+        "Você grava",
+        "A IA edita",
+        "Você publica"
+      ],
+      "description": "Box labels in order (2–5)."
+    },
+    "highlight": {
+      "type": "number",
+      "default": -1,
+      "description": "Index (0-based) of the box drawn in the accent; -1 = the last one."
+    },
+    "seed": {
+      "type": "number",
+      "default": 3,
+      "description": "Changes the hand-drawn wobble."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color (the style sets it)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text / line color (the style sets it)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

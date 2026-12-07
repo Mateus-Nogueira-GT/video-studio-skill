@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<link rel="stylesheet" href="../_runtime/kit.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<script src="../_vendor/rough.js"></script>
+<style>
+  /* sketch-diagram (MIT, uses rough.js MIT): boxes sketched in turn, joined by hand-drawn arrows. */
+  .chart { gap: calc(var(--u) * 3); }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .lbl { position: absolute; transform: translate(-50%, -50%); text-align: center; font: 600 calc(var(--u) * 2.8)/1.15 var(--font-display);
+         text-wrap: balance; }
+  .vs-portrait .lbl { font-size: calc(var(--u) * 5.4); }
+  .lbl.hi { color: var(--accent); }
+</style></head>
+<body>
+  <div class="bg"></div>
+  <div class="exit"><div class="chart"><div class="head"><div class="title" data-text="title"></div></div><div class="plot"><svg></svg></div></div></div>
+<script>
+window.vsSetup = async (vs) => {
+  const P = vs.params, nodes = vs.list("nodes").map(String).slice(0, 5), n = nodes.length;
+  const plot = document.querySelector(".plot"), R = plot.getBoundingClientRect(), W = R.width, H = R.height;
+  const vert = vs.meta.width / vs.meta.height < 0.8;
+  const hi = Number(P.highlight ?? -1) < 0 ? n - 1 : Number(P.highlight);
+  const ink = vs.token("text_color", "#F2EFE8"), acc = vs.token("accent", "#C49A6C"), S = Math.min(vs.meta.width, vs.meta.height);
+  const svg = document.querySelector("svg"), rc = rough.svg(svg);
+  const gap = vert ? H * 0.11 : W * 0.07;
+  const bw = vert ? W * 0.86 : (W - gap * (n - 1)) / n, bh = vert ? Math.min((H - gap * (n - 1)) / n, S * 0.34) : Math.min(H * 0.45, bw * 0.62);
+  const seed = Math.max(1, Math.round(Number(P.seed) || 3)), sw = S * 0.0045;
+  const boxes = nodes.map((label, i) => {
+    const cx = vert ? W / 2 : bw / 2 + i * (bw + gap), cy = vert ? (H - (n * bh + (n - 1) * gap)) / 2 + bh / 2 + i * (bh + gap) : H / 2;
+    const g = rc.rectangle(cx - bw / 2, cy - bh / 2, bw, bh, { seed: seed + i, stroke: i === hi ? acc : ink, strokeWidth: sw * (i === hi ? 1.5 : 1), roughness: 1.3 });
+    svg.appendChild(g);
+    const el = document.createElement("div"); el.className = "lbl" + (i === hi ? " hi" : ""); el.textContent = label;
+    Object.assign(el.style, { left: cx + "px", top: cy + "px", width: bw * 0.86 + "px" }); plot.appendChild(el);
+    return { cx, cy, g, el, paths: [...g.querySelectorAll("path")] };
+  });
+  const arrows = boxes.slice(1).map((b, i) => {
+    const a = boxes[i], pad = S * 0.012;
+    const [x1, y1, x2, y2] = vert ? [a.cx, a.cy + bh / 2 + pad, b.cx, b.cy - bh / 2 - pad] : [a.cx + bw / 2 + pad, a.cy, b.cx - bw / 2 - pad, b.cy];
+    const ang = Math.atan2(y2 - y1, x2 - x1), L = S * 0.022;
+    const o = { seed: seed + 20 + i, stroke: ink, strokeWidth: sw, roughness: 1 };
+    const g1 = rc.line(x1, y1, x2, y2, o), g2 = rc.linearPath([[x2 - L * Math.cos(ang - 0.6), y2 - L * Math.sin(ang - 0.6)], [x2, y2], [x2 - L * Math.cos(ang + 0.6), y2 - L * Math.sin(ang + 0.6)]], o);
+    svg.append(g1, g2);
+    return [...g1.querySelectorAll("path"), ...g2.querySelectorAll("path")];
+  });
+  const head = document.querySelector(".head");
+  const D = vs.meta.duration / vs.speed, step = Math.min(1.1, (D - 1.6) / Math.max(1, n));
+  vs.onSeek(t => {
+    head.style.opacity = vs.at(t, 0, 0.6);
+    boxes.forEach((b, i) => {
+      const s = 0.3 + i * step;
+      vs.draw(b.paths, vs.at(t, s, step * 0.6, "inOutCubic"));
+      b.el.style.opacity = vs.at(t, s + step * 0.35, 0.4);
+      if (i > 0) vs.draw(arrows[i - 1], vs.at(t, s - step * 0.3, step * 0.35, "inOutCubic"));
+    });
+  });
+};
+</script></body></html>

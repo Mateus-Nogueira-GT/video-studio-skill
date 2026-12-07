@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<link rel="stylesheet" href="../_runtime/kit.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<script src="../_vendor/rough.js"></script>
+<style>
+  /* annotate (MIT, uses rough.js MIT): a marker shape drawn by hand over the footage. */
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .hl path { mix-blend-mode: multiply; }
+  .note { position: absolute; font: 600 calc(var(--u) * 3)/1.15 var(--font-display); color: var(--mk); max-width: 30%;
+          text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+  .vs-portrait .note { font-size: calc(var(--u) * 4.2); max-width: 55%; }
+  .note:empty { display: none; }
+</style></head>
+<body><div class="exit"><svg></svg><div class="note" data-text="note"></div></div>
+<script>
+window.vsSetup = async (vs) => {
+  const P = vs.params, W = vs.meta.width, H = vs.meta.height, S = Math.min(W, H);
+  const color = P.color || vs.token("accent", "#FFD23F");
+  document.documentElement.style.setProperty("--mk", color);
+  const x = Number(P.x) * W, y = Number(P.y) * H, w = Number(P.w) * W, h = Number(P.h) * H;
+  const svg = document.querySelector("svg"), rc = rough.svg(svg);
+  const sw = S * 0.009 * (Number(P.thickness) || 1);
+  const o = { seed: Math.max(1, Math.round(Number(P.seed) || 7)), stroke: color, strokeWidth: sw, roughness: 1.4, bowing: 1.2 };
+  let nodes = [], fillNodes = [];
+  const shape = P.shape || "circle";
+  if (shape === "circle") nodes = [rc.ellipse(x + w / 2, y + h / 2, w * 1.12, h * 1.25, o)];
+  else if (shape === "box") nodes = [rc.rectangle(x, y, w, h, o)];
+  else if (shape === "underline") nodes = [rc.line(x, y + h, x + w, y + h * 0.96, { ...o, roughness: 1 })];
+  else if (shape === "cross") nodes = [rc.line(x, y, x + w, y + h, o), rc.line(x + w, y, x, y + h, o)];
+  else if (shape === "highlight") {
+    const n = rc.rectangle(x, y, w, h, { ...o, stroke: "none", fill: color, fillStyle: "zigzag", hachureGap: sw * 1.4, fillWeight: sw * 1.5, hachureAngle: -8 });
+    n.classList.add("hl"); n.style.opacity = .55; nodes = [n];
+  } else if (shape === "arrow") {
+    const x2 = x + w, y2 = y + h, ang = Math.atan2(y2 - y, x2 - x), L = S * 0.05;
+    const mid = [(x + x2) / 2 - Math.sin(ang) * S * 0.03, (y + y2) / 2 + Math.cos(ang) * S * 0.03];
+    nodes = [rc.curve([[x, y], mid, [x2, y2]], o),
+             rc.linearPath([[x2 - L * Math.cos(ang - 0.5), y2 - L * Math.sin(ang - 0.5)], [x2, y2], [x2 - L * Math.cos(ang + 0.5), y2 - L * Math.sin(ang + 0.5)]], o)];
+  }
+  nodes.forEach(n => svg.appendChild(n));
+  const paths = nodes.map(n => [...n.querySelectorAll("path")]);
+  const note = document.querySelector(".note");
+  // note sits beside the region, on the side with more room
+  const right = x + w / 2 < W / 2;
+  note.style.left = (right ? Math.min(W * 0.95, x + w + S * 0.03) : undefined) + "px";
+  if (!right) { note.style.right = (W - x + S * 0.03) + "px"; note.style.textAlign = "right"; }
+  note.style.top = (y + h / 2) + "px"; note.style.transform = "translateY(-50%)";
+  if (shape === "arrow") { note.style.top = y + "px"; note.style.left = (w >= 0 ? x - S * 0.02 : x + S * 0.02) + "px"; note.style.right = "auto";
+                           note.style.transform = `translate(${w >= 0 ? "-100%" : "0"}, -50%)`; note.style.textAlign = w >= 0 ? "right" : "left"; }
+  vs.onSeek(t => {
+    paths.forEach((ps, i) => ps.forEach((p, k) => vs.draw([p], vs.at(t, 0.05 + i * 0.3 + k * 0.12, shape === "highlight" ? 0.5 : 0.55, "inOutCubic"))));
+    const kn = vs.at(t, 0.5, 0.5, "outExpo");
+    note.style.opacity = kn;
+  });
+};
+</script></body></html>
