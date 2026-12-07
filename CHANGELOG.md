@@ -18,6 +18,13 @@ Brand first: install, register the business, then edit.
 - `vstudio motion --brand auto` for stills. `SKILL.md` checks for a brand before any branded edit, and the briefing
   no longer asks for logo or colors.
 - Fix: overriding a style's text color (`ink`) also overwrote templates' `text` param.
+- From an end-to-end test (a fresh agent playing a bakery owner):
+  - **Demo copy:** template placeholder text ("Garanta sua vaga hoje", "Feito para durar") never appears in
+    branded videos.
+  - **`"brand": "auto"`:** finds the brand from any subfolder.
+  - **Briefing:** with a saved brand and a known platform, the agent goes straight to the plan.
+  - **Previews and setup:** the brand preview uses the style's background, and `setup` checks only the fonts
+    the styles use.
 
 ## 0.3.1 — 2026-12-07
 Fixes from a cold-start test: a fresh agent made a faceless Reels from one sentence using only the docs.

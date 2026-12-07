@@ -46,6 +46,7 @@ project file. Times accept seconds (`12.5`), `"1:02.5"` or `"500ms"`. Every key 
     "params": { "active_color": "#00e676", "y": 0.62 }   // style overrides (see library/captions/<id>.json)
   },
 
+  // "brand": "auto"  ← the saved business profile (marca/MARCA.md): style, colors, fonts, logo, @, site, CTA
   "audio": {
     "music": { "src": "music.mp3", "volume": 0.18, "duck": true, "fade_in": 1, "fade_out": 2, "start": 0 },
     "voice": { "src": "narracao.m4a", "start": 0, "volume": 1 },   // recorded narration over scenes (ducks the music)

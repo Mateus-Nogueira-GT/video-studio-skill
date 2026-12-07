@@ -73,8 +73,8 @@ family name or use `--font-display/--font-body <file>`}, `handle`, `website`, `c
 Only override `ink`/`paper` when the user insists on brand background colors: the style already picks readable ones.
 
 ## Using the brand in every video
-- Projects: `"brand": "marca/MARCA.md"` at the top level (path relative to the project file — or the absolute path
-  `vstudio brand show` prints). Style, colors, fonts, logo (`logo-reveal`, `logo-bug`), @ (`cta-end`,
+- Projects: `"brand": "auto"` at the top level (finds `marca/MARCA.md` from the project's folder upwards; a path
+  also works, relative to the project file). Style, colors, fonts, logo (`logo-reveal`, `logo-bug`), @ (`cta-end`,
   `end-screen`, `social-handle`), site and call to action fill in automatically; params you set still win.
   Another style for one video: also set `"style": "cinema"`.
 - Single animations: `vstudio motion cta-end --brand auto --still 2`.

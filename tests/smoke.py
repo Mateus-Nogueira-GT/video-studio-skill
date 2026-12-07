@@ -196,6 +196,12 @@ def brand_flow():
         check("brand: logo fills logo-reveal and logo-bug", scoped_params(tp, "logo-reveal", meta("logo-reveal")).get("logo", "").endswith("logo.png")
               and scoped_params(tp, "logo-bug", meta("logo-bug")).get("image", "").endswith("logo.png"))
         check("brand: accent applied", st["tokens"]["accent"] == "#C2410C")
+        check("brand: demo copy blanked (no 'Garanta sua vaga hoje')", cta.get("subline") == "cafeaurora.com.br"
+              and scoped_params(tp, "logo-reveal", meta("logo-reveal")).get("tagline") == "")
+        from vstudio.brand import apply_to_project
+        with mock.patch.object(br, "find", return_value=f):
+            ap = apply_to_project({"brand": "auto", "clips": []}, d)
+        check("brand: \"auto\" resolves the saved brand", ap["style"].get("_brand_path") == str(f))
         check("brand: style ink override no longer overwrites text", "text" not in resolve({"id": "editorial", "ink": "#111111"})["template_params"])
         check("brand: colors from logo", br.colors_from_image(logo)[:1] != [])
         if find_browser():

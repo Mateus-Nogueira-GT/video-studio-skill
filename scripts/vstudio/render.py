@@ -125,7 +125,8 @@ def scoped_params(tp: dict, template: str, tparams: dict) -> dict:
             t, _, k = k.partition(".")
             if t != template:
                 continue
-        if k in tparams and not (tparams[k].get("type") == "svg" and not str(v).lower().endswith(".svg")):
+        if k in tparams and not (tparams[k].get("type") == "svg" and not str(v).lower().endswith(".svg")) \
+                and not (v == "" and tparams[k].get("type") not in ("text", None)):
             out[k] = v
     for k, v in tp.items():          # scoped keys win over generic ones
         if k.startswith(template + ".") and k.split(".", 1)[1] in tparams:

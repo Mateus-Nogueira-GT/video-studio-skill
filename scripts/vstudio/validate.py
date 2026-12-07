@@ -119,7 +119,11 @@ def validate_project(path: str | Path) -> tuple[list[str], dict]:
             problems.append(f"captions: unknown style '{sid}'.")
         if isinstance(cap, dict):
             check_params("captions.params", cap.get("params"), CAPTION_STYLE_KEYS, "captions")
-    if p.get("brand"):
+    if p.get("brand") == "auto":
+        from .brand import find
+        if not find(Path(path).parent):
+            problems.append("brand: \"auto\" but no brand saved yet (run the onboarding: workflows/onboarding.md).")
+    elif p.get("brand"):
         bp = Path(p["brand"]).expanduser()
         bp = bp if bp.is_absolute() else Path(path).parent / bp
         if not bp.exists():

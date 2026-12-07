@@ -44,8 +44,8 @@ All paths below are relative to this skill's folder (the folder containing this 
 
 **Brand first.** Before any branded edit (anything with titles, captions, animations or a call to action), run
 `vstudio brand show`. `NO BRAND` → do `workflows/onboarding.md` first (4 short questions; it saves
-`marca/MARCA.md` and links it in `CLAUDE.md`), then come back. With a brand: put `"brand": "<path it prints>"` in
-every project — logo, colors, fonts, @, site and call to action fill in by themselves; never ask for them again.
+`marca/MARCA.md` and links it in `CLAUDE.md`), then come back. With a brand: put `"brand": "auto"` in
+every project (finds `marca/MARCA.md` from the project's folder upwards, or the last saved brand) — logo, colors, fonts, @, site and call to action fill in by themselves; never ask for them again.
 Pure utilities (compress, convert, GIF, trim) don't need a brand. Just installed? Follow `INSTALL.md`.
 
 **The user just sent a video (with little or no direction)? Start with `workflows/briefing.md`:** do the homework

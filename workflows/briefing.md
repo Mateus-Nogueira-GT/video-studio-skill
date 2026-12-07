@@ -28,7 +28,12 @@ Send the board image together with something like:
 (Logo, cores, @ and call to action come from the saved brand: don't ask again. Board: `vstudio styles board` shows
 the generic styles; tell them the brand's colors and logo are applied in the final.)
 
-If they already said where it will be posted or gave a reference, don't ask again.
+If they already said where it will be posted or gave a reference, don't ask again. **With a saved brand and the
+platform known, skip the board and the questions: go straight to step 4 (confirm the plan in the brand's style).**
+Offer the board only if they say they want a different look for this video.
+
+**No speech in the video** (music, b-roll, silent product shots; `transcribe` returns no words): no captions; write
+one short hook title from the business context in `marca/MARCA.md` (its tone and audience) and confirm it in the plan.
 
 **No video at all** ("quero um vídeo explicando X", "faz um vídeo com esses dados")? Skip the board of footage:
 ask for the content (topic + points, numbers, or a text/link to summarize), the platform and a reference, then
@@ -44,7 +49,7 @@ proceed with sensible defaults and say which ones in one line.
 | A print / screenshot | Same command (images work): color + suggested style; look at the image for typography and caption style. |
 | A creator / channel / brand name | Use what you know about that creator's editing (pacing, captions, color, titles) to choose the closest style and a few overrides; if you don't know them, say so and ask for a print. Never claim to copy their exact identity, logo or assets — you recreate the *feel*. |
 | "Tanto faz" / no answer | Vertical talking head → `criador`; horizontal interview → `documental`; product/ad → `comercial`. |
-Brand: `"brand": "marca/MARCA.md"` in the project (+ `"style": "<id>"` if this video uses another style than the
+Brand: `"brand": "auto"` in the project (+ `"style": "<id>"` if this video uses another style than the
 brand's). The brand's own font files work; the user can update the brand any time (`onboarding.md`).
 
 ## 4. Confirm the plan in 3–5 lines, then do it

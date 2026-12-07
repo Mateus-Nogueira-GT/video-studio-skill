@@ -56,7 +56,7 @@ def resolve(spec) -> dict:
     if "paper" in spec:
         tp["background"] = spec["paper"]
     # brand content (logo, name, @, site, call to action) fills the matching template params
-    tp.update({k: v for k, v in (spec.get("template_params") or {}).items() if v not in (None, "")})
+    tp.update({k: v for k, v in (spec.get("template_params") or {}).items() if v is not None and (v != "" or "." in k)})
     if spec.get("_brand_path"):
         style["_brand"] = spec["_brand_path"]
     return style

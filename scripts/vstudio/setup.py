@@ -145,7 +145,9 @@ def plan() -> list[Step]:
 
     # 4. Fonts used by the 5 styles
     from .fonts import FOLDER
-    have_all = all((FOLDER / f[0]).exists() for files in FAMILIES.values() for f in files)
+    from .util import library_items
+    used = {f for st in library_items("styles").values() for f in st.get("fonts", {}).values() if f in FAMILIES}
+    have_all = all((FOLDER / f[0]).exists() for fam in used for f in FAMILIES[fam])
     s = Step("fonts", f"Free fonts for the styles ({len(FAMILIES)} families)",
              "the typography of the 5 styles (otherwise system fonts are used)", "~15 MB", "SIL Open Font License",
              have_all, [["python", "install_fonts"]])

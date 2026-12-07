@@ -92,11 +92,17 @@ def style_spec(brand: dict, style: str | dict | None = None) -> dict:
     # generic names fill every template that has them; "template.param" keys only that template
     tp = {"brand": brand.get("name"), "handle": brand.get("handle"), "url": brand.get("website"),
           "tagline": brand.get("tagline"), "cta": brand.get("cta"),
-          "cta-end.text": brand.get("cta"), "cta-end.subline": brand.get("website") or brand.get("tagline")}
+          "cta-end.text": brand.get("cta"),
+          # demo copy in templates must never show up in a brand's video: blank it unless the brand has its own
+          "cta-end.subline": brand.get("website") or "",
+          "logo-reveal.tagline": brand.get("tagline") or "",
+          "logo-draw.tagline": brand.get("tagline") or "",
+          "end-screen.title": brand.get("tagline") or "", "end-screen.url": brand.get("website") or "",
+          "social-handle.handle": brand.get("handle") or ""}
     if brand.get("logo"):
         tp["logo"] = brand["logo"]
         tp["logo-bug.image"] = brand["logo"]
-    spec["template_params"] = {k: v for k, v in tp.items() if v}
+    spec["template_params"] = {k: v for k, v in tp.items() if v or "." in k}   # "" blanks a template's demo text
     spec["_brand_path"] = brand.get("_path")
     if isinstance(style, dict):          # explicit choices in the project win over the brand
         spec.update({k: v for k, v in style.items() if k != "template_params"})
@@ -109,9 +115,15 @@ def apply_to_project(project: dict, base: Path) -> dict:
     ref = project.get("brand")
     if not ref:
         return project
-    p = Path(ref).expanduser()
-    if not p.is_absolute():
-        p = base / p
+    if ref == "auto":
+        p = find(base)
+        if not p:
+            raise VSError("The project says \"brand\": \"auto\" but no brand is saved yet.",
+                          hint="Run the onboarding first (workflows/onboarding.md).")
+    else:
+        p = Path(ref).expanduser()
+        if not p.is_absolute():
+            p = base / p
     brand = load(p)
     out = dict(project)
     out["style"] = style_spec(brand, project.get("style"))
@@ -168,7 +180,7 @@ def _md(data: dict) -> str:
         *([f"- {r}" for r in refs] or ["- (nenhuma)"]), "",
         "## Instruções para a IA",
         "- Antes de editar qualquer vídeo deste projeto, use esta marca: no projeto de vídeo coloque",
-        "  `\"brand\": \"marca/MARCA.md\"` (cores, fontes, logo, @, site e chamada entram sozinhos nas animações).",
+        "  `\"brand\": \"auto\"` (cores, fontes, logo, @, site e chamada entram sozinhos nas animações).",
         "- Escreva títulos e legendas no jeito de falar descrito acima, para o público descrito acima.",
         "- Só pergunte ao usuário o que é específico de cada vídeo (onde vai postar, o assunto, o que destacar).",
         "- Se o usuário pedir para mudar algo da marca, atualize com `vstudio brand init` (mantém o resto).", "",
@@ -277,6 +289,14 @@ def colors_from_image(image: str | Path, n: int = 6) -> list[str]:
     return out[:n]
 
 
+def _rgb(h: str) -> dict:
+    h = h.lstrip("#")
+    try:
+        return {"r": int(h[0:2], 16), "g": int(h[2:4], 16), "b": int(h[4:6], 16), "a": 1}
+    except ValueError:
+        return {"r": 88, "g": 96, "b": 104, "a": 1}
+
+
 def preview(brand_path: str | Path, out: str | Path, styles: list[str] | None = None) -> Path:
     """One picture showing the brand applied: a title, the name tag and the closing call, per style."""
     from .browser import screenshot_html
@@ -313,7 +333,7 @@ def preview(brand_path: str | Path, out: str | Path, styles: list[str] | None = 
             screenshot_html(LIBRARY / "motion" / tid / "index.html", png, width=W, height=H,
                             t=min(2.4, meta.get("default_duration", 4) - 0.6), params=full,
                             duration=meta.get("default_duration", 4), style=st,
-                            background={"r": 88, "g": 96, "b": 104, "a": 1} if overlay else None)
+                            background=_rgb(st["tokens"].get("paper", "#585F68")) if overlay else None)
             tiles.append(png)
     out = Path(out)
     cols = 3
