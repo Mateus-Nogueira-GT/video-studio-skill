@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<link rel="stylesheet" href="../_runtime/kit.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<script src="../_vendor/anime.min.js"></script>
+<style>
+  /* letter-cascade (MIT): letters fall into place one after another (anime.js timeline, seeked per frame). */
+  .wrap { position: absolute; left: 7%; right: 7%; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column;
+          align-items: center; text-align: center; gap: calc(var(--u) * 1.6); }
+  .pos-top .wrap { top: 13%; transform: none; }
+  .pos-bottom .wrap { top: auto; bottom: 16%; transform: none; }
+  .t { font: 600 calc(var(--u) * 13)/1 var(--font-display); letter-spacing: -.02em; color: var(--text_color); white-space: nowrap;
+       text-shadow: 0 .03em .25em rgba(0,0,0,.35); padding: .08em .1em .14em; }
+  .upper .t { text-transform: uppercase; letter-spacing: .02em; }
+  .vs-landscape .t { font-size: calc(var(--u) * 11); }
+  .vs-c { display: inline-block; }
+  .sub { font: 500 calc(var(--u) * 2.2)/1 var(--font-body); letter-spacing: .22em; text-transform: uppercase; color: var(--text_color);
+         text-shadow: 0 1px 8px rgba(0,0,0,.4); }
+  .vs-portrait .sub { font-size: calc(var(--u) * 3); }
+  .sub::before { content: ""; display: block; width: 2.2em; height: 2px; background: var(--accent); margin: 0 auto .9em; }
+  .plate .wrap { background: var(--background); padding: calc(var(--u) * 3) calc(var(--u) * 4); left: 50%; right: auto; width: max-content;
+                 max-width: 86%; transform: translate(-50%, -50%); }
+  .plate.pos-top .wrap, .plate.pos-bottom .wrap { transform: translateX(-50%); }
+  .plate .t, .plate .sub { text-shadow: none; }
+  .sub:empty { display: none; }
+</style></head>
+<body>
+  <div class="exit"><div class="wrap">
+    <div class="t" data-text="text"></div>
+    <div class="sub" data-text="subtitle"></div>
+  </div></div>
+<script>
+window.vsSetup = async (vs) => {
+  const P = vs.params, root = document.documentElement;
+  root.classList.add("pos-" + (P.position || "center"));
+  if (P.plate || vs.isDark(vs.token("text_color"))) root.classList.add("plate");   // dark text needs a plate over footage
+  if (P.uppercase) root.classList.add("upper");
+  const t = document.querySelector(".t"), sub = document.querySelector(".sub");
+  try { await document.fonts.ready; } catch (e) {}
+  vs.fit(t, { maxW: vs.meta.width * 0.86 });
+  const chars = vs.split(t, "chars");
+  const S = vs.speed * 1000;
+  const rnd = vs.random(t.textContent), tilt = chars.map(() => rnd() * 28 - 14);   // seeded: identical every render
+  const tl = anime.createTimeline({ autoplay: false });
+  tl.add(chars, { translateY: ["-0.9em", "0em"], rotate: [(el, i) => tilt[i], 0], opacity: [0, 1],
+                  duration: 0.75 * S, ease: "outBack(1.3)", delay: anime.stagger(Math.min(70, 700 / chars.length) * vs.speed) }, 0.1 * S);
+  if (sub.textContent.trim()) tl.add(sub, { opacity: [0, 1], translateY: ["0.6em", "0em"], duration: 0.6 * S, ease: "outCubic" }, "-=300");
+  vs.onSeek(t => tl.seek(t * 1000));
+};
+</script>
+</body></html>

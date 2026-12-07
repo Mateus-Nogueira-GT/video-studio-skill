@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<link rel="stylesheet" href="../_runtime/kit.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* typing-code (MIT): code types itself in an editor card; syntax colors come from the style tokens. */
+  .frame { align-items: center; gap: calc(var(--u) * 4); }
+  .title { text-align: center; max-width: 18em; }
+  .title:empty { display: none; }
+  .win { width: min(100%, 64em); background: color-mix(in srgb, var(--text_color) 6%, var(--background));
+         border: 1px solid var(--rule); border-radius: var(--radius, 10px); overflow: hidden;
+         font: 400 calc(var(--u) * 2.1)/1.55 var(--font-mono); }
+  .vs-portrait .win { font-size: calc(var(--u) * 3.3); }
+  .tab { display: flex; align-items: center; gap: .6em; padding: .7em 1.2em; border-bottom: 1px solid var(--rule);
+         font: 500 .78em/1 var(--font-mono); color: var(--mute); }
+  .tab::before { content: ""; width: .55em; height: .55em; border-radius: 50%; background: var(--accent); }
+  .tab:empty { display: none; }
+  pre { margin: 0; padding: 1.1em 1.3em 1.3em; white-space: pre-wrap; word-break: break-word; color: var(--text_color); min-height: 6em; }
+  .k { color: var(--accent); font-weight: 600; }
+  .s { color: color-mix(in srgb, var(--text_color) 72%, var(--accent)); }
+  .c { color: var(--mute); font-style: italic; }
+  .n { color: color-mix(in srgb, var(--accent) 70%, var(--text_color)); }
+  .f { color: var(--text_color); font-weight: 600; }
+  .p { color: color-mix(in srgb, var(--text_color) 55%, transparent); }
+  .caret { display: inline-block; width: .55em; height: 1.15em; vertical-align: -.2em; background: var(--accent); margin-left: 1px; }
+</style></head>
+<body>
+  <div class="bg"></div>
+  <div class="exit"><div class="frame">
+    <div class="title" data-text="title"></div>
+    <div class="win"><div class="tab" data-text="filename"></div><pre></pre></div>
+  </div></div>
+<script>
+const KW = {
+  js: "const let var function return if else for while await async import from export default new class extends try catch throw true false null undefined of in this",
+  py: "def return if elif else for while import from as class try except raise with lambda True False None and or not in is pass yield async await print",
+  bash: "if then else fi for do done in echo export sudo cd ls cat brew apt npm pip python3 git",
+  css: "", html: "", json: "true false null",
+};
+function guess(code) {
+  if (/^\s*</.test(code)) return "html";
+  if (/^\s*[{\[]/.test(code) && /"\s*:/.test(code)) return "json";
+  if (/\bdef |\bimport \w+$|:\s*$|print\(/m.test(code)) return "py";
+  if (/^\s*[.#]?[\w-]+\s*\{[^}]*:/m.test(code)) return "css";
+  if (/^\s*(\$ |sudo |brew |npm |pip |git |cd )/m.test(code)) return "bash";
+  return "js";
+}
+function tokenize(code, lang) {
+  const kw = new Set((KW[lang] || "").split(" ").filter(Boolean));
+  const comment = lang === "py" || lang === "bash" ? /#[^\n]*/y : lang === "html" ? /<!--[\s\S]*?-->/y : /\/\/[^\n]*|\/\*[\s\S]*?\*\//y;
+  const out = [];
+  let i = 0;
+  const push = (text, cls) => { if (text) out.push([text, cls]); };
+  while (i < code.length) {
+    let m;
+    comment.lastIndex = i;
+    if ((m = comment.exec(code))) { push(m[0], "c"); i += m[0].length; continue; }
+    const str = /"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|`(?:\\.|[^`\\])*`?/y; str.lastIndex = i;
+    if ((m = str.exec(code))) { push(m[0], lang === "json" && /^\s*:/.test(code.slice(i + m[0].length)) ? "f" : "s"); i += m[0].length; continue; }
+    if (lang === "html") {
+      const tag = /<\/?[\w-]+|\/?>/y; tag.lastIndex = i;
+      if ((m = tag.exec(code))) { push(m[0], "k"); i += m[0].length; continue; }
+    }
+    if (lang === "css") {
+      const prop = /[\w-]+(?=\s*:)/y; prop.lastIndex = i;
+      if ((m = prop.exec(code))) { push(m[0], "k"); i += m[0].length; continue; }
+    }
+    const num = /\b\d+(?:\.\d+)?\b/y; num.lastIndex = i;
+    if ((m = num.exec(code))) { push(m[0], "n"); i += m[0].length; continue; }
+    const word = /[A-Za-z_$][\w$]*/y; word.lastIndex = i;
+    if ((m = word.exec(code))) {
+      const w = m[0];
+      push(w, kw.has(w) ? "k" : /^\s*\(/.test(code.slice(i + w.length)) ? "f" : "");
+      i += w.length; continue;
+    }
+    push(code[i], /[{}()[\];,.:=<>+\-*/!&|]/.test(code[i]) ? "p" : "");
+    i++;
+  }
+  return out;
+}
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+window.vsSetup = async (vs) => {
+  const code = String(vs.params.code || "").replace(/\\n/g, "\n").replace(/\t/g, "  ");
+  const lang = vs.params.language && vs.params.language !== "auto" ? vs.params.language : guess(code);
+  const toks = tokenize(code, lang), total = code.length;
+  const pre = document.querySelector("pre"), win = document.querySelector(".win"), title = document.querySelector(".title");
+  // Lay the full code out once to fit the window in the frame, then lock its height so the card never grows.
+  pre.innerHTML = toks.map(([s, c]) => c ? `<span class="${c}">${esc(s)}</span>` : esc(s)).join("");
+  try { await document.fonts.ready; } catch (e) {}
+  vs.fit(win, { maxH: vs.meta.height * 0.7 });
+  pre.style.height = pre.getBoundingClientRect().height + "px";
+  const D = vs.meta.duration / vs.speed;
+  const t0 = 0.5, t1 = Math.max(t0 + 0.5, D - 1.3);       // typing window; then hold with blinking caret
+  const visible = t => Math.round(total * vs.clamp((t / vs.speed - t0) / (t1 - t0)));
+  const render = n => {
+    let left = n, html = "";
+    for (const [s, c] of toks) {
+      if (left <= 0) break;
+      const part = s.slice(0, left); left -= part.length;
+      html += c ? `<span class="${c}">${esc(part)}</span>` : esc(part);
+    }
+    pre.innerHTML = html + '<span class="caret"></span>';
+  };
+  vs.keyFn = t => (t >= vs.meta.duration - 0.6 ? t : "") + ":" + visible(t) + ":" + (Math.floor(t * 2) % 2 && visible(t) >= total ? 0 : 1) + ":" + Math.round(vs.at(t, 0, 0.6) * 20);
+  vs.onSeek(t => {
+    const k = vs.at(t, 0, 0.6, "outExpo");
+    win.style.opacity = k; win.style.transform = `translateY(${(1 - k) * 3}%)`;
+    title.style.opacity = k;
+    const n = visible(t);
+    render(n);
+    pre.querySelector(".caret").style.opacity = n >= total && Math.floor(t * 2) % 2 ? 0 : 1;
+  });
+};
+</script>
+</body></html>

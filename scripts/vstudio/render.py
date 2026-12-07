@@ -107,11 +107,38 @@ def render_template_clip(template: str, params: dict, duration: float, canvas: d
         tparams = meta.get("params") or {}
         styled = {k: v for k, v in (style.get("template_params") or {}).items() if k in tparams}
     full = merged_params(meta, {**styled, **(params or {})})
+    _resolve_assets(meta, full, base or Path.cwd())
     for k, v in list(full.items()):   # local media paths (images, logos) -> file:// URLs
         if v:
             full[k] = _to_url(v, base or Path.cwd())
     return render_html(tdir / "index.html", out, width=canvas["width"], height=canvas["height"], fps=canvas["fps"],
                        duration=duration, params=full, alpha=alpha, style=style)
+
+
+def _resolve_assets(meta: dict, params: dict, base: Path) -> None:
+    """Icon names -> inline SVG markup; Lottie/SVG files -> their contents (with clear errors when missing)."""
+    from .icons import svg
+    for k, spec in (meta.get("params") or {}).items():
+        t, v = spec.get("type"), params.get(k)
+        if v in (None, "", []):
+            continue
+        if t == "icon":
+            params[k] = svg(v, base)
+        elif t == "svg":
+            params[k] = svg(v if str(v).lower().endswith(".svg") else v, base)
+        elif t == "lottie":
+            p = Path(v) if Path(v).is_absolute() else base / v
+            if not p.exists():
+                raise VSError(f"Lottie file not found: {p}",
+                              hint="Use a .json Lottie animation you own or that has a license allowing reuse.")
+            try:
+                params[k] = json.loads(p.read_text(encoding="utf-8"))
+            except ValueError:
+                raise VSError(f"{p.name} is not a Lottie .json file.",
+                              hint="Export the animation as Lottie JSON (.lottie archives: unzip and use animations/*.json).")
+        elif t == "list" and isinstance(v, list):
+            params[k] = [{**it, "icon": svg(it["icon"], base)} if isinstance(it, dict) and it.get("icon") else it
+                         for it in v]
 
 
 def _to_url(v, base: Path):

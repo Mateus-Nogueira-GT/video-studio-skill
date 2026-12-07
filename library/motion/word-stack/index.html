@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<link rel="stylesheet" href="../_runtime/kit.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* word-stack (MIT): one word (or | group) per line, each rising out of its own mask. */
+  .frame { gap: calc(var(--u) * 3); }
+  .stack { font: 600 calc(var(--u) * 12)/.98 var(--font-display); letter-spacing: -.03em; }
+  .center .stack, .center .kicker { text-align: center; }
+  .upper .stack { text-transform: uppercase; letter-spacing: -.01em; }
+  .ln { display: block; overflow: hidden; padding: .06em .1em .12em; margin: -.06em -.1em -.12em; white-space: nowrap; }
+  .li { display: inline-block; will-change: transform; }
+  .hl { color: var(--accent); }
+  .kicker:empty { display: none; }
+</style></head>
+<body>
+  <div class="bg"></div>
+  <div class="exit"><div class="frame">
+    <div class="kicker" data-text="kicker"></div>
+    <div class="stack"></div>
+  </div></div>
+<script>
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^\w]/g, "");
+window.vsSetup = async (vs) => {
+  const P = vs.params, root = document.documentElement;
+  if (P.align === "center") root.classList.add("center");
+  if (P.uppercase) root.classList.add("upper");
+  const text = String(P.text || "").trim();
+  const groups = text.includes("|") ? text.split("|").map(s => s.trim()).filter(Boolean) : text.split(/\s+/);
+  const hl = new Set(String(P.highlight || "").split(/[\s,]+/).map(norm).filter(Boolean));
+  const stack = document.querySelector(".stack");
+  const lines = groups.map((g, i) => {
+    const ln = document.createElement("span"); ln.className = "ln";
+    const li = document.createElement("span"); li.className = "li";
+    g.split(/\s+/).forEach((w, k, arr) => {
+      const s = document.createElement("span"); s.textContent = w + (k < arr.length - 1 ? " " : "");
+      if (hl.has(norm(w))) s.className = "hl";
+      li.appendChild(s);
+    });
+    ln.appendChild(li); stack.appendChild(ln); return li;
+  });
+  try { await document.fonts.ready; } catch (e) {}
+  // Fit: the whole stack inside ~70% of the height and every line inside the width.
+  const frame = document.querySelector(".frame");
+  const maxW = frame.clientWidth - parseFloat(getComputedStyle(frame).paddingLeft) * 2;
+  let fs = parseFloat(getComputedStyle(stack).fontSize);
+  for (let i = 0; i < 80; i++) {
+    const tooWide = lines.some(l => l.getBoundingClientRect().width > maxW);
+    const tooTall = stack.getBoundingClientRect().height > vs.meta.height * 0.7;
+    if (!tooWide && !tooTall) break;
+    fs *= 0.95; stack.style.fontSize = fs + "px";
+  }
+  const kicker = document.querySelector(".kicker");
+  const gap = Math.min(0.14, 1.2 / Math.max(1, lines.length));
+  vs.onSeek(t => {
+    kicker.style.opacity = vs.at(t, 0, 0.5);
+    lines.forEach((li, i) => {
+      const k = vs.at(t, 0.1 + i * gap, 0.7, "outExpo");
+      li.style.transform = `translateY(${(1 - k) * 110}%)`;
+    });
+  });
+};
+</script>
+</body></html>

@@ -38,6 +38,9 @@ def main():
         ensure([f for f in style["fonts"].values() if f])
         params.update({k: v for k, v in style.get("template_params", {}).items() if k in params})
     params.update(json.loads(a.params))
+    from vstudio.render import _resolve_assets, _to_url
+    _resolve_assets(meta, params, Path.cwd())
+    params = _to_url(params, Path.cwd())
     w, h = map(int, a.size.lower().split("x"))
     dur = a.duration or meta.get("default_duration", 5)
     alpha = meta.get("kind") == "overlay"

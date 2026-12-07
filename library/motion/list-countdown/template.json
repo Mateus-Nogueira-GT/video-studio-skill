@@ -1,0 +1,58 @@
+{
+  "id": "list-countdown",
+  "name": "List / Top N",
+  "kind": "scene",
+  "family": "kinetic",
+  "description": "A numbered list that builds item by item; the current item is large and in full color while earlier ones settle muted. Counts down (5→1) or up. Time is split evenly across items.",
+  "use_when": "'Top 5', '3 erros que…', checklists, faceless listicles, carousel-to-video.",
+  "default_duration": 8,
+  "params": {
+    "title": {
+      "type": "text",
+      "default": "5 hábitos que mudaram minha rotina",
+      "description": "Title at the top. Empty hides it."
+    },
+    "items": {
+      "type": "list",
+      "default": [
+        "Acordar no mesmo horário",
+        "Caminhar 20 minutos",
+        "Planejar o dia na véspera",
+        "Ler antes de dormir",
+        "Celular longe da cama"
+      ],
+      "description": "Items (strings), 2–7. Text or JSON list."
+    },
+    "order": {
+      "type": "enum",
+      "options": [
+        "down",
+        "up"
+      ],
+      "default": "down",
+      "description": "down = 5,4,3… ; up = 1,2,3…"
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color (the style sets it)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text color (the style sets it)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

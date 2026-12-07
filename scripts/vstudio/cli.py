@@ -154,7 +154,10 @@ def cmd_motion(a):
         full = {k: v.get("default") for k, v in (meta.get("params") or {}).items()}
         if canvas.get("style"):
             full.update({k: v for k, v in canvas["style"].get("template_params", {}).items() if k in full})
-        full.update(to_url(_json_arg(a.params), Path.cwd()))
+        full.update(_json_arg(a.params))
+        from .render import _resolve_assets
+        _resolve_assets(meta, full, Path.cwd())
+        full = to_url(full, Path.cwd())
         png = Path(a.output or f"{a.template}_{a.still:g}s.png").with_suffix(".png")
         print(screenshot_html(LIBRARY / "motion" / a.template / "index.html", png, width=canvas["width"],
                               height=canvas["height"], t=a.still, params=full, duration=dur, alpha=alpha,

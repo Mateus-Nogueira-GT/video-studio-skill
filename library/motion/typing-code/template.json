@@ -1,0 +1,62 @@
+{
+  "id": "typing-code",
+  "name": "Code typing",
+  "kind": "scene",
+  "family": "kinetic",
+  "description": "An editor window where code types itself with syntax colors derived from the style, a blinking caret and an optional file tab. Typing speed auto-fits the duration.",
+  "use_when": "Programming tips, AI/automation tutorials, product demos for developers, 'look how simple' moments.",
+  "default_duration": 6,
+  "params": {
+    "code": {
+      "type": "text",
+      "default": "const video = await edit(\"meu-video.mp4\", {\n  style: \"editorial\",\n  captions: true,\n});\n// pronto em 2 minutos",
+      "description": "Code to type (use \\n for new lines). Up to ~14 lines."
+    },
+    "language": {
+      "type": "enum",
+      "options": [
+        "auto",
+        "js",
+        "py",
+        "html",
+        "css",
+        "json",
+        "bash"
+      ],
+      "default": "auto",
+      "description": "Syntax colors."
+    },
+    "filename": {
+      "type": "text",
+      "default": "editar.js",
+      "description": "File tab. Empty hides it."
+    },
+    "title": {
+      "type": "text",
+      "default": "",
+      "description": "Optional title above the window."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color (the style sets it)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text color (the style sets it)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

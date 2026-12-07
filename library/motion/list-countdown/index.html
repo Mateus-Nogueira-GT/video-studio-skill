@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<link rel="stylesheet" href="../_runtime/kit.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* list-countdown (MIT): the list builds item by item; the current item is full color, earlier ones muted. */
+  .frame { justify-content: flex-start; padding-top: calc(var(--vs-height) * .16); gap: calc(var(--u) * 5); }
+  .vs-landscape .frame { padding-top: calc(var(--vs-height) * .12); }
+  .title { max-width: 18em; }
+  .title:empty { display: none; }
+  .list { display: flex; flex-direction: column; gap: calc(var(--u) * 2.2); }
+  .row { display: grid; grid-template-columns: 2.1em 1fr; align-items: baseline; column-gap: .5em;
+         font: 500 calc(var(--u) * 3.6)/1.15 var(--font-display); letter-spacing: -.01em; transform-origin: left center; }
+  .vs-portrait .row { font-size: calc(var(--u) * 5.6); }
+  .n { font-variant-numeric: tabular-nums lining-nums; color: var(--accent); text-align: right; font-weight: 600; }
+  .row .txt { text-wrap: balance; }
+</style></head>
+<body>
+  <div class="bg"></div>
+  <div class="exit"><div class="frame">
+    <div class="title" data-text="title"></div>
+    <div class="list"></div>
+  </div></div>
+<script>
+window.vsSetup = async (vs) => {
+  const items = vs.list("items").map(String).filter(s => s.trim()).slice(0, 7);
+  const n = items.length, down = (vs.params.order || "down") === "down";
+  const list = document.querySelector(".list"), title = document.querySelector(".title");
+  // Down: the reveal order is N…1 and the list reads top to bottom as revealed.
+  const rows = items.map((txt, i) => {
+    const r = document.createElement("div"); r.className = "row";
+    r.innerHTML = `<span class="n">${String(down ? n - i : i + 1).padStart(2, "0")}</span><span class="txt"></span>`;
+    r.querySelector(".txt").textContent = txt;
+    list.appendChild(r); return r;
+  });
+  try { await document.fonts.ready; } catch (e) {}
+  // Fit: the full list must fit the frame.
+  const avail = vs.meta.height * 0.88 - list.getBoundingClientRect().top;
+  let fs = parseFloat(getComputedStyle(rows[0] || list).fontSize);
+  for (let i = 0; i < 60 && list.getBoundingClientRect().height > avail; i++) { fs *= 0.95; rows.forEach(r => r.style.fontSize = fs + "px"); }
+  const D = vs.meta.duration / vs.speed, t0 = title.textContent.trim() ? 0.5 : 0.15;
+  const slot = Math.max(0.35, (D - t0 - 0.9) / Math.max(1, n));
+  vs.onSeek(t => {
+    const kt = vs.at(t, 0, 0.6, "outExpo");
+    title.style.opacity = kt; title.style.transform = `translateY(${(1 - kt) * 0.4}em)`;
+    rows.forEach((r, i) => {
+      const s = t0 + i * slot;
+      const k = vs.at(t, s, 0.55, "outExpo");
+      const dim = i < n - 1 ? vs.at(t, s + slot, 0.4) : 0;
+      r.style.opacity = k * (1 - 0.6 * dim);
+      r.style.transform = `translateX(${(1 - k) * -0.6}em)`;
+    });
+  });
+};
+</script>
+</body></html>
