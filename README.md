@@ -272,8 +272,8 @@ Lista completa: [references/troubleshooting.md](references/troubleshooting.md). 
 ## Status dos testes
 
 - **macOS (Apple Silicon), Python 3.14, ffmpeg 9 — testado de ponta a ponta:** `tests/smoke.py --full` renderiza
-  cada efeito, transição, look, estilo de legenda, som e animação da biblioteca (128 renders), roda todos os
-  comandos rápidos e os 8 projetos de `examples/`. Transcrição testada com whisper-ctranslate2 e whisper.cpp.
+  cada efeito, transição, look, estilo de legenda, som e animação da biblioteca (194 renders, incluindo as 24 animações novas e as 42 transições na placa de vídeo), roda todos os
+  comandos rápidos e os 11 projetos de `examples/`. Transcrição testada com whisper-ctranslate2 e whisper.cpp.
 - **Teste com agentes "do zero":** dois agentes novos, sem nenhuma explicação além da skill, receberam pedidos
   reais ("legendas dinâmicas + tirar pausas para o Reels" e "animação da minha marca em 16:9 e vertical") e
   entregaram os vídeos em ~8 minutos cada; os pontos de atrito que eles relataram foram corrigidos.

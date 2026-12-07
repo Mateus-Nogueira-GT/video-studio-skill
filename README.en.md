@@ -98,7 +98,7 @@ PATH (reopen the terminal after installing), `python3` vs `py` on Windows, skill
 (restart the agent / `/reload-skills`).
 
 ## Testing status
-- macOS (Apple Silicon), Python 3.14, ffmpeg 9: `tests/smoke.py --full` renders every library item (128 renders),
+- macOS (Apple Silicon), Python 3.14, ffmpeg 9: `tests/smoke.py --full` renders every library item (194 renders),
   runs every shortcut command and the 8 example projects. Speech-to-text tested with whisper-ctranslate2 and whisper.cpp.
 - Cold-start tests: two fresh agents with nothing but the skill handled real requests end to end (~8 min each);
   the friction they reported was fixed.
