@@ -1,0 +1,15 @@
+{
+  "id": "stretch-slide",
+  "name": "Stretch slide",
+  "description": "The outgoing image stretches out long as it shoots away to one side, pulling in the incoming one squashed behind it, which overshoots and springs back to its shape",
+  "use_when": "Playful, quick list or feature changes.",
+  "xfade": "gl",
+  "gl": "gl/StretchSlide.glsl",
+  "fallback": "slideleft",
+  "duration": 0.45,
+  "tags": [
+    "energetic"
+  ],
+  "suggested_sfx": "swoosh",
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

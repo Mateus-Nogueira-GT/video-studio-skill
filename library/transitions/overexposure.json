@@ -1,0 +1,14 @@
+{
+  "id": "overexposure",
+  "name": "Overexposure",
+  "description": "A crossfade through a washed-out, overexposed white",
+  "use_when": "Bright, airy transitions; weddings, summer, hope.",
+  "xfade": "gl",
+  "gl": "gl/Overexposure.glsl",
+  "fallback": "fadewhite",
+  "duration": 0.6,
+  "tags": [
+    "cinema"
+  ],
+  "license": "MIT — gl-transitions (Ben Zhang); https://github.com/gl-transitions/gl-transitions"
+}

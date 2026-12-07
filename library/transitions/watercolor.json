@@ -1,0 +1,14 @@
+{
+  "id": "watercolor",
+  "name": "Watercolor wash",
+  "description": "The outgoing image is washed off into wet paper, then the incoming one is painted in watercolor: pale washes spread first, blooming where the paint is still wet and drying with darker edges and grainy pigment, then deeper glazes go on, darkest tones first, until the picture is complete",
+  "use_when": "Gentle, handmade feel; lifestyle, travel, memories.",
+  "xfade": "gl",
+  "gl": "gl/WatercolorDissolve.glsl",
+  "fallback": "fade",
+  "duration": 1.0,
+  "tags": [
+    "editorial"
+  ],
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Renders a gl-transitions shader (https://github.com/gl-transitions/gl-transitions, MIT) between two frame
+     sequences. Params: a, b = frame URLs (same count), glsl = transition body with uniforms already constant. -->
+<script src="../../motion/_runtime/vs-runtime.js"></script>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+window.vsSetup = (vs) => {
+  const P = vs.params, W = vs.meta.width, H = vs.meta.height, n = P.a.length;
+  const c = document.getElementById("c"); c.width = W; c.height = H;
+  const gl = c.getContext("webgl", { preserveDrawingBuffer: true, antialias: false, alpha: false });
+  if (!gl) throw new Error("WebGL is not available");
+  const vsrc = "attribute vec2 p; varying vec2 _uv; void main(){ _uv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }";
+  const fsrc = [
+    "precision highp float;",
+    "varying vec2 _uv; uniform sampler2D from, to; uniform float progress, ratio;",
+    "vec4 getFromColor(vec2 uv){ return texture2D(from, uv); }",
+    "vec4 getToColor(vec2 uv){ return texture2D(to, uv); }",
+    P.glsl,
+    "void main(){ gl_FragColor = transition(_uv); }"].join("\n");
+  const compile = (type, src) => {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error("Shader error: " + gl.getShaderInfoLog(s));
+    return s;
+  };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsrc));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsrc));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error("Shader link error: " + gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const tex = [0, 1].map(unit => {
+    const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return t;
+  });
+  gl.uniform1i(gl.getUniformLocation(prog, "from"), 0);
+  gl.uniform1i(gl.getUniformLocation(prog, "to"), 1);
+  gl.uniform1f(gl.getUniformLocation(prog, "ratio"), W / H);
+  const uProgress = gl.getUniformLocation(prog, "progress");
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  const load = url => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url; });
+  vs.onSeek(async t => {
+    const i = Math.min(n - 1, Math.round(t * vs.meta.fps));
+    const [ia, ib] = await Promise.all([load(P.a[i]), load(P.b[i])]);
+    [ia, ib].forEach((im, unit) => {
+      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex[unit]);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+    });
+    gl.viewport(0, 0, W, H);
+    gl.uniform1f(uProgress, n > 1 ? i / (n - 1) : 1);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.finish();
+  });
+};
+</script></body></html>

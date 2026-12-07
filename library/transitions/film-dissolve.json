@@ -1,0 +1,14 @@
+{
+  "id": "film-dissolve",
+  "name": "Film dissolve",
+  "description": "A cross-dissolve blended in linear light, as light adds up on film: the frame keeps its brightness all the way through and the highlights of each image shine through the other",
+  "use_when": "A richer crossfade (light adds up like on film); any calm cut.",
+  "xfade": "gl",
+  "gl": "gl/FilmDissolve.glsl",
+  "fallback": "fade",
+  "duration": 0.8,
+  "tags": [
+    "cinema"
+  ],
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

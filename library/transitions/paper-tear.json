@@ -1,0 +1,14 @@
+{
+  "id": "paper-tear",
+  "name": "Paper tear",
+  "description": "The outgoing image tears in two along a ragged line, and the halves are pulled apart to reveal the incoming one",
+  "use_when": "Gimmick: collage, zine, bold reveals. Use sparingly.",
+  "xfade": "gl",
+  "gl": "gl/PaperTear.glsl",
+  "fallback": "fade",
+  "duration": 0.8,
+  "tags": [
+    "extras"
+  ],
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ripple",
+  "name": "Ripple",
+  "description": "Ripples spread from the center while crossfading",
+  "use_when": "Water, dream, flashback.",
+  "xfade": "gl",
+  "gl": "gl/Ripple.glsl",
+  "fallback": "fade",
+  "duration": 0.8,
+  "tags": [
+    "shape"
+  ],
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

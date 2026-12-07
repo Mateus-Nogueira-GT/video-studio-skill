@@ -1,0 +1,15 @@
+{
+  "id": "whip-spin",
+  "name": "Spin blur",
+  "description": "The camera rolls faster and faster around the center of the frame, streaking the outgoing image in a spin blur, then the incoming one takes over mid-spin and slows to a stop",
+  "use_when": "High-energy reels, music, events.",
+  "xfade": "gl",
+  "gl": "gl/WhipSpin.glsl",
+  "fallback": "fade",
+  "duration": 0.45,
+  "tags": [
+    "energetic"
+  ],
+  "suggested_sfx": "whoosh",
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

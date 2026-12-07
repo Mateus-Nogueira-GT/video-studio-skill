@@ -95,13 +95,20 @@
   });
 
   window.__vsSeek = function (t) {
-    for (const h of vs.hooks) h(t);
+    const pending = [];
+    for (const h of vs.hooks) {
+      const r = h(t);
+      if (r && typeof r.then === "function") pending.push(r);   // async hooks (e.g. loading a frame) are awaited
+    }
     const ms = t * 1000;
     for (const a of document.getAnimations()) {
       a.pause();
       a.currentTime = ms;
     }
-    void document.body.offsetHeight; // force style + layout before the screenshot
-    return vs.keyFn ? vs.keyFn(t) : null;
+    const finish = () => {
+      void document.body.offsetHeight; // force style + layout before the screenshot
+      return vs.keyFn ? vs.keyFn(t) : null;
+    };
+    return pending.length ? Promise.all(pending).then(finish) : finish();
   };
 })();

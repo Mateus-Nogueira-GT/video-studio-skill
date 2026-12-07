@@ -1,0 +1,14 @@
+{
+  "id": "folded-ink",
+  "name": "Folded ink",
+  "description": "Ink by ink, the outgoing image's tones fold over the middle of the frame into a symmetrical blot of its own colors on a pale ground; the blot changes into the incoming image's, which unfolds ink by ink, and its colors seep back slowly, light tones first",
+  "use_when": "Print/editorial look, magazine-style videos.",
+  "xfade": "gl",
+  "gl": "gl/FoldedInk.glsl",
+  "fallback": "fade",
+  "duration": 0.9,
+  "tags": [
+    "editorial"
+  ],
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

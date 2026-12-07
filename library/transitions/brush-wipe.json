@@ -1,0 +1,15 @@
+{
+  "id": "brush-wipe",
+  "name": "Brush strokes",
+  "description": "A few broad brush strokes sweep across the frame in turn, back and forth, painting in the incoming image with streaky bristle edges and dry, ragged ends",
+  "use_when": "Art, food, handmade brands, lifestyle.",
+  "xfade": "gl",
+  "gl": "gl/BrushWipe.glsl",
+  "fallback": "wipeleft",
+  "duration": 0.9,
+  "tags": [
+    "editorial"
+  ],
+  "suggested_sfx": "swoosh",
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

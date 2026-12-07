@@ -1,0 +1,15 @@
+{
+  "id": "lens-push",
+  "name": "Lens push",
+  "description": "The incoming image pushes the outgoing one out of frame as if seen through a wide-angle lens: the frame bulges and bends the seam while the images speed past, with motion blur, color fringes toward the edges and a light vignette, then flattens back as the push lands",
+  "use_when": "Next item in a list, product feature to feature.",
+  "xfade": "gl",
+  "gl": "gl/LensPush.glsl",
+  "fallback": "slideleft",
+  "duration": 0.5,
+  "tags": [
+    "energetic"
+  ],
+  "suggested_sfx": "whoosh",
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "light-streaks",
+  "name": "Light streaks",
+  "description": "The highlights of the outgoing image flare into long horizontal (or vertical) lens streaks while it smears with motion blur; at the peak the incoming image takes over and its streaks shrink back into its highlights as it sharpens",
+  "use_when": "Night/city footage, energetic but classy.",
+  "xfade": "gl",
+  "gl": "gl/LightStreaks.glsl",
+  "fallback": "fade",
+  "duration": 0.6,
+  "tags": [
+    "commercial"
+  ],
+  "suggested_sfx": "whoosh",
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

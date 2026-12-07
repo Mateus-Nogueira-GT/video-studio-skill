@@ -1,0 +1,14 @@
+{
+  "id": "bokeh",
+  "name": "Bokeh",
+  "description": "The image falls out of focus like a camera lens, its highlights swelling into large bright bokeh discs, and the incoming image sharpens back out of its own bokeh",
+  "use_when": "Dreamy, emotional, night or lights footage.",
+  "xfade": "gl",
+  "gl": "gl/BokehDissolve.glsl",
+  "fallback": "fade",
+  "duration": 0.9,
+  "tags": [
+    "cinema"
+  ],
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

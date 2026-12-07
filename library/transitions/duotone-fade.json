@@ -1,0 +1,14 @@
+{
+  "id": "duotone-fade",
+  "name": "Duotone fade",
+  "description": "The outgoing image is printed in two inks, shadows first, as a bold high-contrast duotone; the incoming image is printed over it in the same two inks, its dark tones landing before its highlights, then its own colors come back, highlights first",
+  "use_when": "Poster-like passage; design and culture content.",
+  "xfade": "gl",
+  "gl": "gl/DuotoneFade.glsl",
+  "fallback": "fade",
+  "duration": 0.9,
+  "tags": [
+    "editorial"
+  ],
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

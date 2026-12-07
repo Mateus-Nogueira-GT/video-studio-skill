@@ -1,0 +1,14 @@
+{
+  "id": "heat-haze",
+  "name": "Heat haze",
+  "description": "Shimmering heat waves rise through the frame, strongest at the bottom, making the outgoing image wobble like the air over hot asphalt; the incoming image shows through the haze and settles as it calms",
+  "use_when": "Hot/desert/summer footage; mirage effect.",
+  "xfade": "gl",
+  "gl": "gl/HeatHaze.glsl",
+  "fallback": "fade",
+  "duration": 0.9,
+  "tags": [
+    "extras"
+  ],
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "page-curl",
+  "name": "Page curl",
+  "description": "The outgoing image curls away like a page, revealing the incoming one",
+  "use_when": "Gimmick: book/story/scrapbook themes. Use sparingly.",
+  "xfade": "gl",
+  "gl": "gl/InvertedPageCurl.glsl",
+  "fallback": "wipeleft",
+  "duration": 0.9,
+  "tags": [
+    "extras"
+  ],
+  "suggested_sfx": "swoosh",
+  "license": "BSD 3 Clause — gl-transitions (Hewlett-Packard); https://github.com/gl-transitions/gl-transitions"
+}

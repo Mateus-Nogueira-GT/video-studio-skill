@@ -1,0 +1,14 @@
+{
+  "id": "rectangle-iris",
+  "name": "Frame shrink",
+  "description": "The outgoing image shrinks into a small rectangle over a background color, then the incoming one grows from it",
+  "use_when": "Picture-in-picture style passage, 'zoom out' of a screen.",
+  "xfade": "gl",
+  "gl": "gl/RectangleIris.glsl",
+  "fallback": "rectcrop",
+  "duration": 0.7,
+  "tags": [
+    "shape"
+  ],
+  "license": "MIT — gl-transitions (martiniti); https://github.com/gl-transitions/gl-transitions"
+}

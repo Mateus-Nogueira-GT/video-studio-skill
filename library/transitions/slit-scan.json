@@ -1,0 +1,14 @@
+{
+  "id": "slit-scan",
+  "name": "Slit scan",
+  "description": "A bright vertical slit sweeps across the frame like classic slit-scan photography, freezing stretched time-ribbons of the outgoing image behind it while unrolling the incoming image",
+  "use_when": "Retro-futuristic, music, tech reveals.",
+  "xfade": "gl",
+  "gl": "gl/SlitScan.glsl",
+  "fallback": "wipeleft",
+  "duration": 0.8,
+  "tags": [
+    "cinema"
+  ],
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

@@ -225,13 +225,17 @@ def join_segments(segs: list[tuple[Path, float]], transitions: list[dict | None]
     for p, _ in segs:
         inputs += ["-i", str(p)]
     parts, marks = [], []
-    vprev, aprev = "0:v", "0:a"
+    # one common timebase, otherwise xfade refuses inputs coming out of a concat
+    for k in range(len(segs)):
+        parts.append(f"[{k}:v]settb=AVTB[i{k}]")
+    vprev, aprev = "i0", "0:a"
     total = segs[0][1]
     for k in range(1, len(segs)):
         tr = transitions[k - 1]
         vo, ao = f"v{k}", f"a{k}"
         if not tr or tr["xfade"] == "none" or tr["duration"] <= 0:
-            parts.append(f"[{vprev}][{aprev}][{k}:v][{k}:a]concat=n=2:v=1:a=1[{vo}][{ao}]")
+            parts.append(f"[{vprev}][{aprev}][i{k}][{k}:a]concat=n=2:v=1:a=1[{vo}c][{ao}]")
+            parts.append(f"[{vo}c]settb=AVTB[{vo}]")
             marks.append({"at": total, "transition": tr})
             total += segs[k][1]
         else:
@@ -241,7 +245,14 @@ def join_segments(segs: list[tuple[Path, float]], transitions: list[dict | None]
                 xf = f"xfade=transition=custom:expr='{tr['expr']}':duration={d:.3f}:offset={off:.3f}"
             else:
                 xf = f"xfade=transition={tr['xfade']}:duration={d:.3f}:offset={off:.3f}"
-            parts.append(f"[{vprev}][{k}:v]{xf}[{vo}]")
+            if tr.get("_gl_clip"):   # shader transition rendered by the browser, laid over the overlap window
+                inputs += ["-i", tr["_gl_clip"]]
+                g = len(inputs) // 2 - 1
+                parts.append(f"[{vprev}][i{k}]{xf}[{vo}x]")
+                parts.append(f"[{g}:v]settb=AVTB,setpts=PTS-STARTPTS+{off:.6f}/TB[g{k}]")
+                parts.append(f"[{vo}x][g{k}]overlay=eof_action=pass:enable='between(t,{off:.6f},{off + d - 0.5 / 1000:.6f})'[{vo}]")
+            else:
+                parts.append(f"[{vprev}][i{k}]{xf}[{vo}]")
             parts.append(f"[{aprev}][{k}:a]acrossfade=d={d:.3f}:c1=tri:c2=tri[{ao}]")
             marks.append({"at": off + d / 2, "transition": tr})
             total += segs[k][1] - d
@@ -313,6 +324,8 @@ def render_project(project_path: str | Path, output: str | None = None, preset: 
         for i, c in enumerate(clips):
             step(f"clip {i + 1}/{len(clips)}")
             segs.append(normalize_clip(i, c, canvas, base, tmp, tails))
+        from .gltransition import prepare
+        transitions = prepare(segs, transitions, canvas, tmp)
         step("joining clips" + (" with transitions" if any(transitions) else ""))
         joined, total, marks = join_segments(segs, transitions, tmp)
         step(f"timeline length {total:.2f}s")

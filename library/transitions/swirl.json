@@ -1,0 +1,14 @@
+{
+  "id": "swirl",
+  "name": "Swirl",
+  "description": "The image twists into a round swirl around the center that peaks mid-way, where the outgoing image dissolves into the incoming one, then untwists",
+  "use_when": "Gimmick: dream, hypnosis, flashback jokes. Use sparingly.",
+  "xfade": "gl",
+  "gl": "gl/Swirl.glsl",
+  "fallback": "fade",
+  "duration": 0.8,
+  "tags": [
+    "extras"
+  ],
+  "license": "MIT — gl-transitions (Sergey Kosarevsky); https://github.com/gl-transitions/gl-transitions"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "whip-tilt",
+  "name": "Whip tilt",
+  "description": "The camera tilts fast from the outgoing image to the incoming one, set edge to edge at an angle above it, streaking both in perspective with a vertical motion blur",
+  "use_when": "Vertical videos: fast move up between shots.",
+  "xfade": "gl",
+  "gl": "gl/WhipTilt.glsl",
+  "fallback": "slideup",
+  "duration": 0.4,
+  "tags": [
+    "energetic"
+  ],
+  "suggested_sfx": "whoosh",
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "shatter",
+  "name": "Shatter",
+  "description": "The outgoing image cracks like a pane of glass from an impact point, then its shards break loose from the impact outward, tumbling in 3D and falling away with gravity to reveal the incoming image behind",
+  "use_when": "Gimmick: impact moments, sport, trailers. Use sparingly.",
+  "xfade": "gl",
+  "gl": "gl/Shatter.glsl",
+  "fallback": "fade",
+  "duration": 0.7,
+  "tags": [
+    "extras"
+  ],
+  "suggested_sfx": "impact",
+  "license": "MIT — gl-transitions (lbl); https://github.com/gl-transitions/gl-transitions"
+}

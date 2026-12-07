@@ -1,0 +1,14 @@
+{
+  "id": "defocus",
+  "name": "Defocus",
+  "description": "A crossfade through an out-of-focus blur",
+  "use_when": "Time passing, change of thought; subtle and premium.",
+  "xfade": "gl",
+  "gl": "gl/DefocusBlur.glsl",
+  "fallback": "fade",
+  "duration": 0.7,
+  "tags": [
+    "editorial"
+  ],
+  "license": "MIT — gl-transitions (Sergey Kosarevsky); https://github.com/gl-transitions/gl-transitions"
+}

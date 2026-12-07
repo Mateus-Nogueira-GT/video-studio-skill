@@ -163,7 +163,9 @@ class Browser:
                 "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", "--mute-audio",
                 "--allow-file-access-from-files", "--disable-background-timer-throttling",
                 "--disable-renderer-backgrounding", "--disable-extensions", "--force-color-profile=srgb",
-                "--font-render-hinting=none", f"--window-size={width},{height}", "about:blank"]
+                "--font-render-hinting=none", f"--window-size={width},{height}",
+                # software WebGL when there is no GPU (CI, servers); we only ever load local pages
+                "--enable-unsafe-swiftshader", "about:blank"]
         if "headless-shell" in exe:
             args.remove("--headless=new")
         if os.environ.get("VSTUDIO_NO_SANDBOX") or (hasattr(os, "geteuid") and os.geteuid() == 0):
@@ -253,6 +255,53 @@ class Browser:
 
 # --------------------------------------------------------------------------- rendering
 
+_WEBGL_PROBE = ("(() => { const c = document.createElement('canvas');"
+                " const g = c.getContext('webgl'); if (!g) return null;"
+                " const d = g.getExtension('WEBGL_debug_renderer_info');"
+                " return String(d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER)); })()")
+
+
+def webgl_available(refresh: bool = False) -> bool:
+    """True when the headless browser can draw WebGL (3D templates, shader transitions). Cached per browser."""
+    if os.environ.get("VSTUDIO_NO_WEBGL"):
+        return False
+    exe = find_browser()
+    if not exe:
+        return False
+    cache = CACHE / "webgl.json"
+    try:
+        data = json.loads(cache.read_text()) if cache.exists() else {}
+    except (OSError, ValueError):
+        data = {}
+    if not refresh and exe in data:
+        return bool(data[exe])
+    renderer = None
+    try:
+        b = Browser(64, 64)
+        try:
+            renderer = b.evaluate(_WEBGL_PROBE)
+        finally:
+            b.close()
+    except VSError:
+        renderer = None
+    data[exe] = renderer
+    try:
+        CACHE.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(data, indent=1))
+    except OSError:
+        pass
+    return bool(renderer)
+
+
+def webgl_renderer() -> str | None:
+    if not webgl_available():
+        return None
+    try:
+        return json.loads((CACHE / "webgl.json").read_text()).get(find_browser())
+    except (OSError, ValueError):
+        return None
+
+
 def font_faces() -> list[dict]:
     from .fonts import faces
     return faces()
@@ -328,7 +377,7 @@ def render_html(html_path: str | Path, out_path: str | Path, *, width: int, heig
         prev_key, prev_png, captured = None, None, 0
         for i in range(frames):
             t = i / fps
-            key = b.evaluate(f"window.__vsSeek ? window.__vsSeek({t}) : null")
+            key = b.evaluate(f"window.__vsSeek ? window.__vsSeek({t}) : null", await_promise=True)
             if key is not None and key == prev_key and prev_png is not None:
                 png = prev_png
             else:
@@ -369,7 +418,7 @@ def screenshot_html(html_path: str | Path, png_out: str | Path, *, width: int, h
         while b.evaluate("document.readyState") != "complete":
             time.sleep(0.05)
         b.evaluate("(window.__vsReadyPromise || Promise.resolve(true))", await_promise=True)
-        b.evaluate(f"window.__vsSeek && window.__vsSeek({t})")
+        b.evaluate(f"window.__vsSeek && window.__vsSeek({t})", await_promise=True)
         shot = b.call("Page.captureScreenshot", format="png")
         Path(png_out).write_bytes(base64.b64decode(shot["data"]))
         return Path(png_out)

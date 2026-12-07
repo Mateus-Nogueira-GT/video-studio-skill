@@ -1,0 +1,14 @@
+{
+  "id": "halftone",
+  "name": "Halftone",
+  "description": "The image breaks into printed halftone dots whose size follows its shades, the dots reshape into the incoming image, then merge back into it",
+  "use_when": "Comic/print aesthetics, pop design.",
+  "xfade": "gl",
+  "gl": "gl/Halftone.glsl",
+  "fallback": "fade",
+  "duration": 0.8,
+  "tags": [
+    "retro"
+  ],
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

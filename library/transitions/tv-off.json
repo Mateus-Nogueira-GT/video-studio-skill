@@ -1,0 +1,14 @@
+{
+  "id": "tv-off",
+  "name": "TV turn-off",
+  "description": "The outgoing image collapses into a glowing line and a dot, like an old TV turned off, then the incoming image powers on from the dot",
+  "use_when": "Endings, 'channel change', retro jokes.",
+  "xfade": "gl",
+  "gl": "gl/TvTurnOff.glsl",
+  "fallback": "fadeblack",
+  "duration": 0.6,
+  "tags": [
+    "retro"
+  ],
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

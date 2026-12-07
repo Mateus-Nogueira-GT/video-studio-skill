@@ -1,0 +1,15 @@
+{
+  "id": "shutter",
+  "name": "Shutter",
+  "description": "A camera's focal-plane shutter fires across the frame, seen through the camera's gate: thin metal blades fan down from a tight stack above it until they overlap over the whole frame, then keep running down and stack below it, uncovering the incoming image from the top",
+  "use_when": "Photo/camera themes, snappy product shots.",
+  "xfade": "gl",
+  "gl": "gl/ShutterWipe.glsl",
+  "fallback": "wipeleft",
+  "duration": 0.35,
+  "tags": [
+    "commercial"
+  ],
+  "suggested_sfx": "click",
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

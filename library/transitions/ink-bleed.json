@@ -1,0 +1,14 @@
+{
+  "id": "ink-bleed",
+  "name": "Ink bleed",
+  "description": "The incoming image spreads over the outgoing one like drops of ink in water, blooming from a few points with curling, wispy edges and a darker rim, until it fills the frame",
+  "use_when": "Soft, artistic passages; editorial and documentary pieces.",
+  "xfade": "gl",
+  "gl": "gl/InkBleed.glsl",
+  "fallback": "dissolve",
+  "duration": 0.9,
+  "tags": [
+    "editorial"
+  ],
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

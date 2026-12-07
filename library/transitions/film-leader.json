@@ -1,0 +1,14 @@
+{
+  "id": "film-leader",
+  "name": "Film leader",
+  "description": "A clock hand sweeps the outgoing image away to reveal a scratched film countdown, with crosshair rings and big numbers counting down, each sweep wiping in the next one, and the last sweep reveals the incoming image in its wake",
+  "use_when": "Old-cinema countdown feel, vintage intros.",
+  "xfade": "gl",
+  "gl": "gl/FilmLeader.glsl",
+  "fallback": "radial",
+  "duration": 0.9,
+  "tags": [
+    "retro"
+  ],
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

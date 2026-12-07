@@ -1,0 +1,15 @@
+{
+  "id": "parallax-push",
+  "name": "Parallax push",
+  "description": "The camera tracks sideways past a dark, out-of-focus pillar standing close to the lens: the pillar rushes across the frame while the images far behind it drift slowly the same way with a slight push in, and the cut to the incoming image happens hidden behind it",
+  "use_when": "Cinematic sideways move between locations.",
+  "xfade": "gl",
+  "gl": "gl/ParallaxPush.glsl",
+  "fallback": "slideleft",
+  "duration": 0.7,
+  "tags": [
+    "cinema"
+  ],
+  "suggested_sfx": "swoosh",
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

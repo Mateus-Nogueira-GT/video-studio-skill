@@ -1,0 +1,15 @@
+{
+  "id": "tangent-blur",
+  "name": "Fling",
+  "description": "The outgoing image is flung away along a curve with motion blur",
+  "use_when": "Throw the shot away; dynamic shorts.",
+  "xfade": "gl",
+  "gl": "gl/TangentMotionBlur.glsl",
+  "fallback": "fade",
+  "duration": 0.5,
+  "tags": [
+    "energetic"
+  ],
+  "suggested_sfx": "whoosh",
+  "license": "MIT — gl-transitions (chenkai); https://github.com/gl-transitions/gl-transitions"
+}

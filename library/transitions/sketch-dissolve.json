@@ -1,0 +1,14 @@
+{
+  "id": "sketch-dissolve",
+  "name": "Sketch dissolve",
+  "description": "The outgoing image fades back to blank paper while the incoming one is drawn on it in pencil, outlines first and then hatching in the shadows, before its shading and colors fill in until the picture is complete",
+  "use_when": "Explainers, design/architecture, ideas becoming real.",
+  "xfade": "gl",
+  "gl": "gl/SketchDissolve.glsl",
+  "fallback": "fade",
+  "duration": 1.0,
+  "tags": [
+    "editorial"
+  ],
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

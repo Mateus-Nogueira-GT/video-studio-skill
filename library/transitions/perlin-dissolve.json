@@ -1,0 +1,14 @@
+{
+  "id": "perlin-dissolve",
+  "name": "Noise dissolve",
+  "description": "The incoming image appears through blobs of Perlin noise",
+  "use_when": "Organic reveal between two calm shots.",
+  "xfade": "gl",
+  "gl": "gl/PerlinDissolve.glsl",
+  "fallback": "dissolve",
+  "duration": 0.8,
+  "tags": [
+    "editorial"
+  ],
+  "license": "MIT — gl-transitions (Rich Harris); https://github.com/gl-transitions/gl-transitions"
+}

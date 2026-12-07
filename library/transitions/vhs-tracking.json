@@ -1,0 +1,15 @@
+{
+  "id": "vhs-tracking",
+  "name": "VHS tracking",
+  "description": "Tape-tracking bands of white snow roll down the frame, tearing the lines around them, with smeared color, wobbling lines, a jittering strip at the bottom and a dropout flash, as the incoming image is recorded over the outgoing one under the densest band",
+  "use_when": "Retro/80s/90s, nostalgia, found footage.",
+  "xfade": "gl",
+  "gl": "gl/VhsTracking.glsl",
+  "fallback": "fade",
+  "duration": 0.6,
+  "tags": [
+    "retro"
+  ],
+  "suggested_sfx": "glitch",
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

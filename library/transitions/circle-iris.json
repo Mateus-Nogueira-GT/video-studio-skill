@@ -1,0 +1,14 @@
+{
+  "id": "circle-iris",
+  "name": "Iris close",
+  "description": "The outgoing image closes into a circle over a background color, then the incoming one opens from it",
+  "use_when": "Spotlight on a subject, classic cartoon ending.",
+  "xfade": "gl",
+  "gl": "gl/CircleIris.glsl",
+  "fallback": "circleclose",
+  "duration": 0.7,
+  "tags": [
+    "shape"
+  ],
+  "license": "MIT — gl-transitions (Fernando Kuteken); https://github.com/gl-transitions/gl-transitions"
+}

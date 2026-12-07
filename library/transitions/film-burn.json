@@ -1,0 +1,15 @@
+{
+  "id": "film-burn",
+  "name": "Film burn",
+  "description": "Glowing film-burn light leaks wash over the image and reveal the incoming one",
+  "use_when": "Cinematic chapter changes, warm nostalgic moments.",
+  "xfade": "gl",
+  "gl": "gl/FilmBurn.glsl",
+  "fallback": "fadewhite",
+  "duration": 0.8,
+  "tags": [
+    "cinema"
+  ],
+  "suggested_sfx": "whoosh",
+  "license": "MIT — gl-transitions (Anastasia Dunbar); https://github.com/gl-transitions/gl-transitions"
+}

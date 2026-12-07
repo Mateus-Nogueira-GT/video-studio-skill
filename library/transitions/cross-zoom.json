@@ -1,0 +1,15 @@
+{
+  "id": "cross-zoom",
+  "name": "Zoom blur",
+  "description": "A crossfade through a strong zoom blur",
+  "use_when": "Punchy cut into the next idea; hooks and ads.",
+  "xfade": "gl",
+  "gl": "gl/CrossZoom.glsl",
+  "fallback": "zoomin",
+  "duration": 0.5,
+  "tags": [
+    "energetic"
+  ],
+  "suggested_sfx": "whoosh",
+  "license": "MIT — gl-transitions (rectalogic); https://github.com/gl-transitions/gl-transitions"
+}

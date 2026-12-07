@@ -1,0 +1,15 @@
+{
+  "id": "glitch-displace",
+  "name": "Glitch blocks",
+  "description": "Blocks of the image are displaced in a glitch that flashes into the incoming image",
+  "use_when": "Tech/AI content, hacker vibe.",
+  "xfade": "gl",
+  "gl": "gl/GlitchDisplace.glsl",
+  "fallback": "pixelize",
+  "duration": 0.35,
+  "tags": [
+    "tech"
+  ],
+  "suggested_sfx": "glitch",
+  "license": "MIT — gl-transitions (Matt DesLauriers); https://github.com/gl-transitions/gl-transitions"
+}

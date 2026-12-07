@@ -1,0 +1,15 @@
+{
+  "id": "light-wipe",
+  "name": "Light sweep",
+  "description": "A band of intense light sweeps across the frame like a glint on glass, blooming the highlights of both images, and leaves the incoming image behind it",
+  "use_when": "Product reveals, premium glint between shots.",
+  "xfade": "gl",
+  "gl": "gl/LightWipe.glsl",
+  "fallback": "wipeleft",
+  "duration": 0.6,
+  "tags": [
+    "commercial"
+  ],
+  "suggested_sfx": "swoosh",
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

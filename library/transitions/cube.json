@@ -1,0 +1,15 @@
+{
+  "id": "cube",
+  "name": "Cube turn",
+  "description": "The two images are faces of a box that turns a quarter turn in perspective, the outgoing face darkening as it turns away, above a reflective floor",
+  "use_when": "Gimmick: slideshows, kids, playful content. Use sparingly.",
+  "xfade": "gl",
+  "gl": "gl/Cube.glsl",
+  "fallback": "slideleft",
+  "duration": 0.7,
+  "tags": [
+    "extras"
+  ],
+  "suggested_sfx": "swoosh",
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

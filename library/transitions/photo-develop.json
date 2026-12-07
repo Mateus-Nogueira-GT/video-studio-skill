@@ -1,0 +1,14 @@
+{
+  "id": "photo-develop",
+  "name": "Photo develop",
+  "description": "The outgoing image washes out to a blank cream card, then the incoming image develops on it like an instant photo: shadows first, faint and tinted, then its contrast and colors come up and it settles",
+  "use_when": "Memories, photo stories, before/after reveals.",
+  "xfade": "gl",
+  "gl": "gl/PhotoDevelop.glsl",
+  "fallback": "fadewhite",
+  "duration": 1.0,
+  "tags": [
+    "editorial"
+  ],
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}

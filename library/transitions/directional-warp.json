@@ -1,0 +1,15 @@
+{
+  "id": "directional-warp",
+  "name": "Warp wipe",
+  "description": "A diagonal wipe with a warped, smeared edge",
+  "use_when": "Clean modern wipe for ads and product videos.",
+  "xfade": "gl",
+  "gl": "gl/DirectionalWarp.glsl",
+  "fallback": "diagtl",
+  "duration": 0.7,
+  "tags": [
+    "commercial"
+  ],
+  "suggested_sfx": "swoosh",
+  "license": "MIT — gl-transitions (pschroen); https://github.com/gl-transitions/gl-transitions"
+}

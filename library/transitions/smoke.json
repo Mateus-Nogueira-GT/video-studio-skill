@@ -1,0 +1,14 @@
+{
+  "id": "smoke",
+  "name": "Smoke",
+  "description": "Billowing smoke drifts in across the outgoing image, with lit tops, darker folds and wispy edges, and thickens until it covers the frame; as it thins out and drifts away, the incoming image shows through",
+  "use_when": "Moody, mysterious, documentary openings.",
+  "xfade": "gl",
+  "gl": "gl/SmokeDissolve.glsl",
+  "fallback": "fade",
+  "duration": 1.0,
+  "tags": [
+    "cinema"
+  ],
+  "license": "MIT — gl-transitions (gre); https://github.com/gl-transitions/gl-transitions"
+}
