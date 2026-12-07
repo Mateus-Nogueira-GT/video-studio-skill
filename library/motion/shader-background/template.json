@@ -1,0 +1,65 @@
+{
+  "id": "shader-background",
+  "name": "Shader background",
+  "kind": "scene",
+  "family": "backgrounds",
+  "requires_webgl": true,
+  "description": "A slow, living background drawn on the GPU from the style colors: soft color fields with film grain, flowing lines, a noise flow, or a pulsing dot grid. Optional centered title so it works as a title card.",
+  "use_when": "Backdrops for titles, quotes and voice-over segments; loops behind text in faceless videos; intros without footage.",
+  "default_duration": 5,
+  "params": {
+    "field": {
+      "type": "enum",
+      "options": [
+        "grain-gradient",
+        "waves",
+        "noise-flow",
+        "dots"
+      ],
+      "default": "grain-gradient",
+      "description": "Pattern."
+    },
+    "title": {
+      "type": "text",
+      "default": "",
+      "description": "Optional centered title. Empty = background only."
+    },
+    "subtitle": {
+      "type": "text",
+      "default": "",
+      "description": "Optional line under the title."
+    },
+    "intensity": {
+      "type": "number",
+      "default": 0.6,
+      "description": "How strong the pattern is (0–1)."
+    },
+    "motion": {
+      "type": "number",
+      "default": 1,
+      "description": "Speed of the movement (0 = still)."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color (the style sets it)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text color (the style sets it)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

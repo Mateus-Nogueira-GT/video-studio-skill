@@ -1,0 +1,49 @@
+{
+  "id": "text-3d",
+  "name": "3D title",
+  "kind": "scene",
+  "family": "backgrounds",
+  "requires_webgl": true,
+  "description": "A short title with real depth (stacked layers in three.js) that swings into place under a soft light; the front face takes the text color, the sides a darker tone of the accent.",
+  "use_when": "Bold intros, event/product names, thumbnails turned into motion, year/number reveals ('2026').",
+  "default_duration": 4,
+  "params": {
+    "text": {
+      "type": "text",
+      "default": "2026",
+      "description": "Title (1–2 short words)."
+    },
+    "subtitle": {
+      "type": "text",
+      "default": "",
+      "description": "Small line under the title. Empty hides it."
+    },
+    "depth": {
+      "type": "number",
+      "default": 1,
+      "description": "Extrusion depth multiplier."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color (the style sets it)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text color (the style sets it)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

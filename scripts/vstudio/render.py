@@ -106,6 +106,7 @@ def render_template_clip(template: str, params: dict, duration: float, canvas: d
     if style:   # style colors/options fill the template's own params (the user's params still win)
         tparams = meta.get("params") or {}
         styled = {k: v for k, v in (style.get("template_params") or {}).items() if k in tparams}
+    require_webgl(meta)
     full = merged_params(meta, {**styled, **(params or {})})
     _resolve_assets(meta, full, base or Path.cwd())
     for k, v in list(full.items()):   # local media paths (images, logos) -> file:// URLs
@@ -113,6 +114,15 @@ def render_template_clip(template: str, params: dict, duration: float, canvas: d
             full[k] = _to_url(v, base or Path.cwd())
     return render_html(tdir / "index.html", out, width=canvas["width"], height=canvas["height"], fps=canvas["fps"],
                        duration=duration, params=full, alpha=alpha, style=style)
+
+
+def require_webgl(meta: dict) -> None:
+    if meta.get("requires_webgl"):
+        from .browser import webgl_available
+        if not webgl_available():
+            raise VSError(f"The '{meta['id']}' animation needs 3D graphics (WebGL), which the browser on this computer "
+                          "can't provide.", hint="Pick a 2D animation instead (vstudio list motion), or update Chrome/Edge "
+                                                 "and graphics drivers, then run `vstudio doctor`.")
 
 
 def _resolve_assets(meta: dict, params: dict, base: Path) -> None:

@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<link rel="stylesheet" href="../_runtime/kit.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* card-3d (MIT, uses three.js MIT): an image on a thin 3D card turning towards the camera. */
+  canvas { position: absolute; inset: 0; }
+  .txt { position: absolute; display: flex; flex-direction: column; gap: calc(var(--u) * 1.6); }
+  .vs-landscape .txt { left: 7%; width: 34%; top: 50%; transform: translateY(-50%); }
+  .vs-portrait .txt, .vs-square .txt { left: 9%; right: 9%; bottom: 12%; text-align: center; align-items: center; }
+  .title:empty, .note:empty { display: none; }
+</style></head>
+<body><div class="bg"></div>
+  <div class="exit"><div class="txt"><div class="title" data-text="title"></div><div class="note" data-text="subtitle"></div></div></div>
+<script type="module">
+import * as THREE from "../_vendor/three/three.module.js";
+window.vsSetup = async (vs) => {
+  const P = vs.params, W = vs.meta.width, H = vs.meta.height, land = W / H > 1.2;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  if (!renderer.getContext()) throw new Error("This animation needs WebGL (3D graphics).");
+  renderer.setSize(W, H); renderer.setPixelRatio(1); renderer.outputColorSpace = THREE.SRGBColorSpace;
+  document.body.insertBefore(renderer.domElement, document.querySelector(".exit"));
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+  let tex;
+  if (P.image) {
+    tex = await new THREE.TextureLoader().loadAsync(P.image).catch(() => { throw new Error("Could not load the image for the 3D card."); });
+  } else {   // neutral placeholder: a blank "screen" with a few lines
+    const cv = document.createElement("canvas"); cv.width = 1600; cv.height = 1000; const x = cv.getContext("2d");
+    x.fillStyle = vs.token("text_color", "#eee"); x.fillRect(0, 0, 1600, 1000);
+    x.fillStyle = vs.token("accent", "#c49a6c"); x.fillRect(110, 140, 520, 56);
+    x.fillStyle = "rgba(0,0,0,.14)"; [260, 330, 400].forEach((y, i) => x.fillRect(110, y, 1100 - i * 220, 26)); x.fillRect(110, 520, 1380, 360);
+    tex = new THREE.CanvasTexture(cv);
+  }
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const ar = tex.image.width / tex.image.height;
+  const cw = ar >= 1 ? 2 : 2 * ar, ch = cw / ar;
+  const side = new THREE.MeshBasicMaterial({ color: new THREE.Color(vs.token("text_color", "#ddd")).multiplyScalar(0.55) });
+  const card = new THREE.Mesh(new THREE.BoxGeometry(cw, ch, 0.035), [side, side, side, side, new THREE.MeshBasicMaterial({ map: tex }), side]);
+  const pivot = new THREE.Group(); pivot.add(card); scene.add(pivot);
+  // soft contact shadow under the card
+  const sc = document.createElement("canvas"); sc.width = sc.height = 256; const sx = sc.getContext("2d");
+  const grd = sx.createRadialGradient(128, 128, 0, 128, 128, 128); grd.addColorStop(0, "rgba(0,0,0,.45)"); grd.addColorStop(1, "rgba(0,0,0,0)");
+  sx.fillStyle = grd; sx.fillRect(0, 0, 256, 256);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(cw * 1.3, 0.5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -ch / 2 - 0.18; scene.add(shadow);
+  const fitDist = Math.max(ch / 2 / Math.tan(THREE.MathUtils.degToRad(15)) * (land ? 1.25 : 1.1), cw / 2 / (Math.tan(THREE.MathUtils.degToRad(15)) * W / H) * (land ? 1.9 : 1.15));
+  const cx = land ? -cw * 0.42 : 0, cy = land ? 0 : -ch * 0.28;
+  const a0 = THREE.MathUtils.degToRad(Number(P.angle ?? 28));
+  const txt = document.querySelector(".txt");
+  vs.onSeek(t => {
+    const k = vs.at(t, 0, 1.8, "outCubic"), drift = Math.sin(t * 0.6) * 0.025;
+    pivot.rotation.y = -a0 * (1 - k) - 0.06 + drift; pivot.rotation.x = 0.12 * (1 - k) + 0.03;
+    pivot.position.y = 0.05 * Math.sin(t * 0.8);
+    cam.position.set(cx, cy, fitDist * (1.12 - 0.12 * k + 0.02 * t / vs.meta.duration)); cam.lookAt(cx, cy, 0);
+    renderer.domElement.style.opacity = vs.at(t, 0, 0.5);
+    renderer.render(scene, cam);
+    const kt = vs.at(t, 0.6, 0.8, "outExpo"); txt.style.opacity = kt;
+    txt.style.translate = `0 ${(1 - kt) * 14}px`;
+  });
+};
+</script></body></html>

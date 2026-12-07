@@ -1,0 +1,54 @@
+{
+  "id": "card-3d",
+  "name": "3D card (image/screenshot)",
+  "kind": "scene",
+  "family": "backgrounds",
+  "requires_webgl": true,
+  "description": "Your image or screenshot on a thin 3D card that turns towards the camera with a slow dolly and a soft floor shadow (three.js). Optional title beside or above it.",
+  "use_when": "Showing an app/site screenshot, a product photo, a thumbnail, a document or a post in a premium way.",
+  "default_duration": 5,
+  "params": {
+    "image": {
+      "type": "image",
+      "default": "",
+      "description": "Path to the image (png/jpg). Empty = placeholder."
+    },
+    "title": {
+      "type": "text",
+      "default": "Seu produto em destaque",
+      "description": "Title. Empty hides it."
+    },
+    "subtitle": {
+      "type": "text",
+      "default": "",
+      "description": "Line under the title. Empty hides it."
+    },
+    "angle": {
+      "type": "number",
+      "default": 28,
+      "description": "Starting turn of the card in degrees."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color (the style sets it)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text color (the style sets it)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

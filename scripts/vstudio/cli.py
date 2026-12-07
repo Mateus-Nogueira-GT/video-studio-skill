@@ -37,15 +37,29 @@ def cmd_list(a):
         items = motion_items() if k == "motion" else library_items(k)
         out[k] = {i: {"name": d.get("name"), "use_when": d.get("use_when") or d.get("notes", ""),
                       **({"kind": d["kind"]} if k == "motion" else {}),
-                      **({"category": d["category"]} if "category" in d else {})} for i, d in items.items()}
+                      **({"family": d["family"]} if d.get("family") else {}),
+                      **({"category": d["category"]} if "category" in d else {}),
+                      **({"tags": d["tags"]} if d.get("tags") else {}),
+                      **({"needs_webgl": True} if d.get("requires_webgl") or d.get("gl") else {})}
+                  for i, d in items.items()}
+    if any(d.get("needs_webgl") for items in out.values() for d in items.values()):
+        from .browser import webgl_available
+        if not webgl_available():
+            for kind, items in out.items():
+                for d in items.values():
+                    if d.get("needs_webgl"):
+                        d["unavailable_here"] = ("no WebGL here: renders as a simple fallback transition" if kind == "transitions"
+                                                 else "needs WebGL (3D graphics), not available on this computer")
     if a.json:
         print(json.dumps(out, indent=1, ensure_ascii=False))
         return
     for k, items in out.items():
         print(f"\n== {k} ({len(items)}) ==")
         for i, d in items.items():
-            extra = f" [{d.get('kind') or d.get('category')}]" if d.get("kind") or d.get("category") else ""
-            print(f"  {i:<22}{extra} {d['name']} — {d['use_when']}")
+            tag = "/".join(x for x in (d.get("kind"), d.get("family") or d.get("category"), *(d.get("tags") or [])) if x)
+            extra = f" [{tag}]" if tag else ""
+            warn = f" ({d['unavailable_here'].upper()})" if d.get("unavailable_here") else ""
+            print(f"  {i:<22}{extra} {d['name']}{warn} — {d['use_when']}")
 
 
 def cmd_show(a):
@@ -155,7 +169,8 @@ def cmd_motion(a):
         if canvas.get("style"):
             full.update({k: v for k, v in canvas["style"].get("template_params", {}).items() if k in full})
         full.update(_json_arg(a.params))
-        from .render import _resolve_assets
+        from .render import _resolve_assets, require_webgl
+        require_webgl(meta)
         _resolve_assets(meta, full, Path.cwd())
         full = to_url(full, Path.cwd())
         png = Path(a.output or f"{a.template}_{a.still:g}s.png").with_suffix(".png")

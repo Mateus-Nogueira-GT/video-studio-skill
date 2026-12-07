@@ -1,0 +1,55 @@
+{
+  "id": "particles",
+  "name": "Particles",
+  "kind": "overlay",
+  "family": "backgrounds",
+  "zone": "full",
+  "description": "Seeded particles over footage or a scene: floating dust, a confetti burst, rising sparks or snow. Every particle's path is a pure function of time, so renders are identical and loops are smooth.",
+  "use_when": "Celebrations (confetti), atmosphere (dust in light, snow), energy (sparks) — sparingly, as a finishing touch.",
+  "default_duration": 4,
+  "params": {
+    "kind": {
+      "type": "enum",
+      "options": [
+        "dust",
+        "confetti",
+        "sparks",
+        "snow"
+      ],
+      "default": "dust",
+      "description": "Type of particles."
+    },
+    "amount": {
+      "type": "number",
+      "default": 1,
+      "description": "Density multiplier (0.2–3)."
+    },
+    "color": {
+      "type": "color",
+      "default": "",
+      "description": "Particle color (empty = style accent / text color mix)."
+    },
+    "seed": {
+      "type": "number",
+      "default": 11,
+      "description": "Changes the random layout."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

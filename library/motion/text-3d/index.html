@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<link rel="stylesheet" href="../_runtime/kit.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* text-3d (MIT, uses three.js MIT): a title with real depth (stacked layers) swinging into place. */
+  canvas { position: absolute; inset: 0; }
+  .sub { position: absolute; left: 0; right: 0; bottom: 18%; text-align: center; font: 500 calc(var(--u) * 2.4)/1 var(--font-body);
+         letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+  .vs-portrait .sub { bottom: 30%; font-size: calc(var(--u) * 3.2); }
+  .sub:empty { display: none; }
+</style></head>
+<body><div class="bg"></div><div class="exit"><div class="sub" data-text="subtitle"></div></div>
+<script type="module">
+import * as THREE from "../_vendor/three/three.module.js";
+window.vsSetup = async (vs) => {
+  const P = vs.params, W = vs.meta.width, H = vs.meta.height;
+  try { await document.fonts.ready; } catch (e) {}
+  const font = getComputedStyle(document.documentElement).getPropertyValue("--font-display").trim() || "sans-serif";
+  const text = String(P.text || "").trim() || " ";
+  // the text drawn once in white on a canvas; layers tint it with their material color
+  const cv = document.createElement("canvas"), x = cv.getContext("2d"), FS = 400;
+  x.font = `700 ${FS}px ${font}`;
+  const tw = Math.ceil(x.measureText(text).width) + 80;
+  cv.width = tw; cv.height = Math.round(FS * 1.35);
+  x.font = `700 ${FS}px ${font}`; x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillText(text, tw / 2, cv.height * 0.54);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setSize(W, H); renderer.setPixelRatio(1); renderer.outputColorSpace = THREE.SRGBColorSpace;
+  document.body.insertBefore(renderer.domElement, document.querySelector(".exit"));
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, W / H, 0.1, 100);
+  const aspect = cv.width / cv.height, pw = 4, ph = pw / aspect;
+  const geo = new THREE.PlaneGeometry(pw, ph), group = new THREE.Group(); scene.add(group);
+  const front = new THREE.Color(vs.token("text_color", "#f2efe8")), side = new THREE.Color(vs.token("accent", "#c49a6c"));
+  const N = 36, depth = 0.38 * (Number(P.depth) || 1);
+  for (let i = N; i >= 0; i--) {
+    const k = i / N;   // 0 = front
+    const col = i === 0 ? front : side.clone().multiplyScalar(0.75 - 0.4 * k);
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, color: col, transparent: true, alphaTest: 0.5, depthWrite: true }));
+    m.position.z = -k * depth; group.add(m);
+  }
+  // camera distance that fits the title in ~80% of the frame width (or height)
+  const vfov = THREE.MathUtils.degToRad(28), fitW = (pw / 0.8) / 2 / (Math.tan(vfov / 2) * W / H), fitH = (ph / 0.5) / 2 / Math.tan(vfov / 2);
+  cam.position.set(0, 0, Math.max(fitW, fitH)); cam.lookAt(0, 0, 0);
+  const sub = document.querySelector(".sub");
+  vs.onSeek(t => {
+    const k = vs.at(t, 0, 1.6, (u) => 1 - Math.pow(1 - u, 4));
+    group.rotation.y = -0.9 * (1 - k) + 0.22 + 0.04 * Math.sin(t * 0.7);
+    group.rotation.x = 0.35 * (1 - k) + 0.12;
+    group.position.y = (1 - k) * -0.3;
+    renderer.domElement.style.opacity = vs.at(t, 0, 0.4);
+    renderer.render(scene, cam);
+    sub.style.opacity = vs.at(t, 1.0, 0.6);
+  });
+};
+</script></body></html>
