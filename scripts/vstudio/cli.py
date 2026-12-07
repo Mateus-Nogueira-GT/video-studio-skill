@@ -309,6 +309,11 @@ def cmd_fonts(a):
     print("\n".join(install(a.force) if a.action == "install" else installed()))
 
 
+def cmd_setup(a):
+    from .setup import main
+    return main(yes=a.yes, as_json=a.json)
+
+
 def cmd_selftest(a):
     from .selftest import run
     return run(quick=not a.full)
@@ -326,6 +331,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp = sub("doctor", cmd_doctor, "check what is installed and how to fix what is missing")
     sp.add_argument("--json", action="store_true")
+    sp = sub("setup", cmd_setup, "list everything missing for this computer (free, open source) and install it after one yes")
+    sp.add_argument("--yes", action="store_true", help="install the plan (only after the user agreed to the list)")
+    sp.add_argument("--json", action="store_true", help="machine-readable plan / result")
     sp = sub("selftest", cmd_selftest, "render a small test video to confirm everything works")
     sp.add_argument("--full", action="store_true", help="also test every effect/transition/look")
     sp = sub("list", cmd_list, "list library items")

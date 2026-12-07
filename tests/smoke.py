@@ -55,6 +55,95 @@ def unit():
         check(f"motion template {t.parent.name} metadata", ok)
 
 
+def faceless():
+    """v0.3: vendored libraries, setup plan, shader transitions, data edge cases, determinism, WebGL gating."""
+    import hashlib
+    import os
+    import subprocess
+    from unittest import mock
+    from vstudio import setup as su
+    from vstudio.util import VSError
+    rc = subprocess.run([sys.executable, str(ROOT / "scripts" / "vendor_libs.py"), "--check"]).returncode
+    check("vendored libraries match VENDOR.json and are MIT/ISC", rc == 0)
+    from vstudio import icons
+    check("icons: Portuguese word resolves", icons.search("foguete")[:1] == ["rocket"])
+    check("icons: svg markup", icons.svg("dinheiro").startswith("<svg"))
+    # setup plan on every OS: builds, everything is open source, and 'all present' says nothing to do
+    for osn in ("macos", "windows", "linux"):
+        with mock.patch.object(su, "_os", return_value=osn):
+            steps = su.plan()
+        check(f"setup plan builds on {osn}", {s.id for s in steps} >= {"ffmpeg", "browser", "speech", "fonts"})
+        check(f"setup plan on {osn} is all open source", all(s.oss for s in steps))
+        check(f"setup plan on {osn} never pipes scripts", not any("curl" in " ".join(c) or "| bash" in " ".join(c)
+                                                                  for s in steps for c in s.commands))
+    done = [su.Step("x", "X", "", "", "MIT", True)]
+    check("setup: everything present -> nothing to do", "Nothing to do" in su.describe(done))
+    check("setup --yes with nothing missing installs nothing", su.run(done) == {"installed": [], "failed": [], "for_user": []})
+    if not find_browser():
+        return
+    from vstudio.render import render_project
+    from vstudio.selftest import make_media
+    from vstudio.browser import screenshot_html
+    from vstudio.util import LIBRARY
+    m = make_media()
+    out = Path(tempfile.mkdtemp(prefix="vstudio-faceless-"))
+
+    def render(name, proj, env=None):
+        p = out / f"{name}.json"
+        proj.setdefault("output", {"preset": "preview"})
+        proj["output"]["path"] = str(out / f"{name}.mp4")
+        p.write_text(json.dumps(proj), encoding="utf-8")
+        with mock.patch.dict(os.environ, env or {}):
+            return render_project(p)
+
+    def frames(path):
+        r = subprocess.run([ff.ffprobe_bin(), "-v", "error", "-count_frames", "-select_streams", "v", "-show_entries",
+                            "stream=nb_read_frames", "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+        return int(r.stdout.strip() or 0)
+    two = lambda tr: {"clips": [{"src": m["h"], "out": 2, "transition": tr}, {"src": m["v"], "out": 2}]}
+    try:
+        a = frames(render("tr_xfade", two({"id": "crossfade", "duration": 0.6})))
+        b = frames(render("tr_gl", two({"id": "ink-bleed", "duration": 0.6})))
+        c = frames(render("tr_gl_fallback", two({"id": "ink-bleed", "duration": 0.6}), {"VSTUDIO_NO_WEBGL": "1"}))
+        check("shader transition keeps the xfade length", abs(a - b) <= 1, f"{a} vs {b}")
+        check("shader transition falls back without WebGL", abs(a - c) <= 1, f"{a} vs {c}")
+    except Exception as e:
+        check("shader transitions render", False, str(e)[:300])
+    # data templates survive odd data
+    odd = {"bar-chart": {"data": [{"label": "A", "value": 0}]}, "line-chart": {"data": [{"label": "A", "value": 5}]},
+           "donut-chart": {"data": [{"label": "A", "value": 0}, {"label": "B", "value": -3}]},
+           "comparison-bars": {"rows": [{"label": "x", "left": "1.234,5", "right": 0}]},
+           "bar-chart ": {"data": ["Jan: 1.200", "Fev: 980,5", "Mar: 2.400"]}}
+    for tid, params in odd.items():
+        try:
+            render(f"odd_{tid.strip()}", {"clips": [{"template": tid.strip(), "duration": 1.5, "params": params}]})
+            check(f"{tid.strip()} renders odd data {list(params.values())[0]}", True)
+        except Exception as e:
+            check(f"{tid.strip()} renders odd data", False, str(e)[:300])
+    try:
+        render("lottie_missing", {"clips": [{"src": m["h"], "out": 1}], "overlays": [{"template": "lottie", "params": {"file": "nope.json"}}]})
+        check("missing Lottie file gives a clear error", False, "rendered without error")
+    except VSError as e:
+        check("missing Lottie file gives a clear error", "not found" in str(e), str(e))
+    try:
+        render("nogl", {"clips": [{"template": "text-3d", "duration": 1}]}, {"VSTUDIO_NO_WEBGL": "1"})
+        check("3D template without WebGL gives a clear error", False, "rendered")
+    except VSError as e:
+        check("3D template without WebGL gives a clear error", "WebGL" in str(e), str(e))
+    # same frame twice -> identical pixels (no wall clock, no unseeded randomness)
+    from vstudio.render import _resolve_assets
+    for tid in ("particles", "shader-background", "letter-cascade", "card-3d"):
+        meta = json.loads((LIBRARY / "motion" / tid / "template.json").read_text(encoding="utf-8"))
+        params = {k: v.get("default") for k, v in meta["params"].items()}
+        _resolve_assets(meta, params, ROOT)
+        hs = []
+        for k in range(2):
+            png = screenshot_html(LIBRARY / "motion" / tid / "index.html", out / f"det_{tid}_{k}.png", width=360, height=640,
+                                  t=1.3, params=params, duration=4)
+            hs.append(hashlib.sha256(png.read_bytes()).hexdigest())
+        check(f"{tid} renders identically twice", hs[0] == hs[1])
+
+
 def examples():
     import subprocess
     subprocess.run([sys.executable, str(ROOT / "examples" / "make_media.py")], check=True)
@@ -223,6 +312,7 @@ def main():
         only(a.only)
         return
     unit()
+    faceless()
     sfx_levels()
     shortcuts()
     from vstudio.selftest import run

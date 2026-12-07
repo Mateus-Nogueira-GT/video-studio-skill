@@ -64,6 +64,12 @@ def check() -> dict:
         item("ffmpeg", False, "not found", INSTALL["ffmpeg"][osn])
     b = find_browser()
     item("Browser for motion graphics & animated captions", bool(b), b or "not found", INSTALL["browser"][osn], required=False)
+    if b:
+        from .browser import webgl_available, webgl_renderer
+        gl = webgl_available()
+        item("WebGL (3D titles, shader backgrounds and transitions)", gl, webgl_renderer() or "not available",
+             "Update the browser and graphics drivers. Without it, shader transitions fall back to simple ones and "
+             "3D templates are unavailable.", required=False)
     eng = available_engines()
     detail = ", ".join(eng) if eng else "none"
     usable = [e for e in eng if e != "whisper.cpp" or any(whisper_cpp_model(s) for s in ("tiny", "base", "small", "medium", "large-v3-turbo"))]

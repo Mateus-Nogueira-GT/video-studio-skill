@@ -26,13 +26,25 @@ WHISPER_CPP_MODELS = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/
 MODEL_SIZES_MB = {"tiny": 75, "base": 142, "small": 466, "medium": 1500, "large-v3-turbo": 1600}
 
 
+def tool_bin(name: str) -> str | None:
+    """A CLI on PATH, or in uv's tool folder (~/.local/bin) even before the terminal is reopened."""
+    found = shutil.which(name)
+    if found:
+        return found
+    for d in (Path.home() / ".local" / "bin",):
+        for cand in (d / name, d / f"{name}.exe"):
+            if cand.exists():
+                return str(cand)
+    return None
+
+
 def available_engines() -> list[str]:
     eng = []
     if importlib.util.find_spec("faster_whisper"):
         eng.append("faster-whisper")
     if importlib.util.find_spec("mlx_whisper"):
         eng.append("mlx-whisper")
-    if shutil.which("whisper-ctranslate2"):
+    if tool_bin("whisper-ctranslate2"):
         eng.append("whisper-ctranslate2")
     if whisper_cpp_bin():
         eng.append("whisper.cpp")
@@ -149,7 +161,7 @@ def _openai_whisper(wav, language, model, prompt):
 
 def _whisper_ct2_cli(wav, language, model, tmp, prompt):
     """faster-whisper via its CLI, installed in its own environment: `uv tool install --python 3.12 whisper-ctranslate2`."""
-    cmd = [shutil.which("whisper-ctranslate2"), str(wav), "--model", model, "--word_timestamps", "True",
+    cmd = [tool_bin("whisper-ctranslate2"), str(wav), "--model", model, "--word_timestamps", "True",
            "--output_format", "json", "--output_dir", str(tmp), "--vad_filter", "True"]
     if language:
         cmd += ["--language", language]
