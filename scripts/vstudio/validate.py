@@ -10,7 +10,7 @@ CLIP_KEYS = {"look", "src", "image", "color", "template", "in", "out", "duration
 CAPTION_STYLE_KEYS = {"font", "weight", "size", "color", "active_color", "active_text", "stroke", "stroke_color", "shadow",
                       "box_color", "box_bg", "y", "y_landscape", "uppercase", "pop", "active_scale", "dim_future", "glow",
                       "letter_spacing", "italic", "max_width"}
-TOP_KEYS = {"output", "canvas", "clips", "look", "effects", "overlays", "captions", "audio", "default_transition",
+TOP_KEYS = {"brand", "output", "canvas", "clips", "look", "effects", "overlays", "captions", "audio", "default_transition",
             "auto_transition_sfx", "note", "title", "$schema", "style"}
 
 
@@ -119,6 +119,17 @@ def validate_project(path: str | Path) -> tuple[list[str], dict]:
             problems.append(f"captions: unknown style '{sid}'.")
         if isinstance(cap, dict):
             check_params("captions.params", cap.get("params"), CAPTION_STYLE_KEYS, "captions")
+    if p.get("brand"):
+        bp = Path(p["brand"]).expanduser()
+        bp = bp if bp.is_absolute() else Path(path).parent / bp
+        if not bp.exists():
+            problems.append(f"brand: {p['brand']} not found (run the onboarding: workflows/onboarding.md).")
+        else:
+            try:
+                from .brand import load
+                load(bp)
+            except VSError as e:
+                problems.append(f"brand: {e}")
     audio = p.get("audio", {})
     m = audio.get("music")
     if m:

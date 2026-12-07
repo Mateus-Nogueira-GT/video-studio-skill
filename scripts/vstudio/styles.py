@@ -8,9 +8,11 @@ from __future__ import annotations
 
 import copy
 import re
+from pathlib import Path
 
 from .util import VSError, get_item
 
+FONT_FILE_EXT = (".ttf", ".otf", ".woff", ".woff2")
 TOKEN_KEYS = ("ink", "paper", "accent", "accent_ink", "muted", "line", "ease_out", "ease_in_out", "speed", "radius")
 
 
@@ -26,7 +28,21 @@ def resolve(spec) -> dict:
         if k in spec:
             style["tokens"][k] = spec[k]
     if "fonts" in spec:
-        style["fonts"].update(spec["fonts"])
+        for role, val in (spec["fonts"] or {}).items():
+            if not val:
+                continue
+            if str(val).lower().endswith(FONT_FILE_EXT):      # the brand's own font file
+                fp = Path(str(val)).expanduser()
+                if not fp.exists():
+                    raise VSError(f"Font file not found: {fp}", hint="Check the path in marca/MARCA.md or the project.")
+                family = f"Brand {role.capitalize()}"
+                style.setdefault("_faces", []).append({"family": family, "url": fp.resolve().as_uri(),
+                                                       "weight": "100 900", "style": "normal"})
+                style["fonts"][role] = family
+            else:
+                style["fonts"][role] = val
+        if spec["fonts"].get("display") and "impact" not in spec["fonts"]:
+            style["fonts"]["impact"] = style["fonts"]["display"]
     # brand colors also recolor templates and captions
     tp = style.setdefault("template_params", {})
     if "accent" in spec:
@@ -36,9 +52,13 @@ def resolve(spec) -> dict:
             if key in cap:
                 cap[key] = spec["accent"]
     if "ink" in spec:
-        tp["text_color"] = tp["text"] = spec["ink"]
+        tp["text_color"] = spec["ink"]
     if "paper" in spec:
         tp["background"] = spec["paper"]
+    # brand content (logo, name, @, site, call to action) fills the matching template params
+    tp.update({k: v for k, v in (spec.get("template_params") or {}).items() if v not in (None, "")})
+    if spec.get("_brand_path"):
+        style["_brand"] = spec["_brand_path"]
     return style
 
 
@@ -47,6 +67,7 @@ def apply_style(project: dict, W: int, H: int) -> tuple[dict, dict]:
     from .fonts import ensure
     style = resolve(project["style"])
     p = copy.deepcopy(project)
+    p.pop("brand", None)
     if "look" not in p and style.get("look"):
         p["look"] = style["look"]
     if "effects" not in p:

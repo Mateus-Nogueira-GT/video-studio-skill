@@ -148,10 +148,17 @@ def cmd_motion(a):
     if not meta:
         raise VSError(f"Unknown motion template '{a.template}'.", hint="Run `vstudio list motion`.")
     canvas = resolve_canvas({"output": {"preset": a.preset or "reels"}})
-    if a.style:
+    if a.style or a.brand:
         from .styles import resolve
         from .fonts import ensure
-        canvas["style"] = resolve(_json_arg(a.style) if a.style.strip().startswith("{") else a.style)
+        spec = (_json_arg(a.style) if a.style.strip().startswith("{") else a.style) if a.style else None
+        if a.brand:
+            from . import brand as br
+            bpath = br.find() if a.brand == "auto" else a.brand
+            if not bpath:
+                raise VSError("No brand saved yet.", hint="Run the onboarding first (workflows/onboarding.md).")
+            spec = br.style_spec(br.load(bpath), spec)
+        canvas["style"] = resolve(spec)
         ensure([f for f in canvas["style"]["fonts"].values() if f])
     if a.over and not a.size and not a.preset:   # match the video's own size
         from . import ffmpeg as ff
@@ -170,7 +177,8 @@ def cmd_motion(a):
         from .render import _to_url as to_url
         full = {k: v.get("default") for k, v in (meta.get("params") or {}).items()}
         if canvas.get("style"):
-            full.update({k: v for k, v in canvas["style"].get("template_params", {}).items() if k in full})
+            from .render import scoped_params
+            full.update(scoped_params(canvas["style"].get("template_params", {}), a.template, meta.get("params", {})))
         full.update(_json_arg(a.params))
         from .render import _resolve_assets, require_webgl
         require_webgl(meta)
@@ -312,6 +320,41 @@ def cmd_fonts(a):
     print("\n".join(install(a.force) if a.action == "install" else installed()))
 
 
+def cmd_brand(a):
+    from . import brand as br
+    if a.action == "show":
+        f = br.find(a.dir)
+        if not f:
+            print(json.dumps({"brand": None, "next": "No brand saved yet: run the onboarding (workflows/onboarding.md)."})
+                  if a.json else "NO BRAND: no marca/MARCA.md here or saved before. Run the onboarding (workflows/onboarding.md).")
+            return 3
+        data = br.load(f)
+        print(json.dumps(data, indent=1, ensure_ascii=False) if a.json else
+              f"Brand: {data.get('name')}\nFile: {f}\nIn video projects use: \"brand\": \"{f}\"")
+        return 0
+    if a.action == "init":
+        data = _json_arg(a.data) if a.data else {}
+        f = br.init(a.dir or ".", data, logo=a.logo, font_display=a.font_display, font_body=a.font_body,
+                    claude_md=not a.no_claude_md)
+        print(f)
+        return 0
+    if a.action == "colors":
+        if not a.file:
+            raise VSError("Give the image: vstudio brand colors logo.png")
+        cols = br.colors_from_image(a.file)
+        print(json.dumps(cols) if a.json else ("Main colors: " + ", ".join(cols) if cols else "No clear colors (logo is black/white?)."))
+        return 0
+    if a.action == "preview":
+        f = br.find(a.dir)
+        if not f:
+            raise VSError("No brand saved yet.", hint="Run the onboarding first (workflows/onboarding.md).")
+        styles = a.styles.split(",") if a.styles else None
+        if a.styles == "all":
+            styles = sorted(library_items("styles"), key=lambda k: library_items("styles")[k].get("order", 99))
+        print(br.preview(f, a.output or "marca-previa.png", styles))
+        return 0
+
+
 def cmd_icons(a):
     from . import icons
     if a.action == "search":
@@ -345,6 +388,19 @@ def build_parser() -> argparse.ArgumentParser:
         return sp
 
     sp = sub("doctor", cmd_doctor, "check what is installed and how to fix what is missing")
+    sp.add_argument("--json", action="store_true")
+    sp = sub("brand", cmd_brand, "the business profile used by every video: show, init (create/update), colors, preview")
+    sp.add_argument("action", choices=["show", "init", "colors", "preview"])
+    sp.add_argument("file", nargs="?", help="image for `colors`")
+    sp.add_argument("--dir", help="project folder (default: current folder)")
+    sp.add_argument("--data", help="JSON with fields: name, about, audience, tone, style, colors{accent,ink,paper}, "
+                                   "fonts{display,body}, handle, website, cta, tagline, references[], avoid")
+    sp.add_argument("--logo", help="logo file to copy into marca/ (png/svg/jpg)")
+    sp.add_argument("--font-display", help="the brand's title font file (.ttf/.otf/.woff2)")
+    sp.add_argument("--font-body", help="the brand's text font file")
+    sp.add_argument("--no-claude-md", action="store_true", help="don't add the @marca/MARCA.md line to CLAUDE.md")
+    sp.add_argument("--styles", help="preview: comma list of styles, or 'all'")
+    sp.add_argument("-o", "--output", help="preview image path")
     sp.add_argument("--json", action="store_true")
     sp = sub("icons", cmd_icons, "find icons for motion templates (2,500+ Lucide line icons, bundled)")
     sp.add_argument("action", choices=["search", "show", "count"], help="search <word> (English or Portuguese) · show <name>")
@@ -408,6 +464,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--start", type=float, default=0)
     sp.add_argument("--opaque", action="store_true")
     sp.add_argument("--still", type=float, help="only save a PNG of the frame at this time (instant layout check)")
+    sp.add_argument("--brand", help="apply the saved brand: path to marca/MARCA.md, or 'auto' (this folder or the last saved)")
     sp.add_argument("--style", help="apply a style: an id (vstudio styles list) or JSON like '{\"id\":\"editorial\",\"accent\":\"#8A2B1D\"}'")
     sp.add_argument("-o", "--output")
     sp = sub("reframe", cmd_reframe, "convert to another aspect ratio (vertical, square...)")

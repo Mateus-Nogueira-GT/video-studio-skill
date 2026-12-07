@@ -36,7 +36,8 @@ def main():
         from vstudio.fonts import ensure
         style = resolve(a.style)
         ensure([f for f in style["fonts"].values() if f])
-        params.update({k: v for k, v in style.get("template_params", {}).items() if k in params})
+        from vstudio.render import scoped_params
+        params.update(scoped_params(style.get("template_params", {}), a.id, meta.get("params", {})))
     params.update(json.loads(a.params))
     from vstudio.render import _resolve_assets, _to_url
     _resolve_assets(meta, params, Path.cwd())

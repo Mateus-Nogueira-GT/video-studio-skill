@@ -105,7 +105,7 @@ def render_template_clip(template: str, params: dict, duration: float, canvas: d
     styled = {}
     if style:   # style colors/options fill the template's own params (the user's params still win)
         tparams = meta.get("params") or {}
-        styled = {k: v for k, v in (style.get("template_params") or {}).items() if k in tparams}
+        styled = scoped_params(style.get("template_params") or {}, template, tparams)
     require_webgl(meta)
     full = merged_params(meta, {**styled, **(params or {})})
     _resolve_assets(meta, full, base or Path.cwd())
@@ -114,6 +114,23 @@ def render_template_clip(template: str, params: dict, duration: float, canvas: d
             full[k] = _to_url(v, base or Path.cwd())
     return render_html(tdir / "index.html", out, width=canvas["width"], height=canvas["height"], fps=canvas["fps"],
                        duration=duration, params=full, alpha=alpha, style=style)
+
+
+def scoped_params(tp: dict, template: str, tparams: dict) -> dict:
+    """Style/brand values for one template: plain keys where the template has that param, `template.param` keys
+    only for that template (so e.g. the brand's call to action fills cta-end's button, not every `text`)."""
+    out = {}
+    for k, v in tp.items():
+        if "." in k:
+            t, _, k = k.partition(".")
+            if t != template:
+                continue
+        if k in tparams and not (tparams[k].get("type") == "svg" and not str(v).lower().endswith(".svg")):
+            out[k] = v
+    for k, v in tp.items():          # scoped keys win over generic ones
+        if k.startswith(template + ".") and k.split(".", 1)[1] in tparams:
+            out[k.split(".", 1)[1]] = v
+    return out
 
 
 def require_webgl(meta: dict) -> None:
@@ -314,6 +331,10 @@ def render_project(project_path: str | Path, output: str | None = None, preset: 
                       hint="Fix them (names are listed with `vstudio show <kind> <id>`), then render again.")
     project = load_json(project_path)
     base = project_path.parent
+    if project.get("brand"):
+        from .brand import apply_to_project
+        project = apply_to_project(project, base)
+        step(f"brand: {Path(project['style'].get('_brand_path', '')).parent.name or 'marca'}")
     canvas = resolve_canvas(project, preset, preview)
     W, H, fps = canvas["width"], canvas["height"], canvas["fps"]
     if project.get("style"):

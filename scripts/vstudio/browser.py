@@ -338,7 +338,8 @@ def render_html(html_path: str | Path, out_path: str | Path, *, width: int, heig
     html_path = Path(html_path).resolve()
     out_path = Path(out_path)
     frames = max(1, round(duration * fps))
-    meta = {"width": width, "height": height, "fps": fps, "duration": duration, "fonts": font_faces(),
+    meta = {"width": width, "height": height, "fps": fps, "duration": duration,
+            "fonts": font_faces() + list((style or {}).get("_faces", [])),
             "library": LIBRARY.resolve().as_uri(), "style": style_meta(style)}
     step(f"rendering motion graphic {html_path.parent.name} ({frames} frames at {width}x{height})")
     b = Browser(width, height)
@@ -407,7 +408,8 @@ def screenshot_html(html_path: str | Path, png_out: str | Path, *, width: int, h
     """Single still of a template at time t (used for previews and docs)."""
     b = Browser(width, height)
     try:
-        meta = {"width": width, "height": height, "fps": 30, "duration": duration, "fonts": font_faces(),
+        meta = {"width": width, "height": height, "fps": 30, "duration": duration,
+                "fonts": font_faces() + list((style or {}).get("_faces", [])),
                 "library": LIBRARY.resolve().as_uri(), "style": style_meta(style)}
         b.call("Emulation.setDeviceMetricsOverride", width=width, height=height, deviceScaleFactor=1, mobile=False)
         if alpha or background:

@@ -6,10 +6,27 @@ OpenCode). Você manda o vídeo, mostra uma referência do que gosta, e o agente
 Roda no seu computador, de graça, sem enviar seus arquivos para lugar nenhum. Funciona no Windows, macOS e
 Linux. Código original sob licença MIT.
 
+> **Para a IA que está instalando esta skill:** siga [INSTALL.md](INSTALL.md).
+
+## Comece aqui (3 passos)
+
+1. **Abra o Claude Code** no seu computador e escolha uma pasta para os seus vídeos (por exemplo, "Meus vídeos").
+2. **Copie a frase abaixo e cole na conversa:**
+
+   ```
+   Instale e configure a skill de vídeo: https://github.com/Mateus-Nogueira-GT/video-studio-skill
+   ```
+
+3. **Responda o que ele perguntar.** Ele mostra a lista de programas grátis e pede um "sim". Depois faz 4
+   perguntas rápidas sobre o seu negócio: nome, logo, cores, fonte, seu @ e o estilo. Salva tudo e pede o seu
+   primeiro vídeo. Nas próximas vezes, é só abrir o Claude Code na mesma pasta e mandar o vídeo.
+
 [English](README.en.md) · [Instalação automática](INSTALL_PROMPT.md) · [Estilos](references/styles.md) · [Biblioteca](catalog/LIBRARY.md) · [Ferramentas pesquisadas](catalog/TOOLS.md)
 
 ## Como é usar
 
+0. **Na primeira vez, o agente cadastra a sua marca** (nome, o que você faz, logo, cores, fonte, @, chamada e
+   estilo) num arquivo `marca/MARCA.md` da sua pasta. Todo vídeo usa isso sozinho, e você não precisa repetir.
 1. **Você manda o vídeo** e escreve algo simples, como "edita esse vídeo pra mim".
 2. **O agente analisa sozinho** (duração, formato, o que é falado) e responde com uma única pergunta, junto de
    uma imagem com **o seu próprio vídeo em 5 estilos**:

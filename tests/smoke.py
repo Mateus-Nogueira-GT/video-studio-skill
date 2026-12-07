@@ -159,6 +159,57 @@ def faceless():
         check(f"{tid} renders identically twice", hs[0] == hs[1])
 
 
+def brand_flow():
+    """Onboarding result: marca/MARCA.md + CLAUDE.md link; a project with "brand" gets logo/colors/@/CTA."""
+    import os
+    from unittest import mock
+    from vstudio import brand as br
+    from vstudio.util import VSError, LIBRARY
+    from vstudio.render import scoped_params
+    from vstudio.styles import resolve
+    d = Path(tempfile.mkdtemp(prefix="vstudio-brand-")).resolve()
+    logo = ROOT / "examples" / "media" / "logo.png"
+    with mock.patch.object(br, "REGISTRY", d / "brands.json"):
+        check("brand: none yet", br.find(d) is None)
+        f = br.init(d, {"name": "Café Aurora", "style": "editorial", "colors": {"accent": "#C2410C"},
+                        "handle": "@cafeaurora", "website": "cafeaurora.com.br", "cta": "Peça pelo iFood"}, logo=str(logo))
+        check("brand: MARCA.md saved in marca/", f == d / "marca" / "MARCA.md" and (d / "marca" / "logo.png").exists())
+        check("brand: CLAUDE.md links it", "@marca/MARCA.md" in (d / "CLAUDE.md").read_text(encoding="utf-8"))
+        br.init(d, {"tone": "acolhedor"})
+        data = br.load(f)
+        check("brand: update keeps the other fields", data.get("handle") == "@cafeaurora" and data.get("tone") == "acolhedor")
+        check("brand: CLAUDE.md not duplicated", (d / "CLAUDE.md").read_text(encoding="utf-8").count("@marca/MARCA.md") == 1)
+        (d / "sub").mkdir()
+        check("brand: found from a subfolder", br.find(d / "sub") == f)
+        try:
+            br.init(d, {"colors": {"accent": "laranja"}})
+            check("brand: rejects non-hex colors", False)
+        except VSError:
+            check("brand: rejects non-hex colors", True)
+        st = resolve(br.style_spec(data))
+        tp = st["template_params"]
+        meta = lambda t: json.loads((LIBRARY / "motion" / t / "template.json").read_text(encoding="utf-8"))["params"]
+        cta = scoped_params(tp, "cta-end", meta("cta-end"))
+        head = scoped_params(tp, "headline", meta("headline"))
+        check("brand: CTA fills cta-end's button", cta.get("text") == "Peça pelo iFood" and cta.get("handle") == "@cafeaurora")
+        check("brand: CTA does not leak into other templates' text", "text" not in head)
+        check("brand: logo fills logo-reveal and logo-bug", scoped_params(tp, "logo-reveal", meta("logo-reveal")).get("logo", "").endswith("logo.png")
+              and scoped_params(tp, "logo-bug", meta("logo-bug")).get("image", "").endswith("logo.png"))
+        check("brand: accent applied", st["tokens"]["accent"] == "#C2410C")
+        check("brand: style ink override no longer overwrites text", "text" not in resolve({"id": "editorial", "ink": "#111111"})["template_params"])
+        check("brand: colors from logo", br.colors_from_image(logo)[:1] != [])
+        if find_browser():
+            from vstudio.render import render_project
+            proj = d / "p.json"
+            proj.write_text(json.dumps({"brand": "marca/MARCA.md", "output": {"preset": "preview", "path": "out.mp4"},
+                                        "clips": [{"template": "end-screen", "duration": 1.5}]}), encoding="utf-8")
+            try:
+                out = render_project(proj, preview=True)
+                check("brand: project with brand renders (draft keeps .preview name)", out.name == "out.preview.mp4" and out.exists())
+            except Exception as e:
+                check("brand: project with brand renders", False, str(e)[:300])
+
+
 def examples():
     import subprocess
     subprocess.run([sys.executable, str(ROOT / "examples" / "make_media.py")], check=True)
@@ -327,6 +378,7 @@ def main():
         only(a.only)
         return
     unit()
+    brand_flow()
     faceless()
     sfx_levels()
     shortcuts()

@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.4.0 — 2026-12-07
+Brand first: install, register the business, then edit.
+- **One-line install for Claude Code.** The user pastes "Instale e configure a skill de vídeo: <link>" and the
+  agent follows the new `INSTALL.md`: get the skill, install the programs with one consent, then register the
+  brand right away.
+- **Onboarding** (`workflows/onboarding.md`): 4 short questions for beginners — the business and its audience;
+  logo, colors and font; @, site and call to action; then a style chosen from a picture of their own brand in the
+  5 styles.
+- **`marca/MARCA.md`** (`vstudio brand`): a readable brand file saved in the project. The logo and font files
+  are copied next to it, and a line `@marca/MARCA.md` is added to `CLAUDE.md`, so every conversation knows the
+  business.
+  - Subcommands: `brand show`, `brand init` (merges updates), `brand colors logo.png`, `brand preview --styles all`.
+- **`"brand": "marca/MARCA.md"` in projects**: colors, the brand's own font files, logo (logo-reveal, logo-bug),
+  @, site and call to action fill every template automatically. Per-template keys keep the CTA out of
+  unrelated text.
+- `vstudio motion --brand auto` for stills. `SKILL.md` checks for a brand before any branded edit, and the briefing
+  no longer asks for logo or colors.
+- Fix: overriding a style's text color (`ink`) also overwrote templates' `text` param.
+
 ## 0.3.1 — 2026-12-07
 Fixes from a cold-start test: a fresh agent made a faceless Reels from one sentence using only the docs.
 - Chart numbers: `1.028` and `1.234.567` are read as thousands (Brazilian writing). They were read as decimals

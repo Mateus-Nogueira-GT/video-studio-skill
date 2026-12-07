@@ -4,6 +4,13 @@ Video editing and motion design for your AI agent (Claude Code, Codex, Gemini CL
 Send a video, show a reference you like, and the agent delivers the edit. Runs locally and free on Windows,
 macOS and Linux; your files never leave your computer. Original code, MIT license.
 
+> **AI agent installing this skill:** follow [INSTALL.md](INSTALL.md).
+
+**Start here:** open Claude Code in a folder for your videos and paste:
+`Install and set up the video skill: https://github.com/Mateus-Nogueira-GT/video-studio-skill`.
+It installs the free programs after one "yes", asks 4 quick questions about your business (name, logo, colors,
+font, @, style), saves them in `marca/MARCA.md` and asks for your first video.
+
 [Português](README.md) · [Automatic install prompt](INSTALL_PROMPT.md) · [Styles](references/styles.md) · [Library](catalog/LIBRARY.md) · [Researched tools](catalog/TOOLS.md)
 
 ## What using it feels like

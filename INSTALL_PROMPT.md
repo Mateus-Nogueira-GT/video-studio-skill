@@ -1,6 +1,9 @@
 # Prompt de instalação automática / Automatic install prompt
 
-Copie o bloco inteiro abaixo e cole no seu agente de IA (Claude Code, Codex, Gemini CLI, Cursor, Copilot,
+**Jeito mais curto (Claude Code):** cole só esta frase — `Instale e configure a skill de vídeo:
+https://github.com/Mateus-Nogueira-GT/video-studio-skill` — o agente segue o [INSTALL.md](INSTALL.md).
+
+Se o seu agente não seguir sozinho, copie o bloco inteiro abaixo e cole no seu agente de IA (Claude Code, Codex, Gemini CLI, Cursor, Copilot,
 OpenCode…). Ele instala a skill e verifica tudo, **pedindo sua autorização antes de instalar qualquer programa**.
 
 Copy the whole block below and paste it into your AI agent. It installs the skill and checks everything,
@@ -37,9 +40,9 @@ Passos:
    se pode instalar. Se eu disser sim, rode o mesmo comando com --yes. Linhas marcadas "FOR THE USER" (que pedem a
    senha do computador) você me mostra para eu colar no Terminal.
 6. Rode o teste: python3 <pasta-da-skill>/scripts/vstudio.py selftest
-7. Me diga em linguagem simples o que ficou pronto, o que ficou faltando e me dê 3 exemplos de pedidos
-   que eu já posso fazer (por exemplo: "Edita esse vídeo pra mim" mandando o arquivo — você vai me perguntar a
-   referência de estilo — ou "Adicione legendas dinâmicas no vídeo da minha Área de Trabalho").
+7. Me diga em linguagem simples o que ficou pronto e o que ficou faltando.
+   Em seguida, leia <pasta-da-skill>/workflows/onboarding.md e faça o cadastro da minha marca (nome, logo, cores,
+   fonte, @, chamada e estilo), salvando na pasta onde estamos. Depois me peça o primeiro vídeo.
 8. Se for o Claude Code, lembre-me de que posso precisar rodar /reload-skills ou reiniciar o agente.
 ```
 
@@ -72,6 +75,7 @@ Steps:
    size and license — free, open-source software only. Explain the list to me and ask ONCE; if I agree, run it again
    with --yes. Show me any line marked "FOR THE USER" (it needs my computer password) so I can paste it myself.
 6. Run the test: python3 <skill-folder>/scripts/vstudio.py selftest
-7. Tell me in plain words what is ready, what is missing, and give me 3 example requests I can make now.
+7. Tell me in plain words what is ready and what is missing. Then read <skill-folder>/workflows/onboarding.md and
+   register my brand (name, logo, colors, font, @, call to action, style) in this folder; then ask for my first video.
 8. If you are Claude Code, remind me I may need to run /reload-skills or restart.
 ```

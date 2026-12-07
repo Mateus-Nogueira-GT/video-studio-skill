@@ -6,6 +6,8 @@ to do the homework silently, then ask **one** short message that a non-editor ca
 
 ## 1. Homework (silent, before asking anything)
 1. `vstudio setup` (first time in the session): if something is missing, ask once to install it (golden rule 2).
+   `vstudio brand show`: no brand → `onboarding.md` first. With a brand, its style is the default (board number
+   = the brand's style unless the user picks another), and logo/colors/@/CTA are already known.
 2. `vstudio info <video>` → orientation, length, has audio?
 3. If there is speech: `vstudio transcribe <video> --language pt -o edit/<name>.words.json` (in the background
    if possible) — you'll need it for cuts and captions, and it tells you what the video is about.
@@ -22,7 +24,9 @@ Send the board image together with something like:
 >  - escolher um número da imagem acima (é o seu próprio vídeo em 5 estilos);
 >  - me mandar um vídeo ou print de alguém cuja edição você gosta;
 >  - me dizer o nome de um criador, canal ou marca que é referência pra você.
-> **3. Tem algo obrigatório?** (logo, cores da marca, música, chamada para ação, nomes na tela) — se não, tudo bem.
+> **3. Tem algo especial neste vídeo?** (uma oferta, nomes na tela, uma música sua) — se não, tudo bem.
+(Logo, cores, @ and call to action come from the saved brand: don't ask again. Board: `vstudio styles board` shows
+the generic styles; tell them the brand's colors and logo are applied in the final.)
 
 If they already said where it will be posted or gave a reference, don't ask again.
 
@@ -40,8 +44,8 @@ proceed with sensible defaults and say which ones in one line.
 | A print / screenshot | Same command (images work): color + suggested style; look at the image for typography and caption style. |
 | A creator / channel / brand name | Use what you know about that creator's editing (pacing, captions, color, titles) to choose the closest style and a few overrides; if you don't know them, say so and ask for a print. Never claim to copy their exact identity, logo or assets — you recreate the *feel*. |
 | "Tanto faz" / no answer | Vertical talking head → `criador`; horizontal interview → `documental`; product/ad → `comercial`. |
-Brand colors: `"style": {"id": "comercial", "accent": "#F97316"}`. Brand font: `"fonts": {"display": "..."}` if it is one
-of the bundled families (`references/styles.md`), otherwise keep the style's font and tell the user.
+Brand: `"brand": "marca/MARCA.md"` in the project (+ `"style": "<id>"` if this video uses another style than the
+brand's). The brand's own font files work; the user can update the brand any time (`onboarding.md`).
 
 ## 4. Confirm the plan in 3–5 lines, then do it
 > Vou fazer assim: estilo **Editorial** (como sua referência: cores contidas, cortes calmos), tirar as pausas,

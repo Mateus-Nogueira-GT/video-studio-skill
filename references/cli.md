@@ -13,6 +13,27 @@ vstudio doctor [-h] [--json]
 
 - `--json` 
 
+## `brand`
+
+the business profile used by every video: show, init (create/update), colors, preview.
+
+```
+vstudio brand [-h] [--dir DIR] [--data DATA] [--logo LOGO]
+                     [--font-display FONT_DISPLAY] [--font-body FONT_BODY]
+                     [--no-claude-md] [--styles STYLES] [-o OUTPUT] [--json]
+                     {show,init,colors,preview} [file]
+```
+
+- `--dir` project folder (default: current folder)
+- `--data` JSON with fields: name, about, audience, tone, style, colors{accent,ink,paper}, fonts{display,body}, handle, website, cta, tagline, references[], avoid
+- `--logo` logo file to copy into marca/ (png/svg/jpg)
+- `--font-display` the brand's title font file (.ttf/.otf/.woff2)
+- `--font-body` the brand's text font file
+- `--no-claude-md` don't add the @marca/MARCA.md line to CLAUDE.md
+- `--styles` preview: comma list of styles, or 'all'
+- `-o, --output` preview image path
+- `--json` 
+
 ## `icons`
 
 find icons for motion templates (2,500+ Lucide line icons, bundled).
@@ -164,7 +185,7 @@ render a motion-graphics template (optionally over a video).
 vstudio motion [-h] [--params PARAMS] [--duration DURATION]
                       [--preset PRESET] [--size SIZE] [--over OVER]
                       [--start START] [--opaque] [--still STILL]
-                      [--style STYLE] [-o OUTPUT]
+                      [--brand BRAND] [--style STYLE] [-o OUTPUT]
                       template
 ```
 
@@ -176,6 +197,7 @@ vstudio motion [-h] [--params PARAMS] [--duration DURATION]
 - `--start` 
 - `--opaque` 
 - `--still` only save a PNG of the frame at this time (instant layout check)
+- `--brand` apply the saved brand: path to marca/MARCA.md, or 'auto' (this folder or the last saved)
 - `--style` apply a style: an id (vstudio styles list) or JSON like '{"id":"editorial","accent":"#8A2B1D"}'
 - `-o, --output` 
 

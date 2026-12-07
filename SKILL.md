@@ -4,7 +4,7 @@ description: Edit videos, motion graphics, captions, color, sound and exports fr
 license: MIT
 compatibility: Needs Python 3.9+ and ffmpeg. Chrome, Edge or Chromium unlocks motion graphics and animated captions. Speech-to-text is optional.
 metadata:
-  version: "0.3.1"
+  version: "0.4.0"
   repository: https://github.com/Mateus-Nogueira-GT/video-studio-skill
 ---
 
@@ -42,6 +42,12 @@ All paths below are relative to this skill's folder (the folder containing this 
 
 ## How to work (every request)
 
+**Brand first.** Before any branded edit (anything with titles, captions, animations or a call to action), run
+`vstudio brand show`. `NO BRAND` → do `workflows/onboarding.md` first (4 short questions; it saves
+`marca/MARCA.md` and links it in `CLAUDE.md`), then come back. With a brand: put `"brand": "<path it prints>"` in
+every project — logo, colors, fonts, @, site and call to action fill in by themselves; never ask for them again.
+Pure utilities (compress, convert, GIF, trim) don't need a brand. Just installed? Follow `INSTALL.md`.
+
 **The user just sent a video (with little or no direction)? Start with `workflows/briefing.md`:** do the homework
 silently, then send ONE message with the style board (their own footage in 5 numbered styles) asking where it
 will be posted and for a reference (a number, a reference video/print, or a creator's name).
@@ -70,6 +76,7 @@ details in `references/styles.md`. Override only what the user asked (brand colo
 
 | The user wants… | Read |
 |---|---|
+| Just installed, "configura minha marca", no brand saved yet, "muda minha cor/logo" | `workflows/onboarding.md` |
 | Sent a video, "edita pra mim", no clear direction yet / wants it to look like a reference | `workflows/briefing.md` |
 | No footage / no face: explainer, data story, listicle, quote, "explica isso em vídeo", tutorial with screenshots | `workflows/motion-only.md` |
 | Captions / subtitles, "legendas dinâmicas", creator-style words | `workflows/dynamic-captions.md` |
@@ -91,6 +98,7 @@ details in `references/styles.md`. Override only what the user asked (brand colo
 
 | Task | Command |
 |---|---|
+| Brand: show / save / logo colors / preview | `vstudio brand show` · `brand init --data '{...}' --logo l.png` · `brand colors logo.png` · `brand preview --styles all` |
 | Install everything (one consent) | `vstudio setup` (list) → ask → `vstudio setup --yes` |
 | Check setup | `vstudio doctor` · full test: `vstudio selftest` |
 | Find an icon by word | `vstudio icons search dinheiro` (2,500+ Lucide icons, Portuguese or English) |
