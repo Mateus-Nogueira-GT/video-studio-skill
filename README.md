@@ -146,6 +146,9 @@ Fedora: `sudo dnf install ffmpeg-free python3 git chromium` · Arch: `sudo pacma
 - Mac: `brew install whisper-cpp` e depois `python3 scripts/vstudio.py models get small`.
 - Quem já usa Python 3.9–3.13: `python3 -m pip install faster-whisper`.
 
+**Jeito mais fácil:** `python3 scripts/vstudio.py setup` mostra a lista do que falta no seu computador (só
+programas grátis e abertos) e `python3 scripts/vstudio.py setup --yes` instala tudo de uma vez.
+
 Confira tudo a qualquer momento com **`python3 scripts/vstudio.py doctor`** e faça um teste completo com
 **`python3 scripts/vstudio.py selftest`**.
 

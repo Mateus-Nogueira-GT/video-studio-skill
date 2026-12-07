@@ -33,6 +33,14 @@ delivers the file.
 - Coloque um zoom rápido com som de impacto quando eu falo "resultado".
 - Desfoque o rosto da pessoa no canto direito entre 0:05 e 0:12.
 
+## Vídeos sem rosto / Faceless
+- Faz um vídeo vertical de 30 segundos explicando juros compostos, estilo revista, sem aparecer ninguém e sem voz.
+- Transforma estes números da pesquisa em um vídeo com gráficos para o LinkedIn: edição 42%, gravação 23%, roteiro 18%.
+- Faz um Top 5 de ferramentas grátis de edição, com confete no final.
+- Coloca um círculo desenhado à mão em volta do botão "Comprar" aos 12 segundos desta gravação de tela.
+- Gravei a narração no celular (`~/Desktop/voz.m4a`): monta um vídeo explicativo em cima dela, com legendas.
+- *Make a 30-second vertical explainer about compound interest, editorial style, no one on camera, no voice.*
+
 ## Formatos / Formats
 - Faça a versão vertical deste vídeo sem cortar ninguém. / Versão quadrada para o feed.
 - Comprima para caber no WhatsApp. / Transforme os segundos 3 a 7 em GIF.
