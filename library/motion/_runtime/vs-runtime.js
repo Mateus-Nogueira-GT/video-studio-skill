@@ -51,14 +51,16 @@
     },
     // Data series: [{label, value}] from objects, [label, value] pairs, "label: 12,5" strings or bare numbers.
     // Numbers accept Brazilian (1.234,5) or English (1,234.5) writing. Missing/invalid values become 0.
-    data(name) {
-      const num = v => {
+    num(v) {
         if (typeof v === "number") return isFinite(v) ? v : 0;
         let s = String(v ?? "").replace(/[^\d,.\-]/g, "");
-        if (/,\d{1,2}$/.test(s) || (s.includes(",") && s.includes(".") && s.lastIndexOf(",") > s.lastIndexOf("."))) s = s.replace(/\./g, "").replace(",", ".");
+        if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");          // 1.028 / 1.234.567 = thousands (pt-BR)
+        else if (/,\d{1,2}$/.test(s) || (s.includes(",") && s.includes(".") && s.lastIndexOf(",") > s.lastIndexOf("."))) s = s.replace(/\./g, "").replace(",", ".");
         else s = s.replace(/,/g, "");
         const n = parseFloat(s); return isFinite(n) ? n : 0;
-      };
+      },
+    data(name) {
+      const num = v => this.num(v);
       return this.list(name).map((it, i) => {
         if (it && typeof it === "object" && !Array.isArray(it)) return { ...it, label: String(it.label ?? it.name ?? ""), value: num(it.value) };
         if (Array.isArray(it)) return { label: String(it[0] ?? ""), value: num(it[1]) };

@@ -35,8 +35,7 @@
 <script>
 window.vsSetup = async (vs) => {
   const P = vs.params;
-  const toN = v => { const n = Number(String(v ?? 0).replace(/\./g, "").replace(",", ".")); return isFinite(n) ? n : 0; };
-  const rows = vs.list("rows").slice(0, 5).map(r => ({ label: String(r.label ?? ""), l: typeof r.left === "number" ? r.left : toN(r.left), r: typeof r.right === "number" ? r.right : toN(r.right) }));
+  const rows = vs.list("rows").slice(0, 5).map(r => ({ label: String(r.label ?? ""), l: vs.num(r.left), r: vs.num(r.right) }));
   const max = Math.max(1e-9, ...rows.flatMap(r => [r.l, r.r]));
   const dec = Number(P.decimals) || 0, show = v => `${P.prefix || ""}${vs.fmt(v, dec)}${P.suffix || ""}`;
   const box = document.querySelector(".rows");

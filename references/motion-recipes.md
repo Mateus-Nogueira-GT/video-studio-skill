@@ -3,6 +3,16 @@
 Short, copyable params. Every template also takes the project `style` (colors, fonts, motion speed).
 Full parameter lists: `vstudio show motion <id>`. Visual check of one: `vstudio motion <id> --params '{...}' --still 2`.
 
+## Rules that save a re-render
+- **Numbers:** `1028`, `1.028` and `1.234.567` are read as thousands (Brazilian writing); decimals use a comma
+  (`10,5`) or a dot with 1–2 decimals (`10.5`). Plain integers are always safe.
+- **Stills:** `--still` must fall inside the template's length (`default_duration` in `vstudio show motion <id>`);
+  the last ~0.5 s is the exit animation. Use about half the duration.
+- **Don't stack centered pieces:** scenes like `word-stack`, charts and `quote-kinetic` fill the middle of the
+  frame; overlays such as `cta-end` or `headline` also sit near the middle. Give the CTA its own clip
+  (`end-screen`, or a `color`/`shader-background` clip with the `cta-end` overlay) instead of laying it over a scene.
+- **Brand accent on a still:** `vstudio motion <id> --style '{"id":"editorial","accent":"#8A2B1D"}' --still 2`.
+
 ## Kinetic type
 - Hook, one word per line: `{"template":"word-stack","duration":3.5,"params":{"text":"Pare de editar no escuro","highlight":"escuro"}}`
 - Place/title over b-roll: `overlays: [{"template":"letter-cascade","start":0.5,"duration":3,"params":{"text":"Lisboa","subtitle":"dia 3"}}]`

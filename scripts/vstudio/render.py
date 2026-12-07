@@ -323,6 +323,8 @@ def render_project(project_path: str | Path, output: str | None = None, preset: 
     out_path = Path(output or project.get("output", {}).get("path") or project_path.with_suffix(".mp4"))
     if not out_path.is_absolute():
         out_path = (base / out_path)
+    if preview and not output:   # drafts never overwrite the final file
+        out_path = out_path.with_name(out_path.stem + ".preview" + out_path.suffix)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     container = canvas["preset"].get("container")
     gif_target = None

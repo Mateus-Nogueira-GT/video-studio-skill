@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 from . import __version__
-from .util import LIBRARY, VSError, library_items, load_json, log
+from .util import LIBRARY, VSError, library_items, load_json, log, step
 
 KINDS = ["effects", "transitions", "looks", "captions", "sfx", "motion", "presets"]
 
@@ -151,7 +151,7 @@ def cmd_motion(a):
     if a.style:
         from .styles import resolve
         from .fonts import ensure
-        canvas["style"] = resolve(a.style)
+        canvas["style"] = resolve(_json_arg(a.style) if a.style.strip().startswith("{") else a.style)
         ensure([f for f in canvas["style"]["fonts"].values() if f])
     if a.over and not a.size and not a.preset:   # match the video's own size
         from . import ffmpeg as ff
@@ -164,6 +164,9 @@ def cmd_motion(a):
     out = Path(a.output or f"{a.template}.{'mov' if alpha else 'mp4'}")
     if a.still is not None:
         from .browser import screenshot_html
+        if a.still > dur - 0.5:   # the last ~0.5 s is the exit animation: the still would be empty
+            step(f"--still {a.still:g} is inside the exit of a {dur:g}s animation; using {max(0, dur - 0.6):g}s instead")
+            a.still = max(0.0, dur - 0.6)
         from .render import _to_url as to_url
         full = {k: v.get("default") for k, v in (meta.get("params") or {}).items()}
         if canvas.get("style"):
@@ -405,7 +408,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--start", type=float, default=0)
     sp.add_argument("--opaque", action="store_true")
     sp.add_argument("--still", type=float, help="only save a PNG of the frame at this time (instant layout check)")
-    sp.add_argument("--style", help="apply a style's fonts and colors (vstudio styles list)")
+    sp.add_argument("--style", help="apply a style: an id (vstudio styles list) or JSON like '{\"id\":\"editorial\",\"accent\":\"#8A2B1D\"}'")
     sp.add_argument("-o", "--output")
     sp = sub("reframe", cmd_reframe, "convert to another aspect ratio (vertical, square...)")
     sp.add_argument("file")

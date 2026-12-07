@@ -41,12 +41,16 @@ with `vstudio icons search dinheiro`. Templates marked `needs_webgl` in `vstudio
 - With a voice file: `vstudio transcribe voz.m4a --language pt`, make each clip last as long as its sentence
   (word timings in `voz.words.json`), add `"audio": {"voice": {"src": "voz.m4a"}, "music": {...}}` (the music
   ducks under the voice automatically) and `"captions": {"source": "voz.words.json"}` if they want captions.
-- Without a voice: `audio.music` (their file or a royalty-free one) + `auto_transition_sfx`; durations 3–5 s per
-  point; cut on the beat (`vstudio beats song.mp3`) if music drives it.
+- Without a voice: `audio.music` + `auto_transition_sfx`; durations 3–5 s per point; cut on the beat
+  (`vstudio beats song.mp3`) if music drives it. **Music source:** the user's own file; or, for Reels/TikTok,
+  deliver without music (sound effects only) and tell them to pick a song inside the app (licensed there, and
+  trending audio helps reach); or a royalty-free track from `references/licensing.md`. `examples/media/music.wav`
+  is a synthetic test tone — never deliver it.
 - Transitions: the style's `soft` between related points, `chapter` between sections; shader transitions
   (`ink-bleed`, `film-burn`, `whip-pan`, `light-wipe`…) at most 2–3 per video.
 - Start from `examples/projects/explainer-faceless.json`, `data-story.json` or `listicle-top5.json`.
 
 ## 4. Render, look, deliver
-`vstudio validate` → `vstudio render project.json --preview` → `vstudio sheet` → fix → final render. Check
+`vstudio validate` → `vstudio render project.json --preview` (writes `<name>.preview.mp4`, so the final file is
+never overwritten by a draft) → `vstudio sheet` → fix → final render. Check
 every chart's numbers against what the user gave you before delivering.

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.1 — 2026-12-07
+Fixes from a cold-start test: a fresh agent made a faceless Reels from one sentence using only the docs.
+- Chart numbers: `1.028` and `1.234.567` are read as thousands (Brazilian writing). They were read as decimals
+  before. A shared parser `vs.num` is used by every chart, with a new test.
+- `line-chart` no longer repeats the last label next to the end value.
+- `render --preview` writes `<name>.preview.mp4`, so drafts never overwrite the final file.
+- `motion --still` beyond the exit animation moves to a visible frame. `motion --style` accepts JSON with an
+  accent override.
+- Docs:
+  - `motion-recipes.md` gained a "rules that save a re-render" section: numbers, still times, not stacking
+    centered pieces, brand accents.
+  - `motion-only.md` now says where music comes from: the user's file, the platform's own library, or
+    royalty-free tracks. The bundled test tone is never delivered.
+
 ## 0.3.0 — 2026-12-07
 Faceless videos and one-step setup.
 - **24 new motion templates** that need no one on camera, all driven by the 5 styles and deterministic per frame:

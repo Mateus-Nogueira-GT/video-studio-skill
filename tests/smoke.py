@@ -109,6 +109,21 @@ def faceless():
         check("shader transition falls back without WebGL", abs(a - c) <= 1, f"{a} vs {c}")
     except Exception as e:
         check("shader transitions render", False, str(e)[:300])
+    # number parsing used by every chart (Brazilian and English writing)
+    import time as _t
+    from vstudio.browser import Browser
+    b = Browser(64, 64)
+    try:
+        b.call("Page.addScriptToEvaluateOnNewDocument", source="window.VS_PARAMS={};window.VS_META={width:64,height:64,fps:30,duration:1,fonts:[]};")
+        b.call("Page.navigate", url=(LIBRARY / "motion" / "_runtime" / "base.css").resolve().as_uri().replace("base.css", "../word-stack/index.html"))
+        _t.sleep(1)
+        cases = {"1.028": 1028, "1.234.567": 1234567, "1.234,5": 1234.5, "1,234.5": 1234.5, "10,5": 10.5, "10.5": 10.5,
+                 "R$ 3.300": 3300, "-2.000": -2000, "0,8%": 0.8, "abc": 0}
+        got = b.evaluate(f"JSON.stringify(Object.fromEntries({json.dumps(list(cases))}.map(k => [k, vs.num(k)])))")
+        got = json.loads(got)
+        check("chart numbers: 1.028 = 1028, 1.234,5 = 1234.5, 10.5 = 10.5 …", got == {k: float(v) for k, v in cases.items()}, str(got))
+    finally:
+        b.close()
     # data templates survive odd data
     odd = {"bar-chart": {"data": [{"label": "A", "value": 0}]}, "line-chart": {"data": [{"label": "A", "value": 5}]},
            "donut-chart": {"data": [{"label": "A", "value": 0}, {"label": "B", "value": -3}]},

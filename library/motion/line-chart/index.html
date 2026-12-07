@@ -21,7 +21,7 @@
   <div class="bg"></div>
   <div class="exit"><div class="chart">
     <div class="head"><div class="kicker" data-text="kicker"></div><div class="title" data-text="title"></div></div>
-    <div class="plot"><svg></svg><div class="end"><div class="val"></div><div class="lab"></div></div>
+    <div class="plot"><svg></svg><div class="end"><div class="val"></div></div>
       <div class="xl lab first"></div><div class="xl lab last"></div></div>
     <div class="source" data-text="source"></div>
   </div></div>
@@ -46,7 +46,6 @@ window.vsSetup = async (vs) => {
   const lenAt = data.map((d, i) => { let lo2 = 0, hi2 = L; for (let k = 0; k < 30; k++) { const m = (lo2 + hi2) / 2; line.getPointAtLength(m).x < x(i) ? lo2 = m : hi2 = m; } return hi2; });
   const dec = Number(P.decimals) || 0, show = v => `${P.prefix || ""}${vs.fmt(v, dec)}${P.suffix || ""}`;
   const end = document.querySelector(".end"), last = data[data.length - 1];
-  end.querySelector(".lab").textContent = last.label;
   end.style.left = Math.min(W, x(data.length - 1)) + "px"; end.style.top = y(last.value) + "px";
   document.querySelector(".xl.first").textContent = data[0].label;
   const xl = document.querySelector(".xl.last"); xl.textContent = last.label; xl.style.left = W + "px";

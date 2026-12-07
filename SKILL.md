@@ -4,7 +4,7 @@ description: Edit videos, motion graphics, captions, color, sound and exports fr
 license: MIT
 compatibility: Needs Python 3.9+ and ffmpeg. Chrome, Edge or Chromium unlocks motion graphics and animated captions. Speech-to-text is optional.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   repository: https://github.com/Mateus-Nogueira-GT/video-studio-skill
 ---
 
@@ -29,7 +29,8 @@ All paths below are relative to this skill's folder (the folder containing this 
 4. **Look before you deliver.** After rendering, run `vstudio sheet <output>` and view the PNG. Check text is
    readable and inside the frame, nothing is black/frozen, captions match speech. Fix, then deliver.
 5. **Draft first when the render is long.** Captions and motion graphics render at roughly 5–10× the video's
-   length, so for anything over ~30 s run `vstudio render project.json --preview` first. Check a single motion
+   length, so for anything over ~30 s run `vstudio render project.json --preview` first (it writes
+   `<name>.preview.mp4`). Check a single motion
    graphic's layout instantly with `vstudio motion <id> --params ... --still 2.5` (PNG, no render).
 6. **Be honest about limits.** If something can't be done well locally (e.g. AI-generated footage), say so and
    offer the alternative from `references/engines/` (and whether it is paid or needs an API key).

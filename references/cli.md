@@ -176,7 +176,7 @@ vstudio motion [-h] [--params PARAMS] [--duration DURATION]
 - `--start` 
 - `--opaque` 
 - `--still` only save a PNG of the frame at this time (instant layout check)
-- `--style` apply a style's fonts and colors (vstudio styles list)
+- `--style` apply a style: an id (vstudio styles list) or JSON like '{"id":"editorial","accent":"#8A2B1D"}'
 - `-o, --output` 
 
 ## `reframe`
