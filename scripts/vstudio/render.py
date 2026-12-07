@@ -465,7 +465,18 @@ def final_pass(project: dict, base: Path, canvas: dict, joined: Path, total: flo
 
     # ------------------------------------------------------------------ audio
     audio = project.get("audio", {})
-    aparts = [f"[0:a]{AUDIO_FMT}[voice0]"]
+    vtrack = audio.get("voice")
+    if vtrack:   # a recorded narration laid over the timeline (faceless videos): part of the voice bus, ducks music
+        vtrack = {"src": vtrack} if isinstance(vtrack, str) else vtrack
+        inputs += ["-i", _path(base, vtrack["src"])]
+        vstart = parse_time(vtrack.get("start", 0))
+        aparts = [f"[0:a]{AUDIO_FMT}[clipa]",
+                  f"[{n_in}:a]{AUDIO_FMT},volume={float(vtrack.get('volume', 1))}"
+                  + (f",adelay={int(vstart * 1000)}:all=1" if vstart else "") + "[narr]",
+                  "[clipa][narr]amix=inputs=2:duration=first:normalize=0[voice0]"]
+        n_in += 1
+    else:
+        aparts = [f"[0:a]{AUDIO_FMT}[voice0]"]
     voice = "voice0"
     if audio.get("denoise"):
         aparts.append(f"[{voice}]highpass=f=70,afftdn=nf=-25:tn=1[voice1]")
@@ -515,7 +526,7 @@ def final_pass(project: dict, base: Path, canvas: dict, joined: Path, total: flo
     else:
         alast = mix[0]
     target = float(audio.get("loudness", preset.get("loudness", -14)))
-    has_sound = bool(music or sfx_list) or (project.get("_any_clip_audio") and not _is_silent(joined))
+    has_sound = bool(music or sfx_list or vtrack) or (project.get("_any_clip_audio") and not _is_silent(joined))
     if audio.get("normalize", True) and has_sound:
         aparts.append(f"[{alast}]loudnorm=I={target}:TP=-1.5:LRA=11,{AUDIO_FMT}[afinal]")
     else:

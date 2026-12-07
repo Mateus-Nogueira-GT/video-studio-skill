@@ -5,7 +5,7 @@ to do the homework silently, then ask **one** short message that a non-editor ca
 **reference** to define the look. Never show them a list of effects, codecs or settings.
 
 ## 1. Homework (silent, before asking anything)
-1. `vstudio doctor` (first time in the session).
+1. `vstudio setup` (first time in the session): if something is missing, ask once to install it (golden rule 2).
 2. `vstudio info <video>` → orientation, length, has audio?
 3. If there is speech: `vstudio transcribe <video> --language pt -o edit/<name>.words.json` (in the background
    if possible) — you'll need it for cuts and captions, and it tells you what the video is about.
@@ -24,7 +24,12 @@ Send the board image together with something like:
 >  - me dizer o nome de um criador, canal ou marca que é referência pra você.
 > **3. Tem algo obrigatório?** (logo, cores da marca, música, chamada para ação, nomes na tela) — se não, tudo bem.
 
-If they already said where it will be posted or gave a reference, don't ask again. If they answer only part,
+If they already said where it will be posted or gave a reference, don't ask again.
+
+**No video at all** ("quero um vídeo explicando X", "faz um vídeo com esses dados")? Skip the board of footage:
+ask for the content (topic + points, numbers, or a text/link to summarize), the platform and a reference, then
+follow `workflows/motion-only.md`. To show the styles, render one still per style of their opening line:
+`vstudio motion word-stack --params '{"text":"<their hook>"}' --style editorial --still 2 -o estilo-editorial.png`. If they answer only part,
 proceed with sensible defaults and say which ones in one line.
 
 ## 3. Turning the answer into a style

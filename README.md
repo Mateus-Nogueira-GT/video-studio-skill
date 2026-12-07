@@ -39,6 +39,26 @@ sons e ritmo. As peças combinam entre si porque saem do mesmo estilo.
 Também dá para pedir coisas pontuais sem estilo nenhum: "coloca legendas", "tira as pausas", "faz uma versão
 vertical", "comprime para o WhatsApp".
 
+## Vídeos sem rosto
+
+Não precisa aparecer nem ter vídeo gravado. Peça "faz um vídeo explicando juros compostos", "transforma esses
+dados em vídeo" ou "um Top 5 de apps grátis", e o agente monta tudo com animações no estilo escolhido:
+
+- **texto animado**: palavras empilhadas, letras caindo no lugar, citação revelada palavra por palavra, "Top 5",
+  código sendo digitado;
+- **dados**: barras, linhas, pizza, linha do tempo, anel de porcentagem, antes e depois (números no formato
+  brasileiro, 1.234,5);
+- **ícones e formas**: 2.500 ícones que se desenham na tela (busca por palavra em português: "dinheiro",
+  "foguete"), formas que viram outras, seu logo em SVG sendo desenhado e animações Lottie;
+- **traço à mão**: círculo, seta e sublinhado de caneta por cima do vídeo, diagramas, passo a passo e fórmulas;
+- **fundos e 3D**: fundos vivos feitos na placa de vídeo, confete, poeira e faíscas, print do seu app num cartão
+  3D e título em 3D;
+- **42 transições feitas na placa de vídeo**: tinta, aquarela, queima de filme, chicote, VHS e outras.
+
+O agente não gera voz por inteligência artificial, porque soa artificial. Se quiser narração, grave no celular e
+mande o áudio: a música abaixa sozinha quando você fala. Ou o agente indica ferramentas externas e diz quais são
+grátis e quais são pagas.
+
 ## Como funciona por dentro
 
 O `SKILL.md` é curto e manda o agente para um roteiro (`workflows/`) conforme o pedido. O agente monta um
@@ -52,7 +72,8 @@ resultado e corrige o que estiver errado.
 ### Opção 1 — Deixe o agente instalar (recomendado para quem não programa)
 1. Abra seu agente (por exemplo, o Claude Code).
 2. Copie o prompt de [INSTALL_PROMPT.md](INSTALL_PROMPT.md) e cole na conversa.
-3. Responda "sim" quando ele pedir autorização para instalar cada programa. Pronto.
+3. Ele mostra **uma lista** com tudo o que falta no seu computador: o que é, para que serve, o tamanho e a
+   licença. São só programas gratuitos e de código aberto. Responda "sim" uma vez e ele instala tudo e testa.
 
 ### Opção 2 — Um comando, conforme o seu agente
 | Agente | Comando |
@@ -163,6 +184,12 @@ Pedidos mais específicos, para copiar e colar:
 - `Deixe este vídeo com cara de fita VHS dos anos 90.`
 - `Faça uma montagem com estas 20 fotos do aniversário, com movimento suave, música e um título no começo.`
 
+**Vídeos sem rosto**
+- `Faz um vídeo vertical de 30 segundos explicando juros compostos, estilo editorial, sem aparecer ninguém.`
+- `Transforma estes resultados da pesquisa em um vídeo com gráficos para o LinkedIn: ...`
+- `Faz um Top 5 de ferramentas grátis de edição, com música animada e confete no final.`
+- `Coloca um círculo desenhado à mão em volta do botão "Comprar" aos 12 segundos desta gravação de tela.`
+
 **Formatos e utilidades**
 - `Faça uma versão vertical deste vídeo horizontal sem cortar ninguém.`
 - `Comprima este vídeo para caber no WhatsApp (16 MB).` · `Transforme estes 4 segundos em GIF.`
@@ -176,27 +203,29 @@ Pedidos mais específicos, para copiar e colar:
 
 ```
 SKILL.md                ← ponto de entrada que o agente lê primeiro (curto, aponta para o resto)
-workflows/              ← 14 roteiros (briefing com referência, documentário, anúncio, legendas, marca, produto…)
+workflows/              ← 15 roteiros (briefing com referência, documentário, anúncio, legendas, marca, produto…)
 library/
   styles/               ← 5 estilos completos (criador, comercial, editorial, documental, cinema)
   effects/              ← 38 efeitos (zoom, tremor, glitch, granulação, luz, VHS, censura…)
-  transitions/          ← 29 transições (whip, zoom, flash, glitch, íris, cortina…)
+  transitions/          ← 71 transições: 29 do ffmpeg + 42 feitas na placa de vídeo (gl-transitions)
   looks/                ← 18 looks de cor (LUTs geradas: teal & orange, filme quente, noir…)
   captions/             ← 10 estilos de legenda animada
   sfx/                  ← 20 efeitos sonoros sintetizados (whoosh, impacto, pop, riser…)
-  motion/               ← animações em HTML/CSS (lower third, títulos, CTA, logo, produto, números…)
+  motion/               ← 54 animações (títulos, gráficos, ícones, traço à mão, 3D, Lottie, CTA, logo…)
+    _vendor/            ← bibliotecas abertas embutidas: anime.js, d3, Lottie, rough.js, flubber, three.js, KaTeX
+  icons/                ← 2.506 ícones Lucide (ISC)
   presets/              ← formatos de exportação (Reels/TikTok/Shorts, YouTube, feed, WhatsApp…)
 scripts/vstudio.py      ← o motor (Python puro + ffmpeg + navegador)
 references/             ← conhecimento técnico sob demanda (formato de projeto, plataformas, receitas
                           avançadas de ffmpeg, regras de edição, outros motores, licenças, erros)
 examples/               ← projetos prontos para copiar e prompts de exemplo
-catalog/                ← LIBRARY.md (tudo da biblioteca) e TOOLS.md (284 ferramentas pesquisadas)
+catalog/                ← LIBRARY.md (tudo da biblioteca) e TOOLS.md (302 ferramentas pesquisadas)
 tests/                  ← testes que renderizam todos os itens da biblioteca
 ```
 
 ## Ferramentas pesquisadas
 
-O [catálogo](catalog/TOOLS.md) reúne **284 projetos verificados** (estrelas, licença, última atualização, custo,
+O [catálogo](catalog/TOOLS.md) reúne **302 projetos verificados** (estrelas, licença, última atualização, custo,
 local x API, cuidados de licença) em 23 categorias — dos gigantes (ffmpeg, Remotion, HyperFrames, Motion Canvas,
 Manim, Blender, Whisper) a **103 joias pouco conhecidas** (💎), por exemplo:
 

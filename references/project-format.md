@@ -48,6 +48,7 @@ project file. Times accept seconds (`12.5`), `"1:02.5"` or `"500ms"`. Every key 
 
   "audio": {
     "music": { "src": "music.mp3", "volume": 0.18, "duck": true, "fade_in": 1, "fade_out": 2, "start": 0 },
+    "voice": { "src": "narracao.m4a", "start": 0, "volume": 1 },   // recorded narration over scenes (ducks the music)
     "sfx": [ { "id": "whoosh", "at": 3.1, "volume": 0.7 }, { "src": "my_sound.wav", "at": 8 } ],
     "auto_transition_sfx": true,               // add each transition's suggested sound automatically
     "denoise": true, "enhance_voice": true,    // clean the clips' own audio

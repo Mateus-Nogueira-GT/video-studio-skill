@@ -85,9 +85,11 @@ def run(quick: bool = True) -> int:
             for sid in library_items("captions"):
                 tests.append((f"captions_{sid}", {"output": {"preset": "preview"}, "clips": [{"src": m["v"], "out": 3.5}],
                                                   "captions": {"style": sid, "source": str(MEDIA / "words.json")}}))
+            from .browser import webgl_available
+            gl = webgl_available()
             for tdir in sorted((LIBRARY / "motion").glob("*/template.json")):
                 meta = load_json(tdir)
-                if meta.get("internal"):
+                if meta.get("internal") or (meta.get("requires_webgl") and not gl):
                     continue
                 if meta.get("kind") == "scene":
                     tests.append((f"motion_{meta['id']}", {"output": {"preset": "preview"},

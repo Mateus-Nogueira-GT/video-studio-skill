@@ -1,0 +1,88 @@
+{
+  "title": "Faceless explainer (reels): hook, idea, process, number, close — no footage, no voice",
+  "style": "editorial",
+  "output": {
+    "preset": "reels",
+    "path": "../out/explainer-faceless.mp4"
+  },
+  "clips": [
+    {
+      "template": "word-stack",
+      "duration": 3.2,
+      "params": {
+        "text": "Juros compostos explicados em 20 segundos",
+        "highlight": "compostos"
+      },
+      "transition": "soft"
+    },
+    {
+      "template": "formula",
+      "duration": 4.5,
+      "params": {
+        "tex": "M = C \\cdot (1 + i)^{t}",
+        "caption": "O montante cresce sobre o que já cresceu."
+      },
+      "transition": {
+        "id": "ink-bleed",
+        "duration": 0.8
+      }
+    },
+    {
+      "template": "sketch-diagram",
+      "duration": 4.5,
+      "params": {
+        "title": "Como funciona",
+        "nodes": [
+          "Você investe",
+          "Rende juros",
+          "Juros rendem juros"
+        ]
+      },
+      "transition": "soft"
+    },
+    {
+      "template": "line-chart",
+      "duration": 5,
+      "params": {
+        "title": "R$ 1.000 a 1% ao mês",
+        "kicker": "Simulação",
+        "data": [
+          "Ano 0: 1000",
+          "Ano 2: 1270",
+          "Ano 4: 1612",
+          "Ano 6: 2047",
+          "Ano 8: 2599",
+          "Ano 10: 3300"
+        ],
+        "prefix": "R$ "
+      },
+      "transition": "chapter"
+    },
+    {
+      "template": "icon-list",
+      "duration": 4.5,
+      "params": {
+        "title": "O que fazer",
+        "items": [
+          {
+            "icon": "clock",
+            "title": "Comece cedo",
+            "text": "Tempo pesa mais que valor."
+          },
+          {
+            "icon": "repeat",
+            "title": "Reinvista",
+            "text": "Não saque os rendimentos."
+          }
+        ]
+      }
+    }
+  ],
+  "audio": {
+    "music": {
+      "src": "../media/music.wav",
+      "volume": 0.25
+    },
+    "auto_transition_sfx": true
+  }
+}

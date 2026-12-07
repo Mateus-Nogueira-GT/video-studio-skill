@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.3.0 — 2026-12-07
+Faceless videos and one-step setup.
+- **24 new motion templates** that need no one on camera, all driven by the 5 styles and deterministic per frame:
+  - kinetic type: word-stack, letter-cascade, quote-kinetic, list-countdown, typing-code;
+  - data: bar-chart, line-chart, donut-chart, timeline, progress-ring, comparison-bars;
+  - icons and shapes: icon-draw, icon-list, shape-morph, logo-draw, lottie;
+  - hand-drawn: annotate, sketch-diagram, step-explainer, formula;
+  - backgrounds and 3D: shader-background, particles, card-3d, text-3d.
+- **42 shader transitions** from gl-transitions (MIT), rendered on the GPU by the browser engine with exact
+  xfade timing. They fall back to a simple transition when WebGL is unavailable.
+- **Bundled open-source libraries** (`library/motion/_vendor`, pinned and hash-checked):
+  - anime.js, d3, lottie-web, rough.js, flubber, three.js, KaTeX;
+  - 2,506 Lucide icons, with `vstudio icons search`, which also accepts Portuguese words.
+- **`vstudio setup`**: one list of everything missing (free, open source only, sizes and licenses) and one
+  consent, then `--yes` installs and checks. Administrator steps are handed to the user. `INSTALL_PROMPT.md`
+  and `SKILL.md` now use it.
+- **`audio.voice`**: recorded narration laid over scenes, with music ducking under it. The skill never
+  generates AI voices; it points to recording or to external tools instead.
+- **New workflow `motion-only.md`** and `references/motion-recipes.md`. The briefing handles "não tenho vídeo".
+- 3 new examples (faceless explainer, data story, Top 5 listicle) and a research survey
+  (`docs/research/06`). The catalog now lists 302 tools, including rejected ones with the license reason.
+- `doctor` reports WebGL. `list` marks templates and transitions that need it.
+
 ## 0.2.0 — 2026-12-04
 Refinement: from a box of parts to art direction.
 - **Styles** (`library/styles`): criador, comercial, editorial, documental, cinema. Each sets fonts, colors,

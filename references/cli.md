@@ -13,6 +13,27 @@ vstudio doctor [-h] [--json]
 
 - `--json` 
 
+## `icons`
+
+find icons for motion templates (2,500+ Lucide line icons, bundled).
+
+```
+vstudio icons [-h] [--limit LIMIT] {search,show,count} [word]
+```
+
+- `--limit`  (default: 24)
+
+## `setup`
+
+list everything missing for this computer (free, open source) and install it after one yes.
+
+```
+vstudio setup [-h] [--yes] [--json]
+```
+
+- `--yes` install the plan (only after the user agreed to the list)
+- `--json` machine-readable plan / result
+
 ## `selftest`
 
 render a small test video to confirm everything works.

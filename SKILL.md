@@ -4,7 +4,7 @@ description: Edit videos, motion graphics, captions, color, sound and exports fr
 license: MIT
 compatibility: Needs Python 3.9+ and ffmpeg. Chrome, Edge or Chromium unlocks motion graphics and animated captions. Speech-to-text is optional.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   repository: https://github.com/Mateus-Nogueira-GT/video-studio-skill
 ---
 
@@ -20,8 +20,11 @@ All paths below are relative to this skill's folder (the folder containing this 
 ## Golden rules
 
 1. **Speak the user's language** and plain words. Say "legendas animadas", not "ASS overlay".
-2. **Never install anything without asking.** Explain what it is, why, size, and that it is free. Run
-   `vstudio doctor` first in every session; it tells you what is missing and the exact fix per OS.
+2. **Set up with ONE question.** First time in a session run `vstudio setup`: it lists everything missing on
+   this computer (what it unlocks, size, license — only free, open-source software). Tell the user in plain words
+   and ask once ("posso instalar tudo isso?"). If yes: `vstudio setup --yes` (it installs, then checks). Lines it
+   marks "for the user" (administrator password, Homebrew) are pasted by the user, e.g. `! sudo apt install ffmpeg`.
+   Never install anything outside that list without asking. `vstudio doctor` re-checks at any time.
 3. **Never overwrite the user's originals.** Write outputs next to them with a new name (or in an `edits/` folder).
 4. **Look before you deliver.** After rendering, run `vstudio sheet <output>` and view the PNG. Check text is
    readable and inside the frame, nothing is black/frozen, captions match speech. Fix, then deliver.
@@ -30,7 +33,10 @@ All paths below are relative to this skill's folder (the folder containing this 
    graphic's layout instantly with `vstudio motion <id> --params ... --still 2.5` (PNG, no render).
 6. **Be honest about limits.** If something can't be done well locally (e.g. AI-generated footage), say so and
    offer the alternative from `references/engines/` (and whether it is paid or needs an API key).
-7. **Copyright:** don't add commercial music the user doesn't own. Use their file, or offer royalty-free
+7. **No AI voices.** Never generate narration (it sounds artificial). If the user wants a voice-over, suggest
+   recording it on the phone, or point to external tools in `references/engines/README.md` saying which are free,
+   paid or need an API key; once they have a file, use it as `audio.voice`.
+8. **Copyright:** don't add commercial music the user doesn't own. Use their file, or offer royalty-free
    sources (see `references/licensing.md`). All sound effects in `library/sfx` are synthesized and free.
 
 ## How to work (every request)
@@ -64,6 +70,7 @@ details in `references/styles.md`. Override only what the user asked (brand colo
 | The user wants… | Read |
 |---|---|
 | Sent a video, "edita pra mim", no clear direction yet / wants it to look like a reference | `workflows/briefing.md` |
+| No footage / no face: explainer, data story, listicle, quote, "explica isso em vídeo", tutorial with screenshots | `workflows/motion-only.md` |
 | Captions / subtitles, "legendas dinâmicas", creator-style words | `workflows/dynamic-captions.md` |
 | Remove pauses, clean a talking-head video, better audio | `workflows/talking-head.md` |
 | Documentary / cinematic / storytelling edit | `workflows/documentary.md` |
@@ -83,7 +90,9 @@ details in `references/styles.md`. Override only what the user asked (brand colo
 
 | Task | Command |
 |---|---|
+| Install everything (one consent) | `vstudio setup` (list) → ask → `vstudio setup --yes` |
 | Check setup | `vstudio doctor` · full test: `vstudio selftest` |
+| Find an icon by word | `vstudio icons search dinheiro` (2,500+ Lucide icons, Portuguese or English) |
 | Show the user their video in every style | `vstudio styles board in.mp4 -o estilos.png` |
 | Read a reference ("quero assim") | `vstudio reference ref.mp4 --match in.mp4 -o look.json` (pace, color, suggested style, matching grade) |
 | See a video | `vstudio sheet in.mp4` · `vstudio frame in.mp4 12.5` · `vstudio info in.mp4` |
@@ -108,14 +117,18 @@ Human-readable catalog with use-cases: `catalog/LIBRARY.md`.
 
 - **effects** (motion, light, texture, retro, stylize, utility): punch-zoom, slow-zoom, camera-shake, glitch,
   film-grain, light-leak, vhs, letterbox, blur-region (censor), flash, fade-in/out…
-- **transitions** (ffmpeg xfade + blur/glitch tails): crossfade, dip-to-black, flash-white, whip-left/right,
-  zoom-in, glitch, push-up, circle-open… Default to hard cuts; use transitions with intent.
+- **transitions**: 29 ffmpeg ones (crossfade, dip-to-black, whip-left, zoom-in, glitch…) and 42 shader ones from
+  gl-transitions (ink-bleed, film-burn, whip-pan, light-wipe, watercolor, vhs-tracking… simple fallback without
+  WebGL; tag `extras` = gimmicks, use sparingly). Default to hard cuts; use transitions with intent.
 - **looks** (generated 3D LUTs): natural-pop, teal-orange, warm-film, documentary, noir, cyberpunk…
 - **captions** styles: bold-pop, highlight-box, karaoke, one-word, clean, documentary, typewriter, neon…
 - **sfx** (synthesized): whoosh, swoosh, pop, click, impact, riser, sub-drop, ding, success, glitch, typewriter…
-- **motion** templates (HTML/CSS, rendered by the browser engine): overlays such as lower-third, headline,
-  cta-end, stat-counter, offer-badge, arrow-callout, chat-bubbles; scenes such as title-card, logo-reveal,
-  kinetic-typography, product-showcase, end-screen.
+- **motion** templates (54, HTML rendered by the browser engine, all follow the style). For footage: lower-third,
+  headline, cta-end, arrow-callout, annotate (hand-drawn circle/arrow), letter-cascade, icon-draw, particles,
+  lottie. Without footage: word-stack, quote-kinetic, list-countdown, typing-code; charts (bar, line, donut,
+  timeline, progress-ring, comparison-bars); icon-list, shape-morph, logo-draw; sketch-diagram, step-explainer,
+  formula; shader-background, card-3d, text-3d; plus title-card, logo-reveal, kinetic-typography, end-screen…
+  Which one for which intent: `references/motion-recipes.md`.
 - **presets**: reels (9:16), youtube (16:9), square, feed-4x5, linkedin, x, web, whatsapp, master, gif, preview.
 
 ## When you need more than the engine
@@ -123,6 +136,7 @@ Human-readable catalog with use-cases: `catalog/LIBRARY.md`.
 - Craft rules (pacing, hooks, safe zones, audio levels): `references/editing-craft.md`
 - Platform specs and safe zones: `references/platforms.md`
 - Advanced ffmpeg recipes (stabilize, chroma key, PiP, split screen, freeze, reverse, HDR): `references/ffmpeg-cookbook.md`
+- Which motion template for which intent (with params): `references/motion-recipes.md`
 - New motion template or custom effect: `references/extending.md`
 - Speech-to-text options and install: `references/captions.md`
 - Other engines (Remotion, HyperFrames, Motion Canvas, Manim, Blender, auto-editor) and AI generation

@@ -33,6 +33,8 @@ jobs:
         run: python scripts/vstudio.py doctor
       - name: Generated docs are up to date
         run: python scripts/build_library_docs.py --check
+      - name: Vendored libraries are unchanged and open source
+        run: python scripts/vendor_libs.py --check
       - name: Tool catalog is valid
         run: python scripts/build_catalog.py --check
       - name: Smoke tests (whole library on Linux, core elsewhere)

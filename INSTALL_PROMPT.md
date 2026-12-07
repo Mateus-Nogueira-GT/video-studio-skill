@@ -27,19 +27,16 @@ Passos:
    - Claude Code: ~/.claude/skills/video-studio-skill  (Windows: %USERPROFILE%\.claude\skills\video-studio-skill)
    - Codex, Cursor, GitHub Copilot, OpenCode, Goose, Amp, Gemini CLI e outros: ~/.agents/skills/video-studio-skill
    - Se não souber, use as duas. Se a pasta já existir, apenas atualize com "git pull".
-4. Rode o diagnóstico: python3 <pasta-da-skill>/scripts/vstudio.py doctor
-   (no Windows: py <pasta-da-skill>\scripts\vstudio.py doctor).
-   Se o Python não existir, peça autorização e instale (Windows: winget install --id Python.Python.3.12 -e ·
-   macOS: brew install python ou python.org · Linux: sudo apt install python3).
-5. Para cada item MISSING (obrigatório) ou "optional" do diagnóstico, me explique o que ele libera e peça
-   autorização para instalar usando exatamente o comando "how to fix" mostrado. Itens:
-   - ffmpeg (obrigatório: é o motor de vídeo);
-   - um navegador Chrome/Edge/Chromium (motion graphics e legendas animadas; no Windows o Edge já serve);
-   - transcrição de fala (legendas automáticas) — recomendado: instalar o "uv" (Mac: brew install uv ·
-     Windows: winget install --id astral-sh.uv -e · Linux: python3 -m pip install --user uv) e depois
-     "uv tool install --python 3.12 whisper-ctranslate2"; alternativas: pip install faster-whisper ou whisper.cpp;
-   - fontes gratuitas: python3 scripts/vstudio.py fonts install.
-6. Rode o diagnóstico de novo e depois o teste: python3 <pasta-da-skill>/scripts/vstudio.py selftest
+4. Verifique se o Python existe (python3 --version; no Windows: py --version). Se não existir, peça autorização e
+   instale (Windows: winget install --id Python.Python.3.12 -e · macOS: brew install python ou python.org ·
+   Linux: sudo apt install python3).
+5. Rode a instalação guiada da skill: python3 <pasta-da-skill>/scripts/vstudio.py setup
+   (no Windows: py <pasta-da-skill>\scripts\vstudio.py setup). Ela lista TUDO o que falta neste computador
+   (motor de vídeo ffmpeg, navegador para as animações, transcrição de fala para legendas, fontes), com tamanho e
+   licença — só programas gratuitos e de código aberto. Me mostre a lista em linguagem simples e pergunte UMA vez
+   se pode instalar. Se eu disser sim, rode o mesmo comando com --yes. Linhas marcadas "FOR THE USER" (que pedem a
+   senha do computador) você me mostra para eu colar no Terminal.
+6. Rode o teste: python3 <pasta-da-skill>/scripts/vstudio.py selftest
 7. Me diga em linguagem simples o que ficou pronto, o que ficou faltando e me dê 3 exemplos de pedidos
    que eu já posso fazer (por exemplo: "Edita esse vídeo pra mim" mandando o arquivo — você vai me perguntar a
    referência de estilo — ou "Adicione legendas dinâmicas no vídeo da minha Área de Trabalho").
@@ -68,15 +65,13 @@ Steps:
    - Claude Code: ~/.claude/skills/video-studio-skill (Windows: %USERPROFILE%\.claude\skills\video-studio-skill)
    - Codex, Cursor, GitHub Copilot, OpenCode, Goose, Amp, Gemini CLI and others: ~/.agents/skills/video-studio-skill
    - If unsure, use both. If the folder exists, just "git pull".
-4. Run the health check: python3 <skill-folder>/scripts/vstudio.py doctor (Windows: py <skill-folder>\scripts\vstudio.py doctor).
-   If Python is missing, ask and install it (Windows: winget install --id Python.Python.3.12 -e · macOS: brew install
-   python or python.org · Linux: sudo apt install python3).
-5. For each MISSING or "optional" item, explain what it unlocks and ask permission to install it with the exact
-   "how to fix" command shown (ffmpeg — required; Chrome/Edge/Chromium — motion graphics and animated captions;
-   speech-to-text — recommended: install "uv" (Mac: brew install uv · Windows: winget install --id astral-sh.uv -e
-   · Linux: python3 -m pip install --user uv) then "uv tool install --python 3.12 whisper-ctranslate2";
-   free fonts — python3 scripts/vstudio.py fonts install).
-6. Run the health check again, then the test: python3 <skill-folder>/scripts/vstudio.py selftest
+4. Check Python exists (python3 --version; Windows: py --version); if not, ask and install it (Windows: winget install
+   --id Python.Python.3.12 -e · macOS: brew install python or python.org · Linux: sudo apt install python3).
+5. Run the guided setup: python3 <skill-folder>/scripts/vstudio.py setup (Windows: py ...\vstudio.py setup). It lists
+   EVERYTHING missing on this computer (ffmpeg, a browser for animations, speech-to-text for captions, fonts) with
+   size and license — free, open-source software only. Explain the list to me and ask ONCE; if I agree, run it again
+   with --yes. Show me any line marked "FOR THE USER" (it needs my computer password) so I can paste it myself.
+6. Run the test: python3 <skill-folder>/scripts/vstudio.py selftest
 7. Tell me in plain words what is ready, what is missing, and give me 3 example requests I can make now.
 8. If you are Claude Code, remind me I may need to run /reload-skills or restart.
 ```

@@ -1,0 +1,89 @@
+{
+  "title": "Faceless listicle (reels): Top 5 over a shader background, icon beats, confetti ending",
+  "style": "criador",
+  "output": {
+    "preset": "reels",
+    "path": "../out/listicle-top5.mp4"
+  },
+  "clips": [
+    {
+      "template": "shader-background",
+      "duration": 3,
+      "params": {
+        "field": "noise-flow",
+        "title": "5 apps grátis para editar"
+      },
+      "transition": {
+        "id": "whip-tilt",
+        "duration": 0.4
+      }
+    },
+    {
+      "template": "list-countdown",
+      "duration": 8,
+      "params": {
+        "title": "Top 5",
+        "items": [
+          "ffmpeg",
+          "Kdenlive",
+          "Shotcut",
+          "Blender",
+          "Video Studio Skill"
+        ],
+        "order": "down"
+      },
+      "transition": {
+        "id": "cross-zoom",
+        "duration": 0.45
+      }
+    },
+    {
+      "template": "typing-code",
+      "duration": 5,
+      "params": {
+        "code": "brew install ffmpeg\nffmpeg -i bruto.mp4 -vf scale=1080:-2 final.mp4",
+        "language": "bash",
+        "filename": "terminal",
+        "title": "O nº 1 em uma linha"
+      },
+      "transition": "soft"
+    },
+    {
+      "template": "shape-morph",
+      "duration": 4.5,
+      "params": {
+        "steps": [
+          {
+            "shape": "circle",
+            "label": "Grave"
+          },
+          {
+            "shape": "triangle",
+            "label": "Edite"
+          },
+          {
+            "shape": "star",
+            "label": "Publique"
+          }
+        ]
+      }
+    }
+  ],
+  "overlays": [
+    {
+      "template": "particles",
+      "start": 16,
+      "duration": 3,
+      "params": {
+        "kind": "confetti"
+      }
+    }
+  ],
+  "audio": {
+    "music": {
+      "src": "../media/music.wav",
+      "volume": 0.3
+    },
+    "auto_transition_sfx": true
+  }
+}

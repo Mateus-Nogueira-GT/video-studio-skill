@@ -309,6 +309,18 @@ def cmd_fonts(a):
     print("\n".join(install(a.force) if a.action == "install" else installed()))
 
 
+def cmd_icons(a):
+    from . import icons
+    if a.action == "search":
+        hits = icons.search(a.word or "", limit=a.limit)
+        print("\n".join(hits) if hits else f"No icon for '{a.word}'. Try an English word (e.g. money, time, idea).")
+    elif a.action == "show":
+        print(icons.svg(a.word or ""))
+    else:
+        names = icons.names()
+        print(f"{len(names)} Lucide icons (ISC). Search: vstudio icons search <word>  ·  browse: https://lucide.dev/icons")
+
+
 def cmd_setup(a):
     from .setup import main
     return main(yes=a.yes, as_json=a.json)
@@ -331,6 +343,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp = sub("doctor", cmd_doctor, "check what is installed and how to fix what is missing")
     sp.add_argument("--json", action="store_true")
+    sp = sub("icons", cmd_icons, "find icons for motion templates (2,500+ Lucide line icons, bundled)")
+    sp.add_argument("action", choices=["search", "show", "count"], help="search <word> (English or Portuguese) · show <name>")
+    sp.add_argument("word", nargs="?")
+    sp.add_argument("--limit", type=int, default=24)
     sp = sub("setup", cmd_setup, "list everything missing for this computer (free, open source) and install it after one yes")
     sp.add_argument("--yes", action="store_true", help="install the plan (only after the user agreed to the list)")
     sp.add_argument("--json", action="store_true", help="machine-readable plan / result")

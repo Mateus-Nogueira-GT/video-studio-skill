@@ -123,6 +123,9 @@ def validate_project(path: str | Path) -> tuple[list[str], dict]:
     m = audio.get("music")
     if m:
         exists(m if isinstance(m, str) else m.get("src"), "audio.music")
+    vo = audio.get("voice")
+    if vo:
+        exists(vo if isinstance(vo, str) else vo.get("src"), "audio.voice")
     for s in audio.get("sfx", []):
         sid = s if isinstance(s, str) else s.get("id")
         if sid and sid not in lib["sfx"] and not (isinstance(s, dict) and s.get("src")):

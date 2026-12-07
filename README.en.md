@@ -22,6 +22,19 @@ every piece matches: **Criador** (creator talking-head for Reels/TikTok/Shorts),
 products), **Editorial** (premium brands, design, opinion), **Documental** (interviews, stories), **Cinema**
 (travel, weddings, brand films). Details: [references/styles.md](references/styles.md).
 
+## Faceless videos
+No camera needed. Ask for "a 30-second video explaining compound interest" or "turn this data into a video",
+and the agent builds it from animations in the chosen style:
+- **kinetic type**: stacked words, cascading letters, word-by-word quotes, Top N, code typing;
+- **data**: bars, lines, donut, timeline, % ring, before/after;
+- **icons and shapes**: 2,500 draw-on icons, shape morphs, SVG logo draw, Lottie;
+- **hand-drawn**: marker circles and arrows over footage, sketch diagrams, step explainers, KaTeX formulas;
+- **backgrounds and 3D**: GPU backgrounds, confetti, dust, sparks, 3D screenshot cards, 3D titles;
+- **42 GPU shader transitions** from gl-transitions (ink, watercolor, film burn, whip pan, VHS…).
+
+It never generates AI voices. For narration, record your voice on the phone, and the music ducks under it, or
+use an external tool the agent suggests, labelled free or paid.
+
 ## How it works
 `SKILL.md` routes each request to a workflow; the agent writes a project file (a JSON edit list) and renders it
 with `scripts/vstudio.py`, a dependency-free Python engine that drives **ffmpeg** and the **Chrome/Edge** you
@@ -30,7 +43,8 @@ result before delivering.
 
 ## Install
 
-**Easiest:** paste the prompt from [INSTALL_PROMPT.md](INSTALL_PROMPT.md) into your agent and approve each install.
+**Easiest:** paste the prompt from [INSTALL_PROMPT.md](INSTALL_PROMPT.md) into your agent. It runs `vstudio setup`,
+shows **one list** of everything missing (free, open-source only, with sizes) and installs it after a single yes.
 
 | Agent | Command |
 |---|---|
@@ -54,7 +68,7 @@ packages): `bash install/install.sh` or `powershell -ExecutionPolicy Bypass -Fil
 | Speech-to-text | Automatic captions | for captions | [uv](https://docs.astral.sh/uv/) + `uv tool install --python 3.12 whisper-ctranslate2` (any OS) · Mac `brew install whisper-cpp` · `pip install faster-whisper` |
 | OFL fonts | Nicer typography | no | `python3 scripts/vstudio.py fonts install` |
 
-Check anytime: `python3 scripts/vstudio.py doctor` · full test: `python3 scripts/vstudio.py selftest`.
+Install everything at once: `python3 scripts/vstudio.py setup` (shows the list) → `setup --yes`. Check anytime: `python3 scripts/vstudio.py doctor` · full test: `python3 scripts/vstudio.py selftest`.
 
 ## Example prompts
 - `Add dynamic captions in the top-creator style to ~/Desktop/video.mp4, highlight words in yellow.`
@@ -65,6 +79,8 @@ Check anytime: `python3 scripts/vstudio.py doctor` · full test: `python3 script
 - `Create a professional animation for my brand. Logo at ~/Desktop/logo.png, colors #0F172A and #F97316.`
 - `Make a product presentation with motion graphics for my app using these 4 screenshots.`
 - `Add cinematic transitions and sound effects between these 8 travel clips, cutting on the beat of this song.`
+- `Make a 30-second vertical video explaining compound interest, editorial style, no one on camera.`
+- `Turn these survey results into a video with charts for LinkedIn.`
 - `Make this look like a 90s VHS tape.` · `Compress this to fit WhatsApp (16 MB).`
 
 ## Researched tools

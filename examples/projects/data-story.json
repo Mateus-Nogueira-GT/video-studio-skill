@@ -1,0 +1,110 @@
+{
+  "title": "Data story (16:9): survey results with bar, donut, comparison and a 3D title",
+  "style": "comercial",
+  "output": {
+    "preset": "youtube",
+    "path": "../out/data-story.mp4"
+  },
+  "clips": [
+    {
+      "template": "text-3d",
+      "duration": 3,
+      "params": {
+        "text": "2026",
+        "subtitle": "Pesquisa de criadores"
+      },
+      "transition": {
+        "id": "light-wipe",
+        "duration": 0.6
+      }
+    },
+    {
+      "template": "bar-chart",
+      "duration": 5,
+      "params": {
+        "kicker": "Pergunta 1",
+        "title": "Onde o tempo vai",
+        "data": [
+          {
+            "label": "Edição",
+            "value": 42
+          },
+          {
+            "label": "Gravação",
+            "value": 23
+          },
+          {
+            "label": "Roteiro",
+            "value": 18
+          },
+          {
+            "label": "Publicação",
+            "value": 9
+          }
+        ],
+        "suffix": "%",
+        "source": "Fonte: pesquisa fictícia de exemplo"
+      },
+      "transition": "soft"
+    },
+    {
+      "template": "donut-chart",
+      "duration": 5,
+      "params": {
+        "title": "Quem edita os vídeos",
+        "data": [
+          {
+            "label": "O próprio criador",
+            "value": 61
+          },
+          {
+            "label": "Freelancer",
+            "value": 24
+          },
+          {
+            "label": "Agência",
+            "value": 15
+          }
+        ]
+      },
+      "transition": "soft"
+    },
+    {
+      "template": "comparison-bars",
+      "duration": 5,
+      "params": {
+        "title": "Com e sem legendas",
+        "left_label": "Sem",
+        "right_label": "Com",
+        "rows": [
+          {
+            "label": "Retenção",
+            "left": 31,
+            "right": 58
+          },
+          {
+            "label": "Compartilhamentos",
+            "left": 12,
+            "right": 40
+          }
+        ]
+      },
+      "transition": "chapter"
+    },
+    {
+      "template": "progress-ring",
+      "duration": 4,
+      "params": {
+        "value": 87,
+        "label": "querem editar mais rápido"
+      }
+    }
+  ],
+  "audio": {
+    "music": {
+      "src": "../media/music.wav",
+      "volume": 0.22
+    },
+    "auto_transition_sfx": true
+  }
+}
