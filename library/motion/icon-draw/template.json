@@ -1,0 +1,61 @@
+{
+  "id": "icon-draw",
+  "name": "Icon draw-on",
+  "kind": "overlay",
+  "family": "icons",
+  "zone": "center",
+  "description": "One line icon draws its strokes on, then settles with a small scale; optional label underneath. Over footage or a scene; dark styles get a plate automatically.",
+  "use_when": "Illustrating a word in a faceless video ('dinheiro', 'tempo', 'ideia'), beats in explainers, callouts over b-roll.",
+  "default_duration": 3,
+  "params": {
+    "icon": {
+      "type": "icon",
+      "default": "lightbulb",
+      "description": "Icon name from the bundled Lucide set (2,500+; English name or a common Portuguese word like 'foguete', 'dinheiro'; search with `vstudio icons search <word>`) or a path to your own .svg."
+    },
+    "label": {
+      "type": "text",
+      "default": "Uma ideia simples",
+      "description": "Text under the icon. Empty hides it."
+    },
+    "position": {
+      "type": "enum",
+      "options": [
+        "center",
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "default": "center",
+      "description": "Where on screen."
+    },
+    "size": {
+      "type": "number",
+      "default": 30,
+      "description": "Icon size in % of the short side."
+    },
+    "circle": {
+      "type": "boolean",
+      "default": true,
+      "description": "Thin circle drawn around the icon."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text / line color (the style sets it)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

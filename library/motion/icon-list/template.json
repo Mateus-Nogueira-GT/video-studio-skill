@@ -1,0 +1,64 @@
+{
+  "id": "icon-list",
+  "name": "Icon list",
+  "kind": "scene",
+  "family": "icons",
+  "description": "Three to five rows, each a line icon that draws on next to a short title and one line of text; rows enter in turn.",
+  "use_when": "Features/benefits, 'o que você vai aprender', steps, services, product specs in faceless videos.",
+  "default_duration": 6,
+  "params": {
+    "kicker": {
+      "type": "text",
+      "default": "",
+      "description": "Small label above the title. Empty hides it."
+    },
+    "title": {
+      "type": "text",
+      "default": "O que você leva",
+      "description": "Title. Empty hides it."
+    },
+    "items": {
+      "type": "list",
+      "default": [
+        {
+          "icon": "clock",
+          "title": "Menos tempo editando",
+          "text": "Do bruto ao pronto em minutos."
+        },
+        {
+          "icon": "palette",
+          "title": "Identidade consistente",
+          "text": "Cores e fontes da sua marca."
+        },
+        {
+          "icon": "shield-check",
+          "title": "Tudo no seu computador",
+          "text": "Nada sobe para a nuvem."
+        }
+      ],
+      "description": "List of {icon, title, text} (2–5). Icons: Lucide names or Portuguese words."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color (the style sets it)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text / line color (the style sets it)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

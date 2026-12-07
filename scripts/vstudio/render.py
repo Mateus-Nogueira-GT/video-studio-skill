@@ -128,6 +128,8 @@ def _resolve_assets(meta: dict, params: dict, base: Path) -> None:
             params[k] = svg(v if str(v).lower().endswith(".svg") else v, base)
         elif t == "lottie":
             p = Path(v) if Path(v).is_absolute() else base / v
+            if not p.exists() and meta.get("id") and (LIBRARY / "motion" / meta["id"] / v).exists():
+                p = LIBRARY / "motion" / meta["id"] / v          # bundled sample
             if not p.exists():
                 raise VSError(f"Lottie file not found: {p}",
                               hint="Use a .json Lottie animation you own or that has a license allowing reuse.")

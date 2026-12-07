@@ -1,0 +1,49 @@
+{
+  "id": "lottie",
+  "name": "Lottie animation",
+  "kind": "overlay",
+  "family": "icons",
+  "zone": "center",
+  "description": "Plays a Lottie (.json) animation frame-accurately over footage or a scene: position, size, speed, loop. Bundled sample is an original check-mark animation.",
+  "use_when": "You have a Lottie file (from a designer, or with a license that allows reuse — e.g. one you made or bought). Animated icons, stickers, UI micro-animations.",
+  "default_duration": 3,
+  "params": {
+    "file": {
+      "type": "lottie",
+      "default": "sample-check.json",
+      "description": "Path to the Lottie .json file. Default: bundled sample."
+    },
+    "x": {
+      "type": "number",
+      "default": 0.5,
+      "description": "Center X (0 = left, 1 = right)."
+    },
+    "y": {
+      "type": "number",
+      "default": 0.5,
+      "description": "Center Y (0 = top, 1 = bottom)."
+    },
+    "size": {
+      "type": "number",
+      "default": 40,
+      "description": "Width in % of the short side."
+    },
+    "speed": {
+      "type": "number",
+      "default": 1,
+      "description": "Playback speed (1 = original)."
+    },
+    "loop": {
+      "type": "boolean",
+      "default": false,
+      "description": "Loop instead of holding the last frame."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}

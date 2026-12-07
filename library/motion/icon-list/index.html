@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<link rel="stylesheet" href="../_runtime/kit.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* icon-list (MIT; icons: Lucide, ISC): rows enter in turn, each icon drawing on. */
+  .frame { gap: calc(var(--u) * 5); }
+  .head { display: flex; flex-direction: column; gap: calc(var(--u) * 1.6); }
+  .head .kicker:empty, .head .title:empty { display: none; }
+  .items { display: flex; flex-direction: column; gap: calc(var(--u) * 3.6); }
+  .vs-landscape .items { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: calc(var(--u) * 4); }
+  .item { display: grid; grid-template-columns: auto 1fr; gap: calc(var(--u) * 2.4); align-items: start; }
+  .vs-landscape .item { grid-template-columns: 1fr; gap: calc(var(--u) * 2); }
+  .ic { width: calc(var(--u) * 6.4); height: calc(var(--u) * 6.4); color: var(--accent); border: 1px solid var(--rule);
+        border-radius: var(--radius, 50%); display: grid; place-items: center; }
+  .vs-portrait .ic { width: calc(var(--u) * 9); height: calc(var(--u) * 9); }
+  .ic svg { width: 52%; height: 52%; stroke-width: 1.7; }
+  .it { font: 600 calc(var(--u) * 2.6)/1.2 var(--font-display); }
+  .vs-portrait .it { font-size: calc(var(--u) * 3.8); }
+  .tx { font: 400 calc(var(--u) * 1.9)/1.4 var(--font-body); color: var(--mute); margin-top: .35em; }
+  .vs-portrait .tx { font-size: calc(var(--u) * 2.8); }
+</style></head>
+<body>
+  <div class="bg"></div>
+  <div class="exit"><div class="frame">
+    <div class="head"><div class="kicker" data-text="kicker"></div><div class="title" data-text="title"></div></div>
+    <div class="items"></div>
+  </div></div>
+<script>
+window.vsSetup = async (vs) => {
+  const items = vs.list("items").slice(0, 5).map(it => typeof it === "object" ? it : { title: String(it) });
+  const box = document.querySelector(".items"); box.style.setProperty("--n", items.length);
+  const rows = items.map(it => {
+    const el = document.createElement("div"); el.className = "item";
+    el.innerHTML = `<div class="ic">${it.icon || ""}</div><div><div class="it"></div><div class="tx"></div></div>`;
+    el.querySelector(".it").textContent = it.title || ""; el.querySelector(".tx").textContent = it.text || "";
+    box.appendChild(el);
+    return { el, strokes: [...el.querySelectorAll(".ic svg *")].filter(n => n.getTotalLength) };
+  });
+  try { await document.fonts.ready; } catch (e) {}
+  const contentH = () => document.querySelector(".head").getBoundingClientRect().height + box.getBoundingClientRect().height;
+  for (let i = 0, fs = 1; i < 30 && contentH() > vs.meta.height * 0.8; i++) { fs *= 0.94; box.style.zoom = fs; }
+  const head = document.querySelector(".head");
+  const D = vs.meta.duration / vs.speed, step = Math.min(0.45, (D - 2) / Math.max(1, rows.length));
+  vs.onSeek(t => {
+    const kh = vs.at(t, 0, 0.6, "outExpo");
+    head.style.opacity = kh; head.style.transform = `translateY(${(1 - kh) * 12}px)`;
+    rows.forEach((r, i) => {
+      const k = vs.at(t, 0.35 + i * step, 0.7, "outExpo");
+      r.el.style.opacity = k; r.el.style.transform = `translateY(${(1 - k) * 18}px)`;
+      vs.draw(r.strokes, vs.at(t, 0.4 + i * step, 1.0, "inOutCubic"));
+    });
+  });
+};
+</script></body></html>

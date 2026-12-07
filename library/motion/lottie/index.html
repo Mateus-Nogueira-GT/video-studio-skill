@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<script src="../_vendor/lottie_svg.min.js"></script>
+<style>
+  /* lottie (MIT, uses lottie-web MIT): frame-accurate playback of a Lottie JSON file. */
+  #anim { position: absolute; transform: translate(-50%, -50%); }
+  .exit { position: absolute; inset: 0; animation: out .35s ease-in forwards; animation-delay: calc(var(--vs-duration) - .4s); }
+  @keyframes out { to { opacity: 0; } }
+</style></head>
+<body><div class="exit"><div id="anim"></div></div>
+<script>
+window.vsSetup = (vs) => new Promise((resolve, reject) => {
+  const P = vs.params, data = P.file;
+  if (!data || !data.layers) { reject(new Error("The Lottie file has no layers.")); return; }
+  const short = Math.min(vs.meta.width, vs.meta.height);
+  const w = short * (Number(P.size) || 40) / 100, h = w * (data.h || 1) / (data.w || 1);
+  const box = document.getElementById("anim");
+  Object.assign(box.style, { width: w + "px", height: h + "px", left: (Number(P.x ?? 0.5) * vs.meta.width) + "px", top: (Number(P.y ?? 0.5) * vs.meta.height) + "px" });
+  const anim = lottie.loadAnimation({ container: box, renderer: "svg", loop: false, autoplay: false, animationData: data,
+                                      rendererSettings: { preserveAspectRatio: "xMidYMid meet" } });
+  const fr = data.fr || 30, frames = Math.max(1, (data.op || 60) - (data.ip || 0));
+  const speed = Number(P.speed) || 1;
+  anim.addEventListener("DOMLoaded", () => {
+    vs.onSeek(t => {
+      let f = t * fr * speed;
+      f = P.loop ? f % frames : Math.min(f, frames - 1);
+      anim.goToAndStop(f, true);
+    });
+    resolve();
+  });
+  anim.addEventListener("data_failed", () => reject(new Error("The Lottie file could not be read.")));
+});
+</script></body></html>

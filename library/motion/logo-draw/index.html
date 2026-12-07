@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../_runtime/base.css">
+<link rel="stylesheet" href="../_runtime/kit.css">
+<script src="../_runtime/vs-runtime.js"></script>
+<style>
+  /* logo-draw (MIT): the logo is traced as outlines, then fills in; tagline rises under it. */
+  .frame { align-items: center; justify-content: center; gap: calc(var(--u) * 4); }
+  .logo { width: calc(var(--u) * 34); height: calc(var(--u) * 20); color: var(--text_color); }
+  .vs-portrait .logo { width: calc(var(--u) * 58); height: calc(var(--u) * 34); }
+  .logo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .tag { font: 500 calc(var(--u) * 2.4)/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  .vs-portrait .tag { font-size: calc(var(--u) * 3.2); }
+  .tag:empty { display: none; }
+</style></head>
+<body>
+  <div class="bg"></div>
+  <div class="exit"><div class="frame"><div class="logo"></div><div class="tag" data-text="tagline"></div></div></div>
+<script>
+window.vsSetup = async (vs) => {
+  const P = vs.params, box = document.querySelector(".logo");
+  box.innerHTML = P.logo || "";
+  const svg = box.querySelector("svg");
+  if (!svg) throw new Error("The logo is not a valid SVG file.");
+  svg.removeAttribute("width"); svg.removeAttribute("height");
+  if (!svg.getAttribute("viewBox")) { const b = svg.getBBox(); svg.setAttribute("viewBox", `${b.x} ${b.y} ${b.width} ${b.height}`); }
+  const shapes = [...svg.querySelectorAll("path, circle, rect, line, polyline, polygon, ellipse")];
+  const vb = svg.viewBox.baseVal, sw = Math.max(vb.width, vb.height) / 160;
+  // Remember each shape's own fill/stroke; draw an outline in the logo color, then fade the real paint in.
+  const items = shapes.map(s => {
+    const cs = getComputedStyle(s);
+    const fill = P.logo_color && cs.fill !== "none" ? P.logo_color : cs.fill;
+    const stroke = P.logo_color && cs.stroke !== "none" ? P.logo_color : cs.stroke;
+    const strokeW = cs.strokeWidth;
+    const lineIcon = cs.fill === "none";
+    const outline = s.cloneNode(); outline.removeAttribute("class");
+    Object.assign(outline.style, { fill: "none", stroke: P.logo_color || (lineIcon ? stroke : fill !== "none" ? fill : "currentColor"),
+                                   strokeWidth: lineIcon ? Math.min(parseFloat(strokeW) || 1, Math.max(vb.width, vb.height) / 20) : sw, strokeLinecap: "round", strokeLinejoin: "round" });
+    s.parentNode.insertBefore(outline, s.nextSibling);
+    s.style.fill = fill; s.style.stroke = stroke;
+    return { s, outline, lineIcon };
+  });
+  const tag = document.querySelector(".tag");
+  vs.onSeek(t => {
+    items.forEach((it, i) => {
+      vs.draw([it.outline], vs.at(t, 0.1 + i * 0.06, 1.2, "inOutCubic"));
+      const kf = vs.at(t, 1.2 + i * 0.03, 0.6);
+      it.s.style.opacity = it.lineIcon ? 0 : kf;
+      it.outline.style.opacity = it.lineIcon ? 1 : 1 - kf;
+    });
+    const kt = vs.at(t, 1.5, 0.7, "outExpo");
+    tag.style.opacity = kt; tag.style.transform = `translateY(${(1 - kt) * 0.6}em)`;
+  });
+};
+</script></body></html>

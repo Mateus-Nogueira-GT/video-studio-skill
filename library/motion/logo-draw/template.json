@@ -1,0 +1,48 @@
+{
+  "id": "logo-draw",
+  "name": "Logo draw",
+  "kind": "scene",
+  "family": "icons",
+  "description": "Your SVG logo is traced as outlines, then fills in, then a tagline rises under it. Works with any SVG made of paths/shapes.",
+  "use_when": "Brand intros/outros when the logo is a vector (SVG) file, 'assinatura' at the end of videos.",
+  "default_duration": 4,
+  "params": {
+    "logo": {
+      "type": "svg",
+      "default": "sparkles",
+      "description": "Path to your logo .svg (or a Lucide icon name to test)."
+    },
+    "tagline": {
+      "type": "text",
+      "default": "Feito com cuidado",
+      "description": "Line under the logo. Empty hides it."
+    },
+    "logo_color": {
+      "type": "color",
+      "default": "",
+      "description": "Recolor the logo (empty = keep its own colors; line icons use the text color)."
+    },
+    "background": {
+      "type": "color",
+      "default": "#0F0F0E",
+      "description": "Background color (the style sets it)."
+    },
+    "text_color": {
+      "type": "color",
+      "default": "#F2EFE8",
+      "description": "Text / line color (the style sets it)."
+    },
+    "accent": {
+      "type": "color",
+      "default": "#C49A6C",
+      "description": "Accent color (the style sets it)."
+    }
+  },
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+  ],
+  "license": "MIT"
+}
