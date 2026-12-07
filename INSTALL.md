@@ -30,7 +30,8 @@ in one short sentence, and never ask them to type commands except where marked "
 
 ## 4. Register the brand right away
 Don't wait for a restart: read `SKILL_DIR/workflows/onboarding.md` now and start it with its first message. The
-brand is saved in the folder Claude Code is open in (`marca/MARCA.md` + a line in `CLAUDE.md`).
+brand is saved in the folder Claude Code is open in — your starting working directory, NOT `SKILL_DIR`
+(`marca/MARCA.md` + a line in that folder's `CLAUDE.md`); pass it as `--dir`.
 
 ## 5. Then ask for the first video
 The onboarding ends by asking for the first video. From then on the skill (`SKILL_DIR/SKILL.md`) guides the work.

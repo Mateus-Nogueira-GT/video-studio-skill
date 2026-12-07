@@ -97,7 +97,10 @@ def style_spec(brand: dict, style: str | dict | None = None) -> dict:
           "cta-end.subline": brand.get("website") or "",
           "logo-reveal.tagline": brand.get("tagline") or "",
           "logo-draw.tagline": brand.get("tagline") or "",
-          "end-screen.title": brand.get("tagline") or "", "end-screen.url": brand.get("website") or "",
+          "cta-end.handle": brand.get("handle") or "",
+          "end-screen.title": brand.get("tagline") or brand.get("name") or "",
+          "end-screen.cta": brand.get("cta") or "", "end-screen.handle": brand.get("handle") or "",
+          "end-screen.url": brand.get("website") or "",
           "social-handle.handle": brand.get("handle") or ""}
     if brand.get("logo"):
         tp["logo"] = brand["logo"]
@@ -193,6 +196,10 @@ def init(project_dir: str | Path, data: dict, logo: str | None = None, font_disp
          font_body: str | None = None, claude_md: bool = True) -> Path:
     """Create or update marca/MARCA.md in project_dir (keeps fields not given), copy assets, link from CLAUDE.md."""
     pdir = Path(project_dir).expanduser().resolve()
+    from .util import ROOT
+    if pdir == ROOT.resolve() or ROOT.resolve() in pdir.parents:
+        raise VSError("The brand must be saved in the user's folder, not inside the skill.",
+                      hint="Pass --dir <the folder Claude Code is open in> (the user's project folder).")
     mdir = pdir / FOLDER
     mdir.mkdir(parents=True, exist_ok=True)
     path = mdir / FILE

@@ -335,7 +335,9 @@ def render_project(project_path: str | Path, output: str | None = None, preset: 
     if project.get("brand"):
         from .brand import apply_to_project
         project = apply_to_project(project, base)
-        step(f"brand: {Path(project['style'].get('_brand_path', '')).parent.name or 'marca'}")
+        from .brand import load as _lb
+        _bp = project["style"].get("_brand_path", "")
+        step(f"brand: {_lb(_bp).get('name', '?')} ({_bp})")
     canvas = resolve_canvas(project, preset, preview)
     W, H, fps = canvas["width"], canvas["height"], canvas["fps"]
     if project.get("style"):

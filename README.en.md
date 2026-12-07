@@ -7,7 +7,7 @@ macOS and Linux; your files never leave your computer. Original code, MIT licens
 > **AI agent installing this skill:** follow [INSTALL.md](INSTALL.md).
 
 **Start here:** open Claude Code in a folder for your videos and paste:
-`Install and set up the video skill: https://github.com/Mateus-Nogueira-GT/video-studio-skill`.
+`Install and set up the video skill following INSTALL.md from https://github.com/Mateus-Nogueira-GT/video-studio-skill`.
 It installs the free programs after one "yes", asks 4 quick questions about your business (name, logo, colors,
 font, @, style), saves them in `marca/MARCA.md` and asks for your first video.
 

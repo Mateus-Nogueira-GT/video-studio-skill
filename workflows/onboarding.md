@@ -39,9 +39,11 @@ line `@marca/MARCA.md` in that folder's `CLAUDE.md`, so every future conversatio
 > Se tiver um slogan, manda também.
 
 **Round 4 — the style** (show, don't describe)
-1. Save what you have so far: `vstudio brand init --data '{...}' --logo <file> --font-display <file>` (it merges;
-   you can call it again later).
-2. `vstudio brand preview --styles all -o marca/estilos.png` → one image: their logo, slogan and call to action in
+1. Save what you have so far: `vstudio brand init --dir "<folder Claude Code is open in>" --data '{...}' --logo <file>
+   --font-display <file>` (it merges; call it again later). **Always pass `--dir`** with the user's folder — never
+   the skill's folder (the command refuses that). Accents/quotes and Windows: write the JSON to a file and pass
+   `--data @dados-marca.json`.
+2. `vstudio brand preview --dir "<user folder>" --styles all -o "<user folder>/marca/estilos.png"` → one image: their logo, slogan and call to action in
    the 5 styles (rows: 1 criador, 2 comercial, 3 editorial, 4 documental, 5 cinema). Look at it first.
 > **4/4 — Qual desses tem mais a cara da sua marca?** (manda a imagem) Responda com o número.
 > Se preferir, me diga um perfil ou vídeo que você admira, ou como você fala com seus clientes
@@ -53,8 +55,8 @@ line `@marca/MARCA.md` in that folder's `CLAUDE.md`, so every future conversatio
   premium/design, `documental` for stories/causes, `cinema` for events/travel/weddings.
 
 ## 2. Save and confirm
-`vstudio brand init --data '{"style": "<id>", "tone": "...", "references": [...]}'` (merges with the rest), then
-`vstudio brand preview -o marca/previa.png` and send it:
+`vstudio brand init --dir "<user folder>" --data '{"style": "<id>", "tone": "...", "references": [...]}'` (merges),
+then `vstudio brand preview --dir "<user folder>" -o "<user folder>/marca/previa.png"` and send it:
 > Pronto, salvei sua marca! 🎉 *(one emoji is fine here)* De agora em diante todo vídeo sai com seu logo, suas
 > cores, sua fonte e seu @, sem você precisar repetir. Ficou assim: (imagem)
 >
@@ -78,4 +80,6 @@ Only override `ink`/`paper` when the user insists on brand background colors: th
   `end-screen`, `social-handle`), site and call to action fill in automatically; params you set still win.
   Another style for one video: also set `"style": "cinema"`.
 - Single animations: `vstudio motion cta-end --brand auto --still 2`.
+- Missing pieces stay out: no @ → don't add `social-handle`; no logo → `logo-reveal` shows the name as text.
+- In the plan message, name the brand ("com a marca Padaria Pão Quente") so a wrong brand is caught early.
 - Write titles and captions in the brand's tone, for its audience.

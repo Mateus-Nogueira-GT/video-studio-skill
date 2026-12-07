@@ -14,7 +14,7 @@ Linux. Código original sob licença MIT.
 2. **Copie a frase abaixo e cole na conversa:**
 
    ```
-   Instale e configure a skill de vídeo: https://github.com/Mateus-Nogueira-GT/video-studio-skill
+   Instale e configure a skill de vídeo seguindo o INSTALL.md de https://github.com/Mateus-Nogueira-GT/video-studio-skill
    ```
 
 3. **Responda o que ele perguntar.** Ele mostra a lista de programas grátis e pede um "sim". Depois faz 4

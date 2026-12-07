@@ -204,6 +204,19 @@ def brand_flow():
         check("brand: \"auto\" resolves the saved brand", ap["style"].get("_brand_path") == str(f))
         check("brand: style ink override no longer overwrites text", "text" not in resolve({"id": "editorial", "ink": "#111111"})["template_params"])
         check("brand: colors from logo", br.colors_from_image(logo)[:1] != [])
+        # a brand with only a name: no other brand's placeholder (@seuperfil, @seucanal, Inscreva-se) may survive
+        d2 = Path(tempfile.mkdtemp(prefix="vstudio-brand-min-")).resolve()
+        f2 = br.init(d2, {"name": "Ateliê Lua"})
+        tp2 = resolve(br.style_spec(br.load(f2)))["template_params"]
+        cta2 = scoped_params(tp2, "cta-end", meta("cta-end"))
+        end2 = scoped_params(tp2, "end-screen", meta("end-screen"))
+        check("brand (name only): no placeholder @ or YouTube CTA", cta2.get("handle") == "" and cta2.get("subline") == ""
+              and end2.get("handle") == "" and end2.get("cta") == "" and end2.get("title") == "Ateliê Lua", f"{cta2} {end2}")
+        try:
+            br.init(ROOT, {"name": "x"})
+            check("brand: refuses to save inside the skill folder", False)
+        except VSError:
+            check("brand: refuses to save inside the skill folder", True)
         if find_browser():
             from vstudio.render import render_project
             proj = d / "p.json"

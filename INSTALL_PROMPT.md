@@ -1,6 +1,6 @@
 # Prompt de instalação automática / Automatic install prompt
 
-**Jeito mais curto (Claude Code):** cole só esta frase — `Instale e configure a skill de vídeo:
+**Jeito mais curto (Claude Code):** cole só esta frase — `Instale e configure a skill de vídeo seguindo o INSTALL.md de
 https://github.com/Mateus-Nogueira-GT/video-studio-skill` — o agente segue o [INSTALL.md](INSTALL.md).
 
 Se o seu agente não seguir sozinho, copie o bloco inteiro abaixo e cole no seu agente de IA (Claude Code, Codex, Gemini CLI, Cursor, Copilot,
